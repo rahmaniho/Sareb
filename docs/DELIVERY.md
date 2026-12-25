@@ -31,7 +31,7 @@
 |---|---|---|
 | زیرساخت داده و ابزارها | `js/core/db.js`, `utils.js`, `jalaali.js`, `money.js`, `accounts.js` | ~۹۴۵ |
 | کیت رابط کاربری | `js/ui/components.js`, `charts.js`, `excel.js` | ~۹۳۷ |
-| منطق کسب‌وکار | `js/services/*` (۱۰ فایل) | ~۳٬۵۶۰ |
+| منطق کسب‌وکار | `js/services/*` (۱۱ فایل) | ~۴٬۰۳۰ |
 | صفحات | `js/pages/*` (۱۰ فایل) | ~۵٬۸۰۰ |
 | پوسته و استایل | `index.html`, `css/app.css`, `sw.js`, `manifest.webmanifest`, `offline.html` | ~۱٬۰۷۰ |
 | تست | `tests/run.mjs`, `smoke-dom.mjs`, `check-imports.mjs` | ~۸۸۰ |
