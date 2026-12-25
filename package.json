@@ -1,0 +1,19 @@
+{
+  "name": "chaw-coffee",
+  "version": "1.0.0",
+  "description": "سامانه مدیریت مالی و بازرگانی چاو کافی — CHAW COFFEE",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 0.0.0.0",
+    "test": "node tests/run.mjs",
+    "test:dom": "node tests/smoke-dom.mjs",
+    "test:imports": "node tests/check-imports.mjs",
+    "verify": "node tests/check-imports.mjs && node tests/run.mjs && node tests/smoke-dom.mjs"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^25.0.1"
+  }
+}
