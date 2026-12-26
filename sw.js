@@ -3,7 +3,7 @@
    راهبرد: پیش‌کش پوسته برنامه، پاسخ آفلاین از کش، شبکه‌اول برای داده‌های پویا
    ============================================================ */
 
-const VERSION = 'chaw-v1.0.0';
+const VERSION = 'chaw-v1.1.0';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -20,6 +20,7 @@ const SHELL_ASSETS = [
   './js/core/money.js',
   './js/core/accounts.js',
   './js/ui/components.js',
+  './js/ui/theme.js',
   './js/ui/charts.js',
   './js/ui/excel.js',
   './js/pages/dashboard.js',

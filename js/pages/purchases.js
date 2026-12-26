@@ -144,7 +144,7 @@ function purchaseTotalsHTML(plan) {
       <div class="divider"></div>
       <div class="row between"><span class="small muted">پرداخت‌شده</span><b>${money(paid)}</b></div>
       <div class="row between"><span class="small muted">مانده بدهی</span><b>${money(Math.max(0, (plan?.total || 0) - paid))}</b></div>
-      <button class="btn btn-primary btn-block" style="margin-top:10px" data-submit-purchase>${icon('save', 15)} ثبت فاکتور خرید</button>
+      <button class="btn btn-primary btn-block submit-sticky" style="margin-top:10px" data-submit-purchase>${icon('save', 15)} ثبت فاکتور خرید</button>
     </div>`;
 }
 

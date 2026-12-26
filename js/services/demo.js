@@ -260,7 +260,7 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
     for (let d = 120; d >= 0; d -= 10) {
       const date = addDays(todayISO(), -d);
       const lines = coffeeList.slice(0, 8).filter(() => rand() > 0.35).map((name) => ({
-        productId: prodIds[name], qty: between(2, 8), unit: 'کیلوگرم', unitPrice: 0,
+        productId: prodIds[name], qty: between(10, 24), unit: 'کیلوگرم', unitPrice: 0,
         batch: { batchNo: `B-${between(1000, 9999)}`, roastDate: addDays(date, -between(1, 8)), expiryDate: addDays(date, between(150, 300)) },
       }));
       if (!lines.length) continue;
@@ -328,6 +328,7 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
 
     onProgress('فروش عمده و خرده…');
     const sales = [];
+    let failedSales = 0;
     for (let d = 95; d >= 0; d -= 1) {
       const date = addDays(todayISO(), -d);
       const isWeekend = [4, 5].includes(new Date(date).getDay());
@@ -410,6 +411,34 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
       await closeTicket(t.id, { date, paid: true, method: 'cash' });
     }
 
+    // موجودی امروز: یک رسید تازه تا کاربر بتواند بلافاصله فاکتور بزند
+    await postPurchase({
+      date: todayISO(), supplierId: pick(supIds.slice(0, 4)), warehouseId: 'wh_roast', taxRate: 0,
+      lines: coffeeList.slice(0, 6).map((name) => ({
+        productId: prodIds[name], qty: 12, unit: 'کیلوگرم', unitPrice: 0,
+        batch: { batchNo: `B-${between(1000, 9999)}`, roastDate: addDays(todayISO(), -2), expiryDate: addDays(todayISO(), between(150, 300)) },
+      })).map((l) => ({ ...l, unitPrice: COFFEE_PRODUCTS.find((c) => prodIds[c.name] === l.productId).buy })),
+      payments: [{ method: 'bank', amount: 0 }],
+    }).catch((e) => console.warn('demo restock failed', e.message));
+
+    // تضمین داشبورد پر: اگر امروز/این ماه فروشی ثبت نشده باشد، یک فروش نمونه امروز ثبت می‌شود
+    const monthRange = jalaliMonthRange(todayISO());
+    const hasThisMonth = sales.some((x) => x.date >= monthRange.from && x.date <= monthRange.to);
+    if (!hasThisMonth) {
+      try {
+        const cust = pick(wholesaleCust);
+        const names = coffeeList.slice(0, 2);
+        const sale = await postSale({
+          date: todayISO(), type: 'wholesale', customerId: cust, warehouseId: 'wh_roast',
+          lines: names.map((name) => ({ productId: prodIds[name], qty: 2, unit: 'کیلوگرم', discount: 0 })),
+          payments: [{ method: 'bank', amount: 0 }], note: 'فروش نمونه امروز',
+        });
+        sales.push(sale);
+      } catch (e) {
+        console.warn('demo today-sale failed', e.message);
+      }
+    }
+
     // برگشت از فروش (۲ مورد)
     const bigSales = sales.filter((s) => s.type === 'wholesale').slice(-6);
     for (let i = 0; i < Math.min(2, bigSales.length); i += 1) {
@@ -479,7 +508,7 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
     void s;
     await logAction('demo-seed', 'system', 'demo', 'بارگذاری داده نمونه');
 
-    return { products: Object.keys(prodIds).length, customers: custIds.length, suppliers: supIds.length, sales: sales.length, purchases: purchases.length };
+    return { products: Object.keys(prodIds).length, customers: custIds.length, suppliers: supIds.length, sales: sales.length, purchases: purchases.length, failedSales };
   } finally {
     setDemoMode(false);
   }

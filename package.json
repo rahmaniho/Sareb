@@ -1,6 +1,6 @@
 {
   "name": "chaw-coffee",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "سامانه مدیریت مالی و بازرگانی چاو کافی — CHAW COFFEE",
   "type": "module",
   "private": true,
@@ -9,7 +9,8 @@
     "test": "node tests/run.mjs",
     "test:dom": "node tests/smoke-dom.mjs",
     "test:imports": "node tests/check-imports.mjs",
-    "verify": "node tests/check-imports.mjs && node tests/run.mjs && node tests/smoke-dom.mjs"
+    "verify": "node tests/check-imports.mjs && node tests/check-rtl.mjs && node tests/run.mjs && node tests/smoke-dom.mjs",
+    "test:rtl": "node tests/check-rtl.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0",
