@@ -1,0 +1,22 @@
+{
+  "name": "چاو کافی — مدیریت مالی و بازرگانی قهوه",
+  "short_name": "چاو کافی",
+  "description": "سامانه حسابداری، فروش عمده و خرده، انبار و تجهیزات کافی‌شاپ — CHAW COFFEE",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#211713",
+  "theme_color": "#3B241B",
+  "icons": [
+    { "src": "./assets/img/icons/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/img/icons/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "فروش جدید", "url": "./index.html#/sales/new" },
+    { "name": "داشبورد", "url": "./index.html#/dashboard" },
+    { "name": "انبار", "url": "./index.html#/warehouse" }
+  ]
+}
