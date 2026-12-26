@@ -118,7 +118,7 @@ function formHTML(p) {
     actions: `${!pf.isNew ? `<a class="btn btn-sm btn-ghost" href="#/warehouse/cardex?product=${pf.id}">${icon('layers', 14)} کاردکس</a>` : ''}
       <button class="btn btn-sm btn-primary" data-save-product>${icon('save', 15)} ذخیره کالا</button>`,
   })}
-  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start">
+  <div class="grid split" style="--split-a:1.5fr;--split-b:280px">
     <div class="stack">
       <div class="card">
         <div class="card-head"><h3>اطلاعات پایه</h3></div>
@@ -139,7 +139,7 @@ function formHTML(p) {
 
       <div class="card">
         <div class="card-head"><h3>قیمت‌گذاری</h3><div class="spacer"></div><span class="small muted">تومان — بر مبنای واحد پایه</span></div>
-        <div class="form-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="form-grid form-grid-3">
           ${field({ label: 'قیمت خرید', name: 'pBuy', value: p?.purchasePrice ?? 0, type: 'money' })}
           ${PRICE_LEVELS_FA.map((lvl) => field({ label: `قیمت ${lvl.label}`, name: `p_${lvl.key}`, value: p?.[lvl.key] ?? 0, type: 'money' })).join('')}
         </div>
@@ -160,7 +160,7 @@ function formHTML(p) {
 
       <div class="card" id="coffeeCard" style="${isCoffee ? '' : 'display:none'}">
         <div class="card-head"><h3>ویژگی‌های قهوه</h3></div>
-        <div class="form-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="form-grid form-grid-3">
           <label class="fld"><span>کشور مبدأ</span><select class="sel" name="cOrigin"><option value="">—</option>${ORIGINS.map((o) => `<option ${c.origin === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
           ${field({ label: 'منطقه', name: 'cRegion', value: c.region, placeholder: 'Yirgacheffe' })}
           <label class="fld"><span>نوع دانه</span><select class="sel" name="cBean">${BEAN_TYPES.map((b) => `<option ${c.beanType === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
@@ -180,7 +180,7 @@ function formHTML(p) {
 
       <div class="card" id="equipCard" style="${isEquip ? '' : 'display:none'}">
         <div class="card-head"><h3>مشخصات تجهیزات</h3></div>
-        <div class="form-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="form-grid form-grid-3">
           ${field({ label: 'مدل', name: 'eModel', value: eq.model, dir: 'ltr', placeholder: 'Rancilio Silvia Pro X' })}
           ${field({ label: 'کشور سازنده', name: 'eCountry', value: eq.country, placeholder: 'ایتالیا' })}
           ${field({ label: 'گارانتی (ماه)', name: 'eWarranty', value: eq.warrantyMonths ?? 12, type: 'number' })}

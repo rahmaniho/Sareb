@@ -7,6 +7,18 @@ import { esc, num, fmt, toFa } from '../core/utils.js';
 
 const FONT = 'Vazirmatn, sans-serif';
 
+/* عرض منطقی بوم نمودار: در موبایل نزدیک به عرض واقعی تا متن محورها ریز نشود */
+function chartW(fallback) {
+  if (typeof window === 'undefined' || !window.innerWidth) return fallback;
+  const vw = window.innerWidth;
+  if (vw <= 480) return Math.max(300, Math.round(vw - 44));
+  if (vw <= 900) return Math.max(380, Math.round(vw - 72));
+  return fallback;
+}
+/* فضای لازم برای برچسب‌های محور عمودی (سمت راست در RTL) */
+function axisPad(W) { return W < 420 ? 58 : 72; }
+const AXIS_FS = 10;
+
 function compact(n) {
   const v = Math.abs(num(n));
   if (v >= 1e9) return `${toFa((v / 1e9).toFixed(1))} میلیارد`;
@@ -25,9 +37,9 @@ function niceMax(v) {
 
 /** نمودار خطی/سطحی */
 export function lineChart(labels, series, { height = 220, area = true, format = compact, yTitle = '' } = {}) {
-  const W = 640;
+  const W = chartW(640);
   const H = height;
-  const pad = { top: 16, right: 42, bottom: 26, left: 8 };
+  const pad = { top: 16, right: axisPad(W), bottom: 26, left: 8 };
   const iw = W - pad.right - pad.left;
   const ih = H - pad.top - pad.bottom;
   const values = series.flatMap((s) => s.data.map((d) => num(d)));
@@ -40,7 +52,7 @@ export function lineChart(labels, series, { height = 220, area = true, format = 
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((t) => {
     const yy = pad.top + ih - ih * t;
     return `<line x1="${pad.left}" y1="${yy}" x2="${W - pad.right}" y2="${yy}" stroke="var(--line)" stroke-width="1" stroke-dasharray="${t === 0 ? '0' : '3 3'}"/>
-      <text x="${W - pad.right + 6}" y="${yy + 3.5}" font-size="9.5" fill="var(--muted)" font-family="${FONT}" text-anchor="start">${format(max * t)}</text>`;
+      <text x="${W - pad.right + 4}" y="${yy + 3.5}" font-size="${AXIS_FS}" fill="var(--muted)" font-family="${FONT}" text-anchor="end">${format(max * t)}</text>`;
   }).join('');
 
   const paths = series.map((s) => {
@@ -51,8 +63,8 @@ export function lineChart(labels, series, { height = 220, area = true, format = 
     return `${areaPath}${line}${dots}`;
   }).join('');
 
-  const labelEvery = Math.ceil(n / 8);
-  const xLabels = labels.map((l, i) => (i % labelEvery === 0 || i === n - 1 ? `<text x="${x(i)}" y="${H - 8}" font-size="9.5" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
+  const labelEvery = Math.max(1, Math.ceil(n / (W < 420 ? 4 : 8)));
+  const xLabels = labels.map((l, i) => (i % labelEvery === 0 || i === n - 1 ? `<text x="${x(i)}" y="${H - 8}" font-size="${AXIS_FS}" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
 
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار">${gridLines}${paths}${xLabels}</svg>
     ${series.length > 1 ? `<div class="chart-legend">${series.map((s) => `<span><i style="background:${s.color || 'var(--gold)'}"></i>${esc(s.name || '')}</span>`).join('')}</div>` : ''}
@@ -67,9 +79,9 @@ export function barChart(labels, values, { height = 200, color = 'var(--gold)', 
     const max = Math.max(...values.map(num), 1);
     return `<div>${labels.map((l, i) => `<div class="rank-row"><span class="rank-name" style="flex:0 0 38%">${esc(l)}</span><span class="rank-bar"><i style="width:${Math.max(2, (num(values[i]) / max) * 100)}%"></i></span><span class="rank-val">${format(values[i])}</span></div>`).join('')}</div>`;
   }
-  const W = 640;
+  const W = chartW(640);
   const H = height;
-  const pad = { top: 14, right: 40, bottom: 26, left: 10 };
+  const pad = { top: 14, right: axisPad(W), bottom: 26, left: 10 };
   const iw = W - pad.right - pad.left;
   const ih = H - pad.top - pad.bottom;
   const max = niceMax(Math.max(...values.map(num), 1));
@@ -81,9 +93,9 @@ export function barChart(labels, values, { height = 200, color = 'var(--gold)', 
     const by = pad.top + ih - h;
     return `<rect x="${bx}" y="${by}" width="${bw}" height="${Math.max(1, h)}" rx="4" fill="${color}" opacity="0.92"><title>${esc(labels[i])}: ${fmt(v)}</title></rect>`;
   }).join('');
-  const gl = [0, 0.5, 1].map((t) => `<line x1="${pad.left}" y1="${pad.top + ih - ih * t}" x2="${W - pad.right}" y2="${pad.top + ih - ih * t}" stroke="var(--line)" stroke-dasharray="${t ? '3 3' : '0'}"/><text x="${W - pad.right + 5}" y="${pad.top + ih - ih * t + 3}" font-size="9" fill="var(--muted)" font-family="${FONT}">${format(max * t)}</text>`).join('');
-  const step = Math.ceil(n / 10);
-  const xl = labels.map((l, i) => (i % step === 0 ? `<text x="${W - pad.right - gap * (i + 0.5)}" y="${H - 8}" font-size="9" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
+  const gl = [0, 0.5, 1].map((t) => `<line x1="${pad.left}" y1="${pad.top + ih - ih * t}" x2="${W - pad.right}" y2="${pad.top + ih - ih * t}" stroke="var(--line)" stroke-dasharray="${t ? '3 3' : '0'}"/><text x="${W - pad.right + 4}" y="${pad.top + ih - ih * t + 3}" font-size="${AXIS_FS}" fill="var(--muted)" font-family="${FONT}" text-anchor="end">${format(max * t)}</text>`).join('');
+  const step = Math.max(1, Math.ceil(n / (W < 420 ? 5 : 10)));
+  const xl = labels.map((l, i) => (i % step === 0 ? `<text x="${W - pad.right - gap * (i + 0.5)}" y="${H - 8}" font-size="${AXIS_FS}" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img">${gl}${bars}${xl}</svg></div>`;
 }
 
@@ -92,9 +104,9 @@ export function groupedBars(labels, series, { height = 220, format = compact } =
   const n = labels.length;
   const all = series.flatMap((s) => s.data.map(num));
   if (!n || !all.some(Boolean)) return '<div class="chart-empty">داده‌ای برای نمایش نیست</div>';
-  const W = 640;
+  const W = chartW(640);
   const H = height;
-  const pad = { top: 14, right: 42, bottom: 26, left: 10 };
+  const pad = { top: 14, right: axisPad(W), bottom: 26, left: 10 };
   const iw = W - pad.right - pad.left;
   const ih = H - pad.top - pad.bottom;
   const max = niceMax(Math.max(...all, 1));
@@ -105,8 +117,8 @@ export function groupedBars(labels, series, { height = 220, format = compact } =
     const x = W - pad.right - gap * (i + 1) + gap * 0.17 + barW * si;
     return `<rect x="${x}" y="${pad.top + ih - h}" width="${barW - 2}" height="${Math.max(1, h)}" rx="3" fill="${s.color}" opacity="0.92"><title>${esc(labels[i])} — ${esc(s.name)}: ${fmt(v)}</title></rect>`;
   }).join('')).join('');
-  const step = Math.ceil(n / 8);
-  const xl = labels.map((l, i) => (i % step === 0 ? `<text x="${W - pad.right - gap * (i + 0.5)}" y="${H - 8}" font-size="9" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
+  const step = Math.max(1, Math.ceil(n / (W < 420 ? 4 : 8)));
+  const xl = labels.map((l, i) => (i % step === 0 ? `<text x="${W - pad.right - gap * (i + 0.5)}" y="${H - 8}" font-size="${AXIS_FS}" fill="var(--muted)" font-family="${FONT}" text-anchor="middle">${esc(l)}</text>` : '')).join('');
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}">${bars}${xl}</svg>
     <div class="chart-legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div></div>`;
 }
@@ -129,10 +141,10 @@ export function donut(segments, { size = 170, label = '', centerValue = '', cent
     <svg viewBox="0 0 160 160" width="${size}" height="${size}" style="flex:0 0 ${size}px">
       <circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="17"/>
       ${rings}
-      <text x="80" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" font-family="${FONT}">${esc(centerValue)}</text>
+      <text x="80" y="76" text-anchor="middle" font-size="${String(centerValue).length > 9 ? 12 : 17}" font-weight="700" fill="var(--ink)" font-family="${FONT}">${esc(centerValue)}</text>
       <text x="80" y="94" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="${FONT}">${esc(centerSub || label)}</text>
     </svg>
-    <div style="flex:1;min-width:130px">
+    <div style="flex:1;min-width:min(180px, 100%)">
       ${segments.map((s) => `<div class="rank-row" style="margin-bottom:6px"><i style="width:9px;height:9px;border-radius:3px;background:${s.color};flex:0 0 9px"></i><span class="rank-name" style="flex:1">${esc(s.label)}</span><span class="rank-val">${fmt(s.value)}</span><span class="rank-val" style="width:44px;text-align:end">${toFa(((num(s.value) / total) * 100).toFixed(0))}٪</span></div>`).join('')}
     </div></div>`;
 }

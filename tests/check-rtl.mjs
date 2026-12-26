@@ -33,8 +33,11 @@ check('دکمهٔ جست‌وجوی موبایل در هدر هست', /id="searc
 
 /* ---------- ۲) چیدمان منو در سمت راست (منطقی، نه فیزیکی) ---------- */
 const sidebarBlock = (css.match(/\.sidebar \{[\s\S]*?\}/) || [''])[0];
-check('سایدبار با inset-inline-end به لبهٔ راست چسبیده', /inset-inline-end:\s*0/.test(sidebarBlock), sidebarBlock.slice(0, 80));
-check('پوسته با margin-inline-end جای منو را باز می‌کند', /\.shell \{[\s\S]*?margin-inline-end:\s*var\(--sidebar-w\)/.test(css));
+// در RTL لبهٔ راست = inline-start؛ استفاده از inline-end منو را اشتباهاً به چپ می‌برد
+check('سایدبار با inset-inline-start به لبهٔ راست چسبیده', /inset-inline-start:\s*0/.test(sidebarBlock), sidebarBlock.slice(0, 120));
+check('سایدبار هرگز با inset-inline-end (لبهٔ چپ در RTL) بسته نمی‌شود', !/inset-inline-end:\s*0/.test(sidebarBlock));
+check('پوسته با margin-inline-start جای منو را باز می‌کند', /\.shell \{[\s\S]*?margin-inline-start:\s*var\(--sidebar-w\)/.test(css));
+check('حالت جمع‌شدهٔ منو هم سمت درست را نگه می‌دارد', /body\.side-collapsed \.shell \{ margin-inline-start: var\(--sidebar-w-collapsed\)/.test(css));
 check('کشو در RTL به راست (مقدار مثبت) پنهان می‌شود', /transform:\s*translateX\(105%\)/.test(css) && !/\[dir='rtl'\] \.sidebar \{ transform: translateX\(-/.test(css));
 
 /* ---------- ۳) ممنوعیت ویژگی‌های فیزیکی در CSS ---------- */

@@ -321,6 +321,8 @@ export function initMoneyInputs(root = document) {
 }
 
 export function initInputs(root = document) {
+  // کیبورد مناسب موبایل برای فیلدهای تاریخ شمسی (مقدار و اعتبارسنجی تغییر نمی‌کند)
+  root.querySelectorAll('input[data-jdate]:not([inputmode])').forEach((el) => el.setAttribute('inputmode', 'numeric'));
   initDatePickers(root);
   initMoneyInputs(root);
   initSearchableSelects(root);
@@ -360,7 +362,7 @@ export function picker({ name, label, items, value = '', placeholder = 'جست�
   const selected = items.find((i) => String(i.value) === String(value));
   return `<div class="fld"><span>${esc(label)}${required ? ' <b class="req">*</b>' : ''}</span>
     <div class="pick" data-pick data-options='${esc(JSON.stringify(items.map((i) => ({ value: i.value, label: i.label, sub: i.sub || '' }))))}' style="position:relative">
-      <input class="inp" name="${name}" value="${esc(selected?.label || '')}" placeholder="${esc(placeholder)}" autocomplete="off" data-value="${esc(value)}">
+      <input class="inp" name="${name}" value="${esc(selected?.label || '')}" placeholder="${esc(placeholder)}" autocomplete="off" inputmode="search" data-value="${esc(value)}">
       <div class="pick-list" style="display:none;position:absolute;top:calc(100% + 4px);inset-inline:0;max-height:230px;overflow:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;box-shadow:var(--shadow-md);z-index:20;padding:4px"></div>
       <style>.pick-item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:start;border:0;background:transparent;padding:8px 10px;border-radius:8px;font-size:12px;color:var(--ink)}.pick-item:hover{background:var(--surface-2)}</style>
     </div>${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
@@ -449,9 +451,9 @@ export function rangeFilter({ from, to, preset = 'month', extra = '' }) {
   return `<div class="row" style="gap:8px">
     <div class="chips" data-range-chips>${chips.map(([k, l]) => `<button class="chip ${preset === k ? 'active' : ''}" data-preset="${k}">${l}</button>`).join('')}</div>
     <div class="row" style="gap:6px;margin-inline-start:auto">
-      <input class="inp" data-jdate name="from" value="${from ? jDate(from, false) : ''}" style="width:120px;min-height:34px" aria-label="از تاریخ">
+      <input class="inp range-date" data-jdate name="from" value="${from ? jDate(from, false) : ''}" aria-label="از تاریخ">
       <span class="muted small">تا</span>
-      <input class="inp" data-jdate name="to" value="${to ? jDate(to, false) : ''}" style="width:120px;min-height:34px" aria-label="تا تاریخ">
+      <input class="inp range-date" data-jdate name="to" value="${to ? jDate(to, false) : ''}" aria-label="تا تاریخ">
       ${extra}
     </div>
   </div>`;

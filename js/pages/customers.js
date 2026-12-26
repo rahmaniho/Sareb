@@ -123,7 +123,7 @@ function detailView(id) {
     ${kpi({ label: 'سود از این مشتری', value: money(st.profit), unit: 'تومان', icon: 'trend', tone: 'gold' })}
     ${kpi({ label: 'امتیاز باشگاه', value: toFa(c.points || 0), unit: 'امتیاز', icon: 'star', tone: 'info', hint: `ارزش ${money(num(c.points) * lty.pointValue)} تومان` })}
   </div>
-  <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);align-items:start" class="section">
+  <div class="grid split section" style="--split-a:1.4fr;--split-b:280px">
     <div class="stack">
       ${card({
     title: 'فاکتورهای خرید مشتری',

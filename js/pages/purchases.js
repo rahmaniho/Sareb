@@ -48,7 +48,7 @@ function purchaseFormHTML() {
     actions: `<button class="btn btn-sm btn-ghost" data-pkg-expense>${icon('receipt', 14)} خرید ملزومات</button>
       <button class="btn btn-sm btn-primary" data-submit-purchase>${icon('save', 15)} ثبت فاکتور خرید</button>`,
   })}
-  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start">
+  <div class="grid split" style="--split-a:1.6fr;--split-b:300px">
     <div class="stack">
       <div class="card">
         <div class="form-grid">
@@ -75,7 +75,7 @@ function purchaseFormHTML() {
 
       <div class="card">
         <div class="card-head"><h3>هزینه‌های جانبی و یادداشت</h3></div>
-        <div class="form-grid" style="grid-template-columns:1fr 1fr">
+        <div class="form-grid form-grid-2">
           <label class="fld"><span>کرایه حمل (تومان)</span><input class="inp money" data-cost="freight" value="${toFa(fmt(pd.freight))}" inputmode="numeric"></label>
           <label class="fld"><span>هزینه بسته‌بندی (تومان)</span><input class="inp money" data-cost="packaging" value="${toFa(fmt(pd.packaging))}" inputmode="numeric"></label>
           <label class="fld full"><span>یادداشت</span><textarea class="inp" name="purNote" rows="2">${esc(pd.note)}</textarea></label>
