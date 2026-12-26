@@ -113,6 +113,7 @@ const NAV = [
       { label: 'تنظیمات حسابداری', href: '#/settings/accounting' },
       { label: 'تم و ظاهر', href: '#/settings/theme' },
       { label: 'پشتیبان‌گیری', href: '#/settings/backup' },
+      { label: 'راهنمای کاربری (تصویری)', href: 'docs/training.html', ext: true },
     ],
   },
 ];
@@ -158,7 +159,7 @@ function renderNav() {
     const activeChild = item.children.some((c) => location.hash === c.href);
     return `<div class="nav-group ${isOpen || activeChild ? 'open' : ''}">
       <button class="nav-group-btn" data-group>${icon(item.icon, 18)}<span>${item.label}</span><span class="chev">▾</span></button>
-      <div class="nav-sub">${item.children.map((c) => `<a href="${c.href}" class="${location.hash === c.href ? 'active' : ''}">${c.label}</a>`).join('')}</div>
+      <div class="nav-sub">${item.children.map((c) => `<a href="${c.href}" class="${location.hash === c.href ? 'active' : ''}"${c.ext ? ' target="_blank" rel="noopener" title="در تب جدید باز می‌شود"' : ''}>${c.label}</a>`).join('')}</div>
     </div>`;
   }).join('');
   $$('[data-group]', nav).forEach((btn) => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
@@ -197,7 +198,7 @@ function renderUserFoot() {
   if (!foot) return;
   const u = state.user || { name: 'مدیر سیستم', role: 'admin' };
   foot.innerHTML = `<div class="side-user"><div class="avatar">${esc((u.name || 'م').slice(0, 1))}</div><div style="min-width:0"><div class="side-user-name">${esc(u.name)}</div><div class="side-user-role">${esc(roleLabel(u.role))}</div></div></div>
-    <div class="side-actions"><button class="btn btn-sm btn-ghost" id="sideTheme">${icon('moon', 14)} تم</button><a class="btn btn-sm btn-ghost" href="#/settings/backup">${icon('download', 14)} پشتیبان</a></div>`;
+    <div class="side-actions"><button class="btn btn-sm btn-ghost" id="sideTheme">${icon('moon', 14)} تم</button><a class="btn btn-sm btn-ghost" href="#/settings/backup">${icon('download', 14)} پشتیبان</a><a class="btn btn-sm btn-ghost side-help" href="docs/training.html" target="_blank" rel="noopener">${icon('help', 14)} راهنما</a></div>`;
   document.getElementById('sideTheme')?.addEventListener('click', toggleTheme);
 }
 

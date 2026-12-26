@@ -769,8 +769,8 @@ img { max-width: 100%; display: block; }
 }
 .side-user-name { font-size: 12.5px; font-weight: 600; }
 .side-user-role { font-size: 10.5px; color: var(--sidebar-muted); }
-.side-actions { display: flex; gap: 6px; margin-top: 8px; }
-.side-actions .btn { flex: 1; }
+.side-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.side-actions .btn { flex: 1 1 calc(50% - 3px); }
 
 .shell {
   flex: 1;
