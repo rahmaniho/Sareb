@@ -295,5 +295,10 @@ after 1 reload → help:true · navItem:true · caches:["chaw-v1.3.1-shell","cha
 مانده افتتاحیهٔ کافی تا موجودی نقد منفی نشود. ساخت داده ۳٫۵–۴ ثانیه، حذف ۱۲۰ میلی‌ثانیه.
 
 `npm run verify`: imports OK · rtl 35 · contrast 12 · domain 32 · 57 routes · 48/48 flows · mobile 8 · glass 35 · sw 21 · responsive 45.
-`npm run test:demo`: **۴۲/۴۲** بررسی (پوشش هر بخش، توازن دفاتر، موجودی، رندر ۲۸ مسیر پر، حذف کامل).
+`npm run test:demo`: **۴۸/۴۸** بررسی — پوشش هر بخش، توازن دفاتر، بدون موجودی منفی، رندر ۲۸ مسیر پر،
+دکمه‌های تنظیمات (قبل/بعد از بارگذاری)، حذف کامل، و **ساخت خودکار در نخستین اجرا** + عدم تکرار در رفرش بعدی.
+
+ساخت خودکار: در `boot()` تابع `autoDemoOnce()` فقط اگر سامانه خالی باشد و `meta.demoTried` ثبت نشده باشد
+(و `localStorage['chaw-autodemo'] !== 'off'`) یک بار داده را می‌سازد؛ بعد از حذف داده هم دیگر تکرار نمی‌شود.
+`tests/browser/lib.mjs#seed` هم idempotent شد تا آزمون‌های مرورگر با دادهٔ خودکار تداخل نکنند.
 `npm run audit:responsive`: ۸ اندازه × ۶۰ مسیر — بدون مشکل.

@@ -16,11 +16,15 @@ const check = (ok, msg, extra = '') => {
 const fail = (msg) => check(false, msg);
 
 const browser = await launch();
-const page = await browser.newPage();
+let page = await browser.newPage();
 const pageErrors = [];
 page.on('pageerror', (e) => pageErrors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') pageErrors.push(`console: ${m.text().slice(0, 120)}`); });
 await page.setViewport({ width: 1440, height: 900 });
+// مسیر دستی را می‌سنجیم: ساخت خودکار خاموش
+await page.evaluateOnNewDocument(() => {
+  try { localStorage.setItem('chaw-autodemo', 'off'); } catch { /* ignore */ }
+});
 await page.goto(`${BASE}#/dashboard`, { waitUntil: 'networkidle2' });
 await new Promise((r) => setTimeout(r, 1600));
 
@@ -193,6 +197,62 @@ const after = await page.evaluate(() => ({
   startCard: !!document.querySelector('.demo-start'),
 }));
 check(!after.banner && after.startCard, 'داشبورد به حالت خالی و کارت شروع برگشت');
+
+/* ---------- ۸) ساخت خودکار در نخستین اجرا ---------- */
+// تب تازه (بدون اسکریپت خاموش‌کننده) با همان پروفایل مرورگر
+await page.evaluate(async () => {
+  localStorage.removeItem('chaw-autodemo');
+  const { repo } = await import('/js/core/db.js');
+  await repo.remove('meta', 'demoTried');
+});
+const autoPage = await browser.newPage();
+const autoErrors = [];
+autoPage.on('pageerror', (e) => autoErrors.push(e.message));
+await autoPage.setViewport({ width: 1440, height: 900 });
+await autoPage.goto(`${BASE}#/dashboard`, { waitUntil: 'networkidle2' });
+page = autoPage;
+// انتظار تا پایان ساخت خودکار (تا ۳۰ ثانیه)
+let autoDone = false;
+for (let i = 0; i < 60; i += 1) {
+  const st = await page.evaluate(async () => {
+    const { repo } = await import('/js/core/db.js');
+    const overlay = !!document.querySelector('.prog-overlay');
+    return { sales: repo.all('sales').length, overlay };
+  });
+  if (st.sales > 50 && !st.overlay) { autoDone = true; break; }
+  await new Promise((r) => setTimeout(r, 500));
+}
+const autoState = await page.evaluate(() => ({
+  banner: !!document.querySelector('.demo-banner'),
+  salesKpi: document.querySelector('.kpi')?.innerText.replace(/\n+/g, ' | '),
+}));
+check(autoDone, 'نخستین اجرا در مرورگر تازه، دادهٔ نمونه را خودکار می‌سازد');
+check(autoState.banner, 'پس از ساخت خودکار، نوار «دادهٔ نمونه فعال» نمایش داده می‌شود', autoState.salesKpi);
+
+// اجرای دوباره نباید داده را تکرار کند
+const again = await page.evaluate(async () => {
+  const { repo } = await import('/js/core/db.js');
+  const before = repo.all('sales').length;
+  const app = await import('/js/app.js');
+  void app;
+  return { before };
+});
+await page.reload({ waitUntil: 'networkidle2' });
+await new Promise((r) => setTimeout(r, 3500));
+const againAfter = await page.evaluate(async () => {
+  const { repo } = await import('/js/core/db.js');
+  return repo.all('sales').length;
+});
+check(againAfter === again.before, 'رفرش دوباره، دادهٔ نمونه را تکرار نمی‌کند', `${again.before} → ${againAfter}`);
+
+const finalPurge = await page.evaluate(async () => {
+  const demo = await import('/js/services/demo.js');
+  const db = await import('/js/core/db.js');
+  await demo.purgeDemoData();
+  await db.loadAll();
+  return true;
+});
+void finalPurge;
 
 /* ---------- جمع‌بندی ---------- */
 await browser.close();

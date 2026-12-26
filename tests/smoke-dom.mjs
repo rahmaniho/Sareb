@@ -35,6 +35,8 @@ globalThis.requestAnimationFrame = (fn) => setTimeout(() => fn(Date.now()), 0);
 globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
 globalThis.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
 globalThis.indexedDB = new IDBFactory();
+// ساخت خودکار دادهٔ نمونه در آزمون jsdom خاموش می‌شود (زمان‌بر و بی‌ربط به این آزمون)
+try { window.localStorage.setItem('chaw-autodemo', 'off'); } catch { /* ignore */ }
 globalThis.IDBKeyRange = IDBKeyRange;
 globalThis.structuredClone = globalThis.structuredClone || ((v) => JSON.parse(JSON.stringify(v)));
 window.scrollTo = () => {};

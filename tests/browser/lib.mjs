@@ -112,7 +112,7 @@ export async function launch() {
   });
 }
 
-/** داده نمونه + رندر دوبارهٔ مسیر جاری */
+/** داده نمونه + رندر دوبارهٔ مسیر جاری (idempotent: اگر داده نمونه هست، تکرار نمی‌کند) */
 export async function seed(page) {
   await page.evaluate(async () => {
     const db = await import('/js/core/db.js');
@@ -120,6 +120,7 @@ export async function seed(page) {
     const settings = await import('/js/services/settings.js');
     await settings.ensureBaseData();
     const demo = await import('/js/services/demo.js');
+    if (demo.demoStatus().hasDemo) return;
     await demo.seedDemoData();
   });
   await new Promise((r) => setTimeout(r, 900));
