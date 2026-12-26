@@ -7,7 +7,7 @@ import { repo } from '../core/db.js';
 import { todayISO, money, fmt, num, toFa, esc, sortBy } from '../core/utils.js';
 import { jDate, jDateLong, jalaliMonthRange, presetRange } from '../core/jalaali.js';
 import { icon, card, kpi, table, bindRange, guard, toast, initInputs } from '../ui/components.js';
-import { lineChart, barChart, donut, groupedBars, PALETTE, themeColor } from '../ui/charts.js';
+import { lineChart, barChart, donut, groupedBars, PALETTE, themeColor, compact } from '../ui/charts.js';
 import { partyBalance } from '../services/parties.js';
 import { lowStockProducts, expiringBatches } from '../services/inventory.js';
 import { dueCheques } from '../services/accounting.js';
@@ -92,11 +92,20 @@ export const page = {
   render() {
     const s = repo.get('meta', 'app') || {};
     const d = dashboardData(currentRange);
-    const c = d.cards;
+    /* نشانی مطلق تصویر هیرو تا در هر مسیر میزبانی (ریشه یا زیرپوشه) درست بارگذاری شود */
+function heroUrl() {
+  try {
+    return new URL('assets/img/hero-beans.jpg', document.baseURI).href;
+  } catch {
+    return 'assets/img/hero-beans.jpg';
+  }
+}
+
+const c = d.cards;
     const first = repo.all('sales').length === 0 && repo.all('purchases').length === 0;
     const alerts = d.alerts;
     return `
-    <section class="hero" style="--hero-img:url('./assets/img/hero-beans.jpg')">
+    <section class="hero" style="--hero-img:url('${heroUrl()}')">
       <div class="hero-top">
         <div>
           <div class="hero-eyebrow">${esc(s.business?.nameEn || 'CHAW COFFEE')} · ${esc(s.business?.city || '')}</div>
@@ -180,7 +189,7 @@ export const page = {
         body: donut([
           { label: 'فروش عمده', value: d.charts.mix.wholesale, color: themeColor('--chart-2', '#3B241B') },
           { label: 'فروش خرده', value: d.charts.mix.retail, color: themeColor('--chart-1', '#C69B52') },
-        ], { centerValue: money(d.charts.mix.wholesale + d.charts.mix.retail).slice(0, 8), centerSub: 'تومان', size: 160 }),
+        ], { centerValue: compact(d.charts.mix.wholesale + d.charts.mix.retail), centerSub: 'تومان', size: 160 }),
       })}
       ${card({
         title: 'پرفروش‌ترین برندهای قهوه', sub: 'بر اساس مبلغ فروش',
@@ -264,9 +273,9 @@ function bindRangeHtml() {
   return `<div class="row" style="gap:8px">
     <div class="chips">${chips.map(([k, l]) => `<button class="chip ${k === 'month' ? 'active' : ''}" data-preset="${k}">${l}</button>`).join('')}</div>
     <div class="row" style="gap:6px;margin-inline-start:auto">
-      <input class="inp" data-jdate name="from" value="${jDate(currentRange.from, false)}" style="width:118px;min-height:34px" aria-label="از تاریخ">
+      <input class="inp range-date" data-jdate name="from" value="${jDate(currentRange.from, false)}" aria-label="از تاریخ">
       <span class="muted small">تا</span>
-      <input class="inp" data-jdate name="to" value="${jDate(currentRange.to, false)}" style="width:118px;min-height:34px" aria-label="تا تاریخ">
+      <input class="inp range-date" data-jdate name="to" value="${jDate(currentRange.to, false)}" aria-label="تا تاریخ">
     </div>
   </div>`;
 }

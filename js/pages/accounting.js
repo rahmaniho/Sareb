@@ -59,7 +59,7 @@ function overviewView() {
     ${kpi({ label: 'بدهی به تأمین‌کنندگان', value: money(Math.max(0, num(ap?.balance))), unit: 'تومان', icon: 'truck', tone: 'danger' })}
     ${kpi({ label: 'سود خالص ماه', value: money(pl.netProfit), unit: 'تومان', icon: 'trend', tone: pl.netProfit >= 0 ? 'success' : 'danger', hint: fmtPeriod(range) })}
   </div>
-  <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);align-items:start" class="section">
+  <div class="grid split section" style="--split-a:1.4fr;--split-b:280px">
     <div class="stack">
       ${card({ title: 'درآمد و هزینه ۶ ماه اخیر', sub: 'بر مبنای اسناد حسابداری', body: chart })}
       ${card({

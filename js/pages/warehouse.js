@@ -44,7 +44,7 @@ function inventoryView() {
     ${kpi({ label: 'کالاهای ناموجود', value: toFa(stats.out), unit: 'قلم', icon: 'alert', tone: 'danger' })}
     ${kpi({ label: 'کالاهای کم‌موجود', value: toFa(stats.low), unit: 'قلم', icon: 'bell', tone: 'info' })}
   </div>
-  <div class="grid section" style="grid-template-columns:repeat(${Math.min(whs.length, 4)},1fr)">
+  <div class="grid section wh-grid" style="--wh-cols:${Math.min(whs.length, 4)}">
     ${whs.map((w) => {
     const items = products().filter((p) => stockIn(p.id, w.id) > 0);
     const val = items.reduce((s, p) => s + productValue({ ...p, stock: stockIn(p.id, w.id) }), 0);

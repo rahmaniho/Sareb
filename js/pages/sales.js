@@ -134,11 +134,11 @@ function saleFormHTML() {
     actions: `<button class="btn btn-sm btn-ghost" data-reset>${icon('refresh', 14)} فرم جدید</button>
       <button class="btn btn-sm btn-primary" data-submit>${icon('save', 14)} ${draft.mode === 'proforma' ? 'ثبت پیش‌فاکتور' : 'ثبت فاکتور'}</button>`,
   })}
-  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start" id="saleGrid">
+  <div class="grid split" style="--split-a:1.6fr;--split-b:300px" id="saleGrid">
     <div class="stack">
       <div class="card">
-        <div class="row" style="gap:8px;margin-bottom:12px">
-          <div class="tabs" style="flex:1">
+        <div class="row sale-toolbar" style="gap:8px;margin-bottom:12px">
+          <div class="tabs sale-tabs">
             <button class="${draft.type === 'retail' ? 'active' : ''}" data-type="retail">فروش خرده</button>
             <button class="${draft.type === 'wholesale' ? 'active' : ''}" data-type="wholesale">فروش عمده</button>
           </div>
@@ -160,12 +160,12 @@ function saleFormHTML() {
 
       <div class="card">
         <div class="card-head"><h3>اقلام فاکتور</h3><div class="spacer"></div><span class="small muted" id="lineCount">${toFa(draft.lines.length)} قلم</span></div>
-        <div class="row" style="gap:8px;margin-bottom:10px">
-          <div style="position:relative;flex:1;min-width:200px">
-            <input class="inp" id="productSearch" placeholder="جست‌وجوی کالا / بارکد / برند…" autocomplete="off">
-            <div id="productResults" class="search-panel" style="display:none;position:absolute;top:calc(100% + 4px);inset-inline:0;width:auto;max-height:300px;z-index:30"></div>
+        <div class="row sale-search" style="gap:8px;margin-bottom:10px">
+          <div class="sale-search-field">
+            <input class="inp" id="productSearch" placeholder="جست‌وجوی کالا / بارکد / برند…" autocomplete="off" inputmode="search" aria-label="جست‌وجوی کالا">
+            <div id="productResults" class="search-panel" style="display:none;position:absolute;top:calc(100% + 4px);inset-inline:0;width:auto;max-height:min(300px, 50vh);z-index:30"></div>
           </div>
-          <select aria-label="دستهٔ کالا" class="sel" id="quickCategory" style="max-width:180px"><option value="">همه دسته‌ها</option>${[...new Set(activeProducts().map((p) => p.categoryId))].map((c) => `<option value="${c}">${esc(categoryName(c))}</option>`).join('')}</select>
+          <select aria-label="دستهٔ کالا" class="sel sale-cat" id="quickCategory"><option value="">همه دسته‌ها</option>${[...new Set(activeProducts().map((p) => p.categoryId))].map((c) => `<option value="${c}">${esc(categoryName(c))}</option>`).join('')}</select>
         </div>
         <div id="cartWrap">${cartHTML(plan)}</div>
       </div>
@@ -191,11 +191,14 @@ function saleFormHTML() {
 function cartHTML(plan) {
   if (!draft.lines.length) {
     return `<div class="empty-state" style="padding:28px"><div class="ico">${icon('cart', 36)}</div><h4>سبد خالی است</h4><p>کالا را جست‌وجو کنید یا از فهرست پرشتاب زیر انتخاب کنید.</p>
-      <div class="pill-list" style="justify-content:center">${activeProducts()
+      <div class="pill-list pos-quick">${activeProducts()
         .map((p) => ({ p, stock: stockIn(p.id, draft.warehouseId) }))
         .sort((a, b) => b.stock - a.stock)
         .slice(0, 8)
-        .map(({ p, stock }) => `<button class="chip" data-quick-add="${p.id}">${esc(p.name)} <span class="small muted">${qty(stock)}</span></button>`).join('')}</div></div>`;
+        .map(({ p, stock }) => `<button class="chip pos-quick-item" data-quick-add="${p.id}">
+          <span class="pos-quick-name">${esc(p.name)}</span>
+          <span class="pos-quick-meta">${qty(stock)} ${esc(p.baseUnit)} · ${money(resolvePrice(p, { priceLevel: draft.type === 'wholesale' ? 'wholesale' : 'retail', qty: 1, unit: p.baseUnit }).price)}</span>
+        </button>`).join('')}</div></div>`;
   }
   return `<div class="table-wrap"><table class="tbl">
     <thead><tr><th>کالا</th><th style="width:130px">مقدار / واحد</th><th style="width:112px">قیمت واحد</th><th style="width:96px">تخفیف</th><th style="width:96px">مبلغ</th><th style="width:40px"></th></tr></thead>
@@ -227,10 +230,24 @@ function totalsHTML(plan) {
   const cust = draft.customerId ? customer(draft.customerId) : null;
   const paid = draft.payments.reduce((sum, p) => sum + num(p.amount), 0);
   const total = plan?.total || 0;
+  const items = draft.lines.length;
   return `
+    <div class="pos-bar" role="region" aria-label="سبد فروش">
+      <button class="pos-bar-btn" type="button" data-cart-toggle aria-expanded="false" aria-controls="posSheet">
+        <span class="pos-bar-count">${icon('cart', 16)} ${toFa(items)} قلم</span>
+        <span class="pos-bar-total">${money(total)} <span class="small muted">تومان</span></span>
+        <span class="pos-bar-cta">سبد ${icon('chevron', 14)}</span>
+      </button>
+    </div>
+    <div class="pos-scrim" data-cart-close aria-hidden="true"></div>
+    <div class="pos-sheet" id="posSheet" role="dialog" aria-modal="false" aria-label="سبد فروش">
+      <div class="pos-sheet-head">
+        <b>سبد فروش · ${toFa(items)} قلم</b>
+        <button class="icon-btn" type="button" data-cart-close aria-label="بستن سبد">${icon('close', 16)}</button>
+      </div>
     <div class="card">
       <div class="card-head"><h3>جمع‌بندی فاکتور</h3></div>
-      <div class="form-grid" style="grid-template-columns:1fr 1fr">
+      <div class="form-grid form-grid-2">
         <label class="fld"><span>تخفیف فاکتور</span><input class="inp money" data-summary="discount" value="${toFa(fmt(draft.discount || 0))}" inputmode="numeric"></label>
         <label class="fld"><span>هزینه ارسال</span><input class="inp money" data-summary="shipping" value="${toFa(fmt(draft.shipping || 0))}" inputmode="numeric"></label>
       </div>
@@ -259,6 +276,7 @@ function totalsHTML(plan) {
       <div class="row between"><span class="small muted">پرداخت‌شده</span><b>${money(paid)}</b></div>
       <div class="row between"><span class="small muted">مانده</span><b>${money(Math.max(0, total - paid))}</b></div>
       <button class="btn btn-primary btn-block submit-sticky" style="margin-top:12px" data-submit>${icon('save', 15)} ${draft.mode === 'proforma' ? 'ثبت پیش‌فاکتور' : 'ثبت نهایی فاکتور'}</button>
+    </div>
     </div>`;
 }
 function row2(label, value) {
@@ -598,8 +616,20 @@ let resultsCloseBound = false;
 
 function rerenderForm() {
   if (!formRoot) return;
+  document.body.classList.remove('cart-open');
   formRoot.innerHTML = saleFormHTML();
   initInputs(formRoot);
+}
+
+if (typeof document !== 'undefined' && !document.__chawCartEsc) {
+  document.__chawCartEsc = true;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('cart-open')) {
+      document.body.classList.remove('cart-open');
+      document.querySelector('[data-cart-toggle]')?.setAttribute('aria-expanded', 'false');
+      document.querySelector('[data-cart-toggle]')?.focus({ preventScroll: true });
+    }
+  });
 }
 
 function mountForm(root, params, ctx) {
@@ -612,6 +642,20 @@ function mountForm(root, params, ctx) {
   const lineIndex = (el, attr) => Number(el.getAttribute(attr));
 
   root.addEventListener('click', async (e) => {
+    // سبد موبایل (کشوی پایین) پیش از هر منطق دیگری
+    const cartToggle = e.target.closest('[data-cart-toggle]');
+    if (cartToggle && inForm()) {
+      const open = !document.body.classList.contains('cart-open');
+      document.body.classList.toggle('cart-open', open);
+      cartToggle.setAttribute('aria-expanded', String(open));
+      if (open) root.querySelector('.pos-sheet [data-submit]')?.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-cart-close]')) {
+      document.body.classList.remove('cart-open');
+      document.querySelector('[data-cart-toggle]')?.setAttribute('aria-expanded', 'false');
+      return;
+    }
     if (!inForm()) return;
     const t = e.target;
     const typeBtn = t.closest('[data-type]');

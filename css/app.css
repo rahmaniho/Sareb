@@ -650,7 +650,8 @@ img { max-width: 100%; display: block; }
 .sidebar {
   position: fixed;
   inset-block: 0;
-  inset-inline-end: 0;
+  /* در RTL لبهٔ راست = inline-start؛ با inline-end منو اشتباهاً سمت چپ می‌نشست */
+  inset-inline-start: 0;
   width: var(--sidebar-w);
   background: var(--sidebar-bg);
   color: var(--sidebar-ink);
@@ -658,7 +659,7 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   z-index: 60;
   transition: width 0.28s var(--ease), transform 0.3s var(--ease);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.04);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.04);
 }
 .sidebar::after {
   content: '';
@@ -774,7 +775,7 @@ img { max-width: 100%; display: block; }
 .shell {
   flex: 1;
   min-width: 0;
-  margin-inline-end: var(--sidebar-w);
+  margin-inline-start: var(--sidebar-w);
   transition: margin 0.28s var(--ease);
   display: flex;
   flex-direction: column;
@@ -783,7 +784,7 @@ img { max-width: 100%; display: block; }
 /* حالت جمع‌شده فقط روی دسکتاپ معنا دارد؛ در موبایل کشو همیشه کامل باز می‌شود */
 @media (min-width: 901px) {
   body.side-collapsed .sidebar { width: var(--sidebar-w-collapsed); }
-  body.side-collapsed .shell { margin-inline-end: var(--sidebar-w-collapsed); }
+  body.side-collapsed .shell { margin-inline-start: var(--sidebar-w-collapsed); }
   body.side-collapsed .brand-text,
   body.side-collapsed .side-search,
   body.side-collapsed .nav-link span:not(.ico),
@@ -964,6 +965,14 @@ main.view { flex: 1; padding: 20px; max-width: 1560px; width: 100%; margin: 0 au
 
 /* ---------- فرم ---------- */
 .form-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* چیدمان دو ستونی صفحات کاری (فروش، خرید، کالا، حسابداری، مشتریان) */
+.split {
+  grid-template-columns: minmax(0, var(--split-a, 1.6fr)) minmax(0, var(--split-b, 300px));
+  align-items: start;
+}
+.wh-grid { grid-template-columns: repeat(var(--wh-cols, 4), minmax(0, 1fr)); }
 .form-grid .full { grid-column: 1 / -1; }
 .fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .fld > span, .fld-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -1009,7 +1018,7 @@ textarea.inp { min-height: 80px; resize: vertical; }
 
 /* ---------- جدول ---------- */
 .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
-table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: min(560px, 100%); }
 table.tbl th {
   position: sticky; top: 0; z-index: 2;
   background: var(--surface-2);
@@ -1255,7 +1264,12 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
 }
 @media (max-width: 1080px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-bento > * { grid-column: span 12 !important; }
+  /* بنتوی داشبورد: دو ستون متعادل به‌جای یک ستون تمام‌عرض */
+  .grid-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-bento > * { grid-column: auto !important; }
+  .split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 260px); }
+  .form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wh-grid { grid-template-columns: repeat(min(var(--wh-cols, 4), 2), minmax(0, 1fr)); }
   .global-search { display: none; }
 }
 @media (max-width: 900px) {
@@ -1275,7 +1289,7 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
     display: block; position: fixed; inset: 0; z-index: 55;
     background: rgba(20, 13, 10, 0.5); backdrop-filter: blur(2px);
   }
-  .shell { margin-inline-end: 0; }
+  .shell { margin-inline-start: 0; }
   main.view { padding: 14px 12px calc(96px + env(safe-area-inset-bottom)); }
   .topbar { padding: 0 12px; gap: 8px; }
   .topbar-title h1 { font-size: 14px; }
@@ -1302,8 +1316,6 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
     border: 3px solid var(--bg);
   }
   [data-scheme='dark'] .mobile-nav .fab { background: var(--gold); color: #241811; }
-  .grid-2 { grid-template-columns: 1fr; }
-  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { padding: 13px; }
   .kpi-value { font-size: 17px; }
   .hero { padding: 18px; }
@@ -1320,7 +1332,10 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
   .modal-foot { padding-bottom: calc(13px + env(safe-area-inset-bottom)); }
   .toast-root { inset-block-end: 86px; inset-inline: 12px; }
   .toast { max-width: none; }
-  .form-grid { grid-template-columns: 1fr; }
+  /* تبلت: فرم‌ها دو ستونی؛ موبایل (≤۶۰۰px) تک‌ستونی می‌شوند */
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .wh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs { padding: 3px; }
   .table-wrap { border: 0; }
   table.tbl thead { display: none; }
@@ -1349,15 +1364,31 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
 }
 @keyframes sheetIn { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 
+/* موبایل کوچک (۳۲۰–۴۲۰): فشرده‌سازی نهایی */
 @media (max-width: 420px) {
   main.view { padding: 12px 9px 92px; }
-  .kpi { padding: 12px; }
-  .kpi-value { font-size: 17px; }
   .card { padding: 13px; }
   .hero h2 { font-size: 18px; }
   .hero-stats { gap: 14px; }
   .btn { font-size: 12px; }
+  .report-grid, .theme-gallery { grid-template-columns: 1fr; }
+  .grid-3, .grid-4, .grid-bento { grid-template-columns: 1fr; }
+  .topbar-title h1 { font-size: 13.5px; }
 }
+
+/* ---------- سبد فروش: نوار شناور + کشوی پایین (موبایل) ---------- */
+.pos-bar, .pos-scrim, .pos-sheet-head { display: none; }
+.pos-sheet { display: contents; }
+.sale-search-field { position: relative; flex: 1 1 220px; min-width: 0; }
+.sale-cat { max-width: 180px; }
+/* فیلتر بازه: اندازه‌های پایه (در موبایل بازنویسی می‌شود) */
+.range-date { width: 120px; min-height: 34px; }
+.pos-quick-item {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  line-height: 1.5; text-align: start;
+}
+.pos-quick-name { font-weight: 600; }
+.pos-quick-meta { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- پالایش موبایل: هدف لمس، فیلترها، متن‌های بلند ---------- */
 .table-wrap, .tabs, .card, .modal-body, .modal-card, .invoice-sheet, .hero, .theme-card { overflow-wrap: anywhere; }
@@ -1367,14 +1398,103 @@ main.view, .card, .grid-bento > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-w
 
 @media screen and (max-width: 900px) {
   .mobile-nav a { min-height: 46px; justify-content: center; }
-  .row > .sel, .row > .inp, .row > input[type='search'], .row > input[type='text'] {
+  /* هدف لمس استاندارد: چک‌باکس‌ها و ردیف‌های چک */
+  .check { min-height: 44px; display: flex; align-items: center; gap: 10px; padding-block: 4px; }
+  input[type='checkbox'], input[type='radio'] { width: 20px; height: 20px; accent-color: var(--gold); flex: 0 0 20px; }
+  .alert-group { font-size: 11px; }
+  /* دکمه‌های آیکونی و ردیف ابزارها */
+  .icon-btn, .topbar-actions > * { min-width: 40px; min-height: 40px; }
+  .card-head .btn-sm, .section-head .btn-sm { min-height: 38px; }
+  .row > .sel, .row > .inp:not([data-jdate]), .row > input[type='search'], .row > input[type='text'] {
     flex: 1 1 100%; max-width: 100% !important;
   }
+  /* جفت تاریخ‌ها کنار هم می‌مانند تا فضای عمودی تلف نشود */
+  .row > .inp[data-jdate], .range-date { flex: 1 1 120px; min-width: 110px; width: auto; min-height: 42px; }
+  /* نوار تب در موبایل تمام‌عرض و قابل اسکرول افقی (بدون بریدگی) */
+  .row > .tabs { flex: 1 1 100%; }
+  .tabs {
+    max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .tabs > * { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; min-height: 38px; }
+  .row > .btn, .row > .btn-sm { flex: 1 1 auto; }
   .modal-foot { flex-wrap: wrap; }
   .modal-foot .btn { flex: 1 1 auto; }
   .page-head .actions .btn, .section-head .btn-row .btn { flex: 1 1 auto; }
   .table-wrap { -webkit-overflow-scrolling: touch; }
   .invoice-totals, .invoice-totals table { width: 100% !important; }
+}
+
+@media screen and (max-width: 900px) {
+  /* نوار ابزار فروش: تب‌ها یک ردیف کامل، دکمه‌ها دو ستون هم‌اندازه */
+  .sale-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sale-toolbar .tabs { grid-column: 1 / -1; width: 100%; }
+  .sale-toolbar .btn { width: 100%; justify-content: center; min-height: 44px; }
+  .sale-search { flex-direction: column; align-items: stretch; }
+  .sale-search-field { flex: 1 1 auto; }
+  .sale-search .sale-cat { max-width: none; width: 100%; min-height: 44px; }
+  #productSearch { min-height: 46px; }
+  .pos-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pos-quick-item {
+    display: flex; width: 100%; min-height: 62px; padding: 9px 10px;
+    border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+    white-space: normal; align-items: stretch;
+  }
+  .pos-quick-name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .pos-quick-item:active { background: var(--gold-soft, rgba(198, 155, 82, 0.16)); }
+
+  /* نوار جمع‌بندی شناور بالای ناوبری پایین */
+  .pos-bar {
+    display: block; position: fixed; inset-inline: 10px;
+    inset-block-end: calc(82px + env(safe-area-inset-bottom));
+    z-index: 51; pointer-events: none;
+  }
+  .pos-bar-btn {
+    pointer-events: auto; width: 100%; display: flex; align-items: center; gap: 8px;
+    min-height: 52px; padding: 8px 12px; border: 0; border-radius: 16px;
+    background: var(--espresso); color: #F7EFE2;
+    box-shadow: 0 12px 28px rgba(28, 18, 14, 0.35);
+    font: inherit; font-size: 12px; cursor: pointer;
+  }
+  [data-scheme='dark'] .pos-bar-btn { background: var(--gold); color: #241811; }
+  .pos-bar-count { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+  .pos-bar-total {
+    margin-inline-start: auto; font-weight: 800; font-size: 13.5px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .pos-bar-cta { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; opacity: 0.92; }
+  .pos-bar-cta svg { transform: rotate(180deg); }
+
+  /* کشوی پایین سبد */
+  .pos-sheet {
+    display: flex; flex-direction: column; gap: 10px;
+    position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 63;
+    max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 12px calc(88px + env(safe-area-inset-bottom));
+    background: var(--bg); color: var(--ink);
+    border-start-start-radius: 22px; border-start-end-radius: 22px;
+    box-shadow: 0 -20px 48px rgba(20, 13, 10, 0.32);
+    transform: translateY(105%); visibility: hidden;
+    transition: transform 0.32s var(--ease), visibility 0.32s;
+  }
+  body.cart-open .pos-sheet { transform: none; visibility: visible; }
+  body.cart-open { overflow: hidden; }
+  body.cart-open .pos-scrim {
+    display: block; position: fixed; inset: 0; z-index: 62;
+    background: rgba(20, 13, 10, 0.45); backdrop-filter: blur(2px);
+  }
+  .pos-sheet-head {
+    display: flex; align-items: center; gap: 8px;
+    position: sticky; inset-block-start: 0; z-index: 2;
+    padding: 6px 2px 8px; background: var(--bg);
+  }
+  .pos-sheet-head b { margin-inline-end: auto; font-size: 13px; }
+  /* دکمهٔ ثبت داخل کشو در انتهای محتوا می‌آید تا روی متن نیفتد */
+  .pos-sheet .submit-sticky { position: static; }
+  .pos-sheet > .card:last-child { padding-bottom: 4px; }
+  /* محتوای صفحه نباید زیر نوار سبد پنهان شود */
+  main.view:has(#saleGrid) { padding-bottom: calc(152px + env(safe-area-inset-bottom)); }
 }
 
 @media screen and (max-width: 420px) {
@@ -1605,11 +1725,19 @@ img, svg, canvas, video { max-width: 100%; }
   .app, .shell { min-height: 100dvh; }
   .toast-root { inset-block-end: calc(84px + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 420px) {
-  .report-grid, .theme-gallery { grid-template-columns: 1fr; }
-  .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .kpi-value { font-size: 16px; }
-  .topbar-title h1 { font-size: 13.5px; }
+@media (max-width: 600px) {
+  .grid-2, .grid-bento { grid-template-columns: minmax(0, 1fr); }
+  .form-grid, .form-grid-2, .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  /* کارت آماری فشرده: برچسب و مبلغ در یک ردیف تا فضای عمودی تلف نشود */
+  .kpi {
+    flex-direction: row; flex-wrap: wrap; align-items: center;
+    gap: 4px 8px; padding: 10px 12px;
+  }
+  .kpi-top { flex: 1 1 auto; min-width: 0; }
+  .kpi-label { font-size: 11px; }
+  .kpi-value { margin-inline-start: auto; font-size: 15px; letter-spacing: -0.01em; }
+  .kpi-value small { font-size: 10px; }
+  .kpi-foot { flex: 1 1 100%; font-size: 10.5px; }
 }
 @media (hover: none) {
   .icon-btn:hover, .card:hover, .theme-card:hover, .report-card:hover { transform: none; }
@@ -1708,7 +1836,7 @@ img, svg, canvas, video { max-width: 100%; }
 /* سفید اپل: سایدبار سفید، ورودی‌های فرورفته، آیتم فعال سبزِ نرم */
 [data-theme='apple-white'] .sidebar {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 250, 0.96));
-  border-inline-start: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   box-shadow: -8px 0 28px rgba(163, 177, 205, 0.22);
 }
 [data-theme='apple-white'] .sidebar::after { opacity: 0.25; }
@@ -1878,7 +2006,7 @@ img, svg, canvas, video { max-width: 100%; }
   background: linear-gradient(184deg, rgba(248, 251, 255, 0.84), rgba(233, 240, 252, 0.7) 58%, rgba(220, 233, 250, 0.64));
   -webkit-backdrop-filter: blur(26px) saturate(185%);
   backdrop-filter: blur(26px) saturate(185%);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.85);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: -18px 0 46px rgba(38, 63, 115, 0.13), inset 1px 0 0 rgba(255, 255, 255, 0.9);
   color: var(--sidebar-ink);
 }
@@ -2280,8 +2408,8 @@ img, svg, canvas, video { max-width: 100%; }
 @media screen and (max-width: 900px) {
   [data-theme='apple-crystal-glass'] body { background-attachment: scroll; }
   [data-theme='apple-crystal-glass'] .sidebar {
-    border-start-start-radius: 26px;
-    border-end-start-radius: 26px;
+    border-start-end-radius: 26px;
+    border-end-end-radius: 26px;
     box-shadow: -8px 0 34px rgba(38, 63, 115, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.9);
   }
   [data-theme='apple-crystal-glass'] .mobile-nav {
