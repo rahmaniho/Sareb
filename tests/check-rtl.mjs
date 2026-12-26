@@ -69,9 +69,10 @@ check('حالت لمسی، افکت‌های hover را خنثی می‌کند',
 
 /* ---------- ۵) تم‌های برنامه: هماهنگی JS و CSS ---------- */
 const ids = [...themeJs.matchAll(/\{\s*id:\s*'([a-z-]+)'/g)].map((m) => m[1]);
-check('در JS یازده تم تعریف شده است', ids.length === 11, ids.join(','));
+check('در JS دوازده تم تعریف شده است', ids.length === 12, ids.join(','));
 check('تم‌های پایهٔ روشن و تیره در فهرست هستند', ids.includes('light') && ids.includes('dark'), ids.join(','));
 check('تم سفید اپل فقط روشن است', /id: 'apple-white'[^}]*scheme: 'light'/.test(themeJs));
+check('تم کریستالی سه‌بعدی روشن و در فهرست تم‌هاست', /id: 'apple-crystal-glass'[^}]*label: '[^']+'[^}]*scheme: 'light'/.test(themeJs));
 const missingCss = ids.filter((id) => !new RegExp(`\\[data-theme='${id}'\\]`).test(css));
 check('برای هر تم، بلوک CSS وجود دارد', missingCss.length === 0, missingCss.join(','));
 const previews = ids.filter((id) => !new RegExp(`\\[data-preview='${id}'\\]`).test(css));

@@ -333,7 +333,7 @@ document.body.classList.remove('search-open');
 
 // ۱۵) شش تم برنامه
 const { THEMES, applyTheme } = await import('../js/ui/theme.js');
-flow('یازده تم برنامه تعریف شده است', THEMES.length === 11, THEMES.map((t) => t.id).join(','));
+flow('دوازده تم برنامه تعریف شده است', THEMES.length === 12, THEMES.map((t) => t.id).join(','));
 let themeOk = true;
 const themeLog = [];
 for (const t of THEMES) {
@@ -348,7 +348,7 @@ flow('هر تم، نام/طرح/رنگ مرورگر را درست اعمال و 
 // گالری تم در تنظیمات
 h('#/settings/theme');
 await sleep(300);
-flow('گالری تنظیمات همهٔ تم‌ها را نشان می‌دهد', document.querySelectorAll('[data-set-theme]').length === 11, `${document.querySelectorAll('[data-set-theme]').length} کارت`);
+flow('گالری تنظیمات همهٔ تم‌ها را نشان می‌دهد', document.querySelectorAll('[data-set-theme]').length === 12, `${document.querySelectorAll('[data-set-theme]').length} کارت`);
 const appleCard = document.querySelector('[data-set-theme="apple-white"]');
 if (appleCard) fires(appleCard);
 await sleep(700);
@@ -359,6 +359,36 @@ const darkCard = document.querySelector('[data-set-theme="dark-premium"]');
 if (darkCard) fires(darkCard);
 await sleep(700);
 flow('تم تیرهٔ لوکس از گالری اعمال می‌شود', document.documentElement.dataset.theme === 'dark-premium' && document.documentElement.dataset.scheme === 'dark', document.documentElement.dataset.theme);
+const crystalCard = document.querySelector('[data-set-theme="apple-crystal-glass"]');
+if (crystalCard) fires(crystalCard);
+await sleep(700);
+flow('تم کریستالی سه‌بعدی از گالری اعمال و ذخیره می‌شود',
+  document.documentElement.dataset.theme === 'apple-crystal-glass'
+  && document.documentElement.dataset.scheme === 'light'
+  && document.getElementById('metaThemeColor').getAttribute('content') === '#DCE9FA'
+  && localStorage.getItem('chaw-theme') === 'apple-crystal-glass',
+  `${document.documentElement.dataset.theme}/${document.getElementById('metaThemeColor').getAttribute('content')}`);
+// بازگشت به تم قبلی: انتخاب دوبارهٔ تم دیگر باید کار کند
+const backCard = document.querySelector('[data-set-theme="apple-white"]');
+if (backCard) fires(backCard);
+await sleep(700);
+flow('بازگشت از تم کریستالی به تم قبلی کار می‌کند',
+  document.documentElement.dataset.theme === 'apple-white' && localStorage.getItem('chaw-theme') === 'apple-white',
+  document.documentElement.dataset.theme);
+// پیمایش صفحات سنگین زیر تم کریستالی: نباید خطای اجرایی بدهد
+applyTheme('apple-crystal-glass');
+const crystalErrors = [];
+const origConsoleError = console.error;
+console.error = (...a) => crystalErrors.push(a.map(String).join(' '));
+for (const r of ['#/dashboard', '#/sales/new', '#/products', '#/reports', '#/warehouse/count', '#/accounting/journal', '#/settings/theme']) {
+  h(r);
+  await sleep(240);
+}
+console.error = origConsoleError;
+const crystalRealErrors = crystalErrors.filter((e) => !/Could not parse CSS|Not implemented/.test(e));
+flow('صفحات سنگین زیر تم کریستالی بدون خطای اجرایی رندر می‌شوند',
+  crystalRealErrors.length === 0 && document.querySelectorAll('main.view .card').length > 0,
+  crystalRealErrors.slice(0, 2).join(' | '));
 applyTheme('light');
 
 const failedFlows = flows.filter((f) => !f.ok);

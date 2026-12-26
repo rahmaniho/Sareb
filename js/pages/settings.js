@@ -271,7 +271,7 @@ function themeView() {
       <span class="small muted">${esc(t.sub)}</span>
     </button>`;
   return `
-  ${pageHead({ title: 'تم و ظاهر', sub: `${toFa(THEMES.length)} تم آماده — از تم‌های روشن و تیره تا شیشه‌ای، بنتو، نئومورفیسم و تیرهٔ لوکس`, back: '#/settings',
+  ${pageHead({ title: 'تم و ظاهر', sub: `${toFa(THEMES.length)} تم آماده — کریستالی سه‌بعدی، شیشه‌ای، بنتو، نئومورفیسم، سوئیسی و تیرهٔ لوکس`, back: '#/settings',
     actions: `<button class="btn btn-sm btn-ghost" data-theme-toggle>${icon('refresh', 14)} جابه‌جایی روشن/تیره</button>` })}
   <div class="grid grid-4 section">
     ${kpi({ label: 'تم فعلی', value: esc(info.label), icon: 'settings', tone: 'gold' })}

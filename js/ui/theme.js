@@ -51,6 +51,10 @@ export const THEMES = [
     id: 'botanical', label: 'طبیعت سبز', sub: 'روشن · مریم‌گلی و خاکی', scheme: 'light', meta: '#F3F5EE',
     swatches: ['#F3F5EE', '#E7EDDB', '#2F4A3E', '#52796F'],
   },
+  {
+    id: 'apple-crystal-glass', label: 'شیشه‌ای کریستالی سه‌بعدی', sub: 'روشن · Premium Glass، نئومورفیسم سه‌بعدی', scheme: 'light', meta: '#DCE9FA',
+    swatches: ['#DCE9FA', '#F8FBFF', '#2679DB', '#9A83ED'],
+  },
 ];
 
 export const THEME_IDS = THEMES.map((t) => t.id);

@@ -148,6 +148,14 @@ export function sparkline(values, { width = 110, height = 30, color = 'var(--gol
 }
 
 /* پالت نمودار از توکن‌های تم می‌آید تا هر تم رنگ‌های خودش را داشته باشد */
+/** رنگ یک توکن CSS تمِ فعال (برای سری‌های SVG که رنگ را از اتریبیوت می‌گیرند) */
+export function themeColor(name, fallback = '#C69B52') {
+  try {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  } catch { return fallback; }
+}
+
 export const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)', 'var(--chart-8)'];
 
 export { compact };

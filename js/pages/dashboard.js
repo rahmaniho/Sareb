@@ -7,7 +7,7 @@ import { repo } from '../core/db.js';
 import { todayISO, money, fmt, num, toFa, esc, sortBy } from '../core/utils.js';
 import { jDate, jDateLong, jalaliMonthRange, presetRange } from '../core/jalaali.js';
 import { icon, card, kpi, table, bindRange, guard, toast, initInputs } from '../ui/components.js';
-import { lineChart, barChart, donut, groupedBars, PALETTE } from '../ui/charts.js';
+import { lineChart, barChart, donut, groupedBars, PALETTE, themeColor } from '../ui/charts.js';
 import { partyBalance } from '../services/parties.js';
 import { lowStockProducts, expiringBatches } from '../services/inventory.js';
 import { dueCheques } from '../services/accounting.js';
@@ -161,15 +161,15 @@ export const page = {
         title: 'روند فروش و سود روزانه', sub: '۱۴ روز اخیر',
         actions: `<a class="btn btn-sm btn-ghost" href="#/reports/sales-daily">جزئیات</a>`,
         body: lineChart(d.charts.daily.map((x) => x.label), [
-          { name: 'فروش', color: '#C69B52', data: d.charts.daily.map((x) => x.revenue) },
-          { name: 'سود ناخالص', color: '#27845D', data: d.charts.daily.map((x) => x.profit) },
+          { name: 'فروش', color: themeColor('--chart-1', '#C69B52'), data: d.charts.daily.map((x) => x.revenue) },
+          { name: 'سود ناخالص', color: themeColor('--chart-3', '#27845D'), data: d.charts.daily.map((x) => x.profit) },
         ], { height: 230 }),
       })}
       ${card({
         title: 'فروش در برابر خرید (ماهانه)', sub: 'شش ماه اخیر',
         body: groupedBars(d.charts.monthly.map((m) => m.label), [
-          { name: 'فروش خالص', color: '#C69B52', data: d.charts.monthly.map((m) => m.revenue) },
-          { name: 'خرید', color: '#3B241B', data: d.charts.monthly.map((m) => m.purchases) },
+          { name: 'فروش خالص', color: themeColor('--chart-1', '#C69B52'), data: d.charts.monthly.map((m) => m.revenue) },
+          { name: 'خرید', color: themeColor('--chart-2', '#3B241B'), data: d.charts.monthly.map((m) => m.purchases) },
         ], { height: 230 }),
       })}
     </div>
@@ -178,8 +178,8 @@ export const page = {
       ${card({
         title: 'ترکیب فروش عمده و خرده', sub: 'بر اساس مبلغ خالص',
         body: donut([
-          { label: 'فروش عمده', value: d.charts.mix.wholesale, color: '#3B241B' },
-          { label: 'فروش خرده', value: d.charts.mix.retail, color: '#C69B52' },
+          { label: 'فروش عمده', value: d.charts.mix.wholesale, color: themeColor('--chart-2', '#3B241B') },
+          { label: 'فروش خرده', value: d.charts.mix.retail, color: themeColor('--chart-1', '#C69B52') },
         ], { centerValue: money(d.charts.mix.wholesale + d.charts.mix.retail).slice(0, 8), centerSub: 'تومان', size: 160 }),
       })}
       ${card({
