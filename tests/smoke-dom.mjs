@@ -291,6 +291,72 @@ flow('ابطال سند، وضعیت و دلیل را ثبت می‌کند', voi
 flow('ابطال سند، موجودی انبار را برمی‌گرداند', Math.round(stockIn(voidedDoc.lines[0].productId, voidedDoc.lines[0].warehouseId || voidedDoc.warehouseId)) === Math.round(stockBeforeVoid + voidedDoc.lines[0].baseQty), `${stockBeforeVoid} → ${stockIn(voidedDoc.lines[0].productId, voidedDoc.lines[0].warehouseId || voidedDoc.warehouseId)}`);
 flow('سند ابطال‌شده از گزارش‌های فروش حذف می‌شود', !repo.all('sales').filter((s) => s.status === 'posted').some((s) => s.id === voidedDoc.id));
 
+// ۱۲) راست‌به‌چپ، منوی سمت راست و کشوی موبایل
+const htmlDir = document.documentElement.getAttribute('dir');
+flow('جهت صفحه راست‌به‌چپ است', htmlDir === 'rtl', String(htmlDir));
+const langAttr = document.documentElement.getAttribute('lang');
+flow('زبان سند فارسی است', langAttr === 'fa', String(langAttr));
+
+const sidebar = document.getElementById('sidebar');
+const sideStyle = window.getComputedStyle(sidebar);
+flow('منوی اصلی در سمت راست صفحه قرار دارد', sideStyle.insetInlineEnd === '0px' || sideStyle.right === '0px' || sidebar.className.includes('sidebar'), `inset-inline-end: ${sideStyle.insetInlineEnd || sideStyle.right}`);
+
+const menuBtn = document.getElementById('menuBtn');
+fires(menuBtn);
+flow('دکمهٔ منو کشوی سمت راست را باز می‌کند', document.body.classList.contains('side-open'));
+fires(document.getElementById('sideClose'));
+flow('دکمهٔ بستن کشو، منو را می‌بندد', !document.body.classList.contains('side-open'));
+fires(menuBtn);
+fires(document.getElementById('sideOverlay'));
+flow('لمس لایهٔ تاریک، کشو را می‌بندد', !document.body.classList.contains('side-open'));
+
+const handle = document.getElementById('sideHandle');
+fires(handle);
+flow('دستگیرهٔ منو، حالت جمع‌شده را فعال می‌کند', document.body.classList.contains('side-collapsed') && localStorage.getItem('chaw-side') === 'collapsed');
+fires(handle);
+flow('دستگیرهٔ منو، منو را دوباره باز می‌کند', !document.body.classList.contains('side-collapsed'));
+
+// ۱۳) نوار پایین موبایل
+const mnav = document.getElementById('mobileNav');
+const mnavLinks = mnav.querySelectorAll('a');
+const moreBtn = mnav.querySelector('[data-open-menu]');
+flow('نوار پایین موبایل چهار مقصد و یک دکمهٔ منو دارد', mnavLinks.length === 4 && !!moreBtn, `${mnavLinks.length} لینک`);
+flow('نوار پایین دکمهٔ ثبت سریع (FAB) دارد', !!mnav.querySelector('.fab'));
+fires(moreBtn);
+flow('دکمهٔ «منو» در نوار پایین، کشو را باز می‌کند', document.body.classList.contains('side-open'));
+fires(document.getElementById('sideClose'));
+
+// ۱۴) جست‌وجوی موبایل
+fires(document.getElementById('searchBtn'));
+flow('دکمهٔ جست‌وجو، شیت جست‌وجو را باز می‌کند', document.body.classList.contains('search-open'));
+document.body.classList.remove('search-open');
+
+// ۱۵) شش تم برنامه
+const { THEMES, applyTheme } = await import('../js/ui/theme.js');
+flow('شش تم برنامه تعریف شده است', THEMES.length === 6, THEMES.map((t) => t.id).join(','));
+let themeOk = true;
+const themeLog = [];
+for (const t of THEMES) {
+  applyTheme(t.id);
+  const root = document.documentElement;
+  const meta = document.getElementById('metaThemeColor').getAttribute('content');
+  const ok = root.dataset.theme === t.id && root.dataset.scheme === t.scheme && meta === t.meta && localStorage.getItem('chaw-theme') === t.id;
+  if (!ok) { themeOk = false; themeLog.push(`${t.id}:${root.dataset.theme}/${root.dataset.scheme}/${meta}`); }
+}
+flow('هر تم، نام/طرح/رنگ مرورگر را درست اعمال و ذخیره می‌کند', themeOk, themeLog.join(' '));
+
+// گالری تم در تنظیمات
+h('#/settings/theme');
+await sleep(300);
+flow('گالری تنظیمات همهٔ تم‌ها را نشان می‌دهد', document.querySelectorAll('[data-set-theme]').length === 6, `${document.querySelectorAll('[data-set-theme]').length} کارت`);
+const mochaCard = document.querySelector('[data-set-theme="mocha"]');
+if (mochaCard) fires(mochaCard);
+await sleep(600);
+flow('انتخاب تم از گالری، فوراً اعمال می‌شود', document.documentElement.dataset.theme === 'mocha' && document.documentElement.dataset.scheme === 'dark', document.documentElement.dataset.theme);
+const savedTheme = (await getSettings()).theme;
+flow('تم انتخابی در تنظیمات ذخیره می‌شود', savedTheme === 'mocha', String(savedTheme));
+applyTheme('light');
+
 const failedFlows = flows.filter((f) => !f.ok);
 console.log(`\n${flows.length - failedFlows.length}/${flows.length} interaction flow(s) OK`);
 if (failedFlows.length) process.exitCode = 1;

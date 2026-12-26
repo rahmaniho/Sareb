@@ -3,6 +3,7 @@
    ============================================================ */
 
 import { repo, destroyDB, loadAll } from '../core/db.js';
+import { THEMES, themeInfo } from '../ui/theme.js';
 import { money, fmt, num, toFa, esc, todayISO, sortBy, download } from '../core/utils.js';
 import { jDate, jDateLong } from '../core/jalaali.js';
 import {
@@ -250,28 +251,54 @@ function accountingSettingsView() {
 }
 
 function themeView() {
-  const s = getSettings();
   const theme = document.documentElement.dataset.theme || 'light';
+  const info = themeInfo(theme);
+  const darkCount = THEMES.filter((t) => t.scheme === 'dark').length;
   return `
-  ${pageHead({ title: 'تم و ظاهر', sub: 'دو تم کامل روشن و تاریک با پالت قهوه', back: '#/settings' })}
-  <div class="grid grid-2 section" style="align-items:start">
-    <div class="card"><div class="card-head"><h3>انتخاب تم</h3></div>
-      <div class="grid grid-2" style="gap:10px">
-        <button class="theme-card ${theme === 'light' ? 'active' : ''}" data-set-theme="light">
-          <div class="swatches"><i style="background:#F8F6F1"></i><i style="background:#F3EBDD"></i><i style="background:#3B241B"></i><i style="background:#C69B52"></i></div>
-          <b>روشن</b><span class="small muted">کرم و اسپرسو</span></button>
-        <button class="theme-card ${theme === 'dark' ? 'active' : ''}" data-set-theme="dark">
-          <div class="swatches"><i style="background:#16100D"></i><i style="background:#211713"></i><i style="background:#F3EBDD"></i><i style="background:#C69B52"></i></div>
-          <b>تاریک</b><span class="small muted">شبانه، مناسب کار طولانی</span></button>
-      </div>
-      <div class="hint">تم انتخابی در همین دستگاه ذخیره می‌شود و در اجرای بعدی حفظ می‌گردد.</div>
+  ${pageHead({ title: 'تم و ظاهر', sub: `${toFa(THEMES.length)} تم آمادهٔ پالت قهوه — انتخاب فوری و ماندگار`, back: '#/settings',
+    actions: `<button class="btn btn-sm btn-ghost" data-theme-toggle>${icon('refresh', 14)} جابه‌جایی روشن/تیره</button>` })}
+  <div class="grid grid-4 section">
+    ${kpi({ label: 'تم فعلی', value: esc(info.label), icon: 'settings', tone: 'gold' })}
+    ${kpi({ label: 'طرح رنگ', value: info.scheme === 'dark' ? 'تیره' : 'روشن', icon: info.scheme === 'dark' ? 'moon' : 'sun', tone: 'info' })}
+    ${kpi({ label: 'تعداد تم‌ها', value: toFa(THEMES.length), unit: 'تم', icon: 'layers' })}
+    ${kpi({ label: 'تم‌های تیره', value: toFa(darkCount), unit: 'تم', icon: 'moon' })}
+  </div>
+  <div class="card section"><div class="card-head"><h3>گالری تم‌های برنامه</h3><div class="spacer"></div><span class="small muted">همهٔ صفحه‌ها، جدول‌ها، نمودارها و منوی راست با تم هماهنگ می‌شوند</span></div>
+    <div class="theme-gallery">
+      ${THEMES.map((t) => `
+        <button class="theme-card ${theme === t.id ? 'active' : ''}" data-set-theme="${t.id}" aria-pressed="${theme === t.id}">
+          <div class="theme-preview" data-preview="${t.id}">
+            <span class="tp-rail"></span>
+            <span class="tp-bar"></span>
+            <span class="tp-card a"></span>
+            <span class="tp-card b"></span>
+          </div>
+          <div class="swatches">${t.swatches.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+          <div class="row between" style="gap:6px">
+            <b>${esc(t.label)}</b>
+            ${theme === t.id ? '<span class="badge success">فعال</span>' : `<span class="badge">${t.scheme === 'dark' ? 'تیره' : 'روشن'}</span>`}
+          </div>
+          <span class="small muted">${esc(t.sub)}</span>
+        </button>`).join('')}
     </div>
-    <div class="card"><div class="card-head"><h3>پالت برند</h3></div>
+    <div class="hint" style="margin-top:10px">تم انتخابی روی همین دستگاه ذخیره می‌شود، در اجرای بعدی حفظ می‌گردد و در سربرگ مرورگر (theme-color) هم اعمال می‌شود. قالب چاپ فاکتور مستقل از تم است و همیشه روشن و خوانا چاپ می‌شود.</div>
+  </div>
+  <div class="grid grid-2 section" style="align-items:start">
+    <div class="card"><div class="card-head"><h3>پالت برند (تم پایه)</h3></div>
       <div class="stack small">
         ${[['اسپرسو', '#3B241B'], ['قهوه تیره', '#211713'], ['کرم', '#F3EBDD'], ['طلایی', '#C69B52'], ['پس‌زمینه روشن', '#F8F6F1'], ['موفق', '#27845D'], ['هشدار', '#D9534F']].map(([n, c]) => `<div class="row between"><span>${n}</span><span class="row" style="gap:8px"><code dir="ltr">${c}</code><i style="width:26px;height:18px;border-radius:5px;background:${c};display:inline-block;border:1px solid var(--line)"></i></span></div>`).join('')}
       </div>
+    </div>
+    <div class="card"><div class="card-head"><h3>تایپوگرافی و جهت</h3></div>
+      <div class="stack small">
+        <div class="row between"><span>فونت</span><b>وزیرمتن (محلی، آفلاین)</b></div>
+        <div class="row between"><span>جهت چیدمان</span><b>راست‌به‌چپ (RTL)</b></div>
+        <div class="row between"><span>منوی اصلی</span><b>سمت راست</b></div>
+        <div class="row between"><span>اعداد</span><b>فارسی</b></div>
+        <div class="row between"><span>تقویم</span><b>جلالی</b></div>
+      </div>
       <div class="divider"></div>
-      <div class="small muted">فونت: وزیرمتن (محلی، بدون وابستگی به اینترنت) — جهت: راست‌به‌چپ.</div>
+      <div class="small muted">روی موبایل، منو از سمت راست به‌صورت کشو باز می‌شود و نوار پایین برای بخش‌های پرکاربرد همیشه در دسترس است.</div>
     </div>
   </div>`;
 }
@@ -462,12 +489,16 @@ export const page = {
     }
     if (sub === 'theme') {
       root.querySelectorAll('[data-set-theme]').forEach((b) => b.addEventListener('click', () => guard(async () => {
-        const { applyTheme } = await import('../app.js');
-        applyTheme(b.dataset.setTheme);
-        await saveSettings({ theme: b.dataset.setTheme });
-        toast('تم تغییر کرد', 'success');
+        const { chooseTheme } = await import('../app.js');
+        chooseTheme(b.dataset.setTheme);
+        toast(`تم «${themeInfo(b.dataset.setTheme).label}» اعمال شد`, 'success');
         await rerender();
       }, null)));
+      root.querySelector('[data-theme-toggle]')?.addEventListener('click', () => guard(async () => {
+        const { toggleTheme } = await import('../app.js');
+        toggleTheme();
+        await rerender();
+      }, null));
       return;
     }
     if (sub === 'backup') {

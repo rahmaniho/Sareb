@@ -6,6 +6,7 @@ import { loadAll } from './core/db.js';
 import { ensureBaseData, getSettings, saveSettings, currentUser } from './services/settings.js';
 import { buildAlerts } from './services/reports.js';
 import { icon, toast, openModal, closeModal, esc } from './ui/components.js';
+import { applyTheme, themeInfo, currentTheme, isTheme, oppositeSchemeTheme, THEMES } from './ui/theme.js';
 import { normalize, toFa, num, money } from './core/utils.js';
 import { repo } from './core/db.js';
 
@@ -128,15 +129,19 @@ function parseHash() {
   return { segments: path.split('/').filter(Boolean), query: new URLSearchParams(query || '') };
 }
 
-/* ---------------- پوسته ---------------- */
-function applyTheme(theme) {
-  const t = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t;
-  const meta = document.getElementById('metaThemeColor');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#16100D' : '#F8F6F1');
-  const btn = document.getElementById('themeBtn');
-  if (btn) btn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon', 17);
-  try { localStorage.setItem('chaw-theme', t); } catch { /* ignore */ }
+/* ---------------- پوسته و تم‌ها ---------------- */
+// فهرست تم‌ها و منطق اعمال، در js/ui/theme.js نگهداری می‌شود (منبع واحد حقیقت)
+function toggleTheme() {
+  const next = oppositeSchemeTheme();
+  applyTheme(next);
+  saveSettings({ theme: next }).catch(() => {});
+}
+
+/** انتخاب تم از هر جای برنامه (گالری تنظیمات، دکمهٔ هدر…) */
+function chooseTheme(theme) {
+  if (!isTheme(theme)) return;
+  applyTheme(theme);
+  saveSettings({ theme }).catch(() => {});
 }
 
 function renderNav() {
@@ -169,11 +174,16 @@ function renderMobileNav() {
     { key: 'sales', label: 'فروش', icon: 'cart', href: '#/sales' },
     { key: 'new', label: 'ثبت', icon: 'plus', href: '#/sales/new', fab: true },
     { key: 'warehouse', label: 'انبار', icon: 'warehouse', href: '#/warehouse' },
-    { key: 'more', label: 'بیشتر', icon: 'menu', href: '#/settings' },
+    { key: 'more', label: 'منو', icon: 'menu', action: 'open-menu' },
   ];
-  el.innerHTML = items.map((i) => i.fab
-    ? `<a href="${i.href}" class="fab" aria-label="${i.label}">${icon('plus', 22)}</a>`
-    : `<a href="${i.href}" class="${cur === i.key ? 'active' : ''}">${icon(i.icon, 19)}<span>${i.label}</span></a>`).join('');
+  el.innerHTML = items.map((i) => {
+    if (i.fab) return `<a href="${i.href}" class="fab" aria-label="${i.label}" title="${i.label}">${icon('plus', 22)}</a>`;
+    if (i.action === 'open-menu') {
+      return `<button type="button" class="mnav-btn" data-open-menu aria-label="باز کردن منوی اصلی">${icon(i.icon, 19)}<span>${i.label}</span></button>`;
+    }
+    return `<a href="${i.href}" class="${cur === i.key || location.hash.startsWith(`#/${i.key}`) ? 'active' : ''}" aria-current="${cur === i.key ? 'page' : 'false'}">${icon(i.icon, 19)}<span>${i.label}</span></a>`;
+  }).join('');
+  el.querySelector('[data-open-menu]')?.addEventListener('click', () => openSide());
 }
 
 function setHeader(title, sub) {
@@ -193,12 +203,6 @@ function renderUserFoot() {
 
 function roleLabel(role) {
   return { admin: 'مدیر کل', accountant: 'حسابدار', seller: 'فروشنده', warehouse: 'انباردار', service: 'مسئول خدمات', sales_manager: 'مدیر فروش' }[role] || 'کاربر';
-}
-
-function toggleTheme() {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  saveSettings({ theme: next }).catch(() => {});
 }
 
 /* ---------------- مسیریابی ---------------- */
@@ -327,19 +331,77 @@ async function boot() {
   }
 }
 
+/* ---------------- کنترل‌های پوسته (منوی راست، موبایل، جست‌وجو) ---------------- */
+const isMobile = () => window.matchMedia?.('(max-width: 900px)').matches ?? window.innerWidth <= 900;
+
+function openSide() {
+  document.body.classList.add('side-open');
+  document.getElementById('sideClose')?.focus({ preventScroll: true });
+}
+
+function closeSide() {
+  if (!document.body.classList.contains('side-open')) return;
+  document.body.classList.remove('side-open');
+  if (isMobile()) document.getElementById('menuBtn')?.focus({ preventScroll: true });
+}
+
+function toggleCollapsed() {
+  document.body.classList.toggle('side-collapsed');
+  const collapsed = document.body.classList.contains('side-collapsed');
+  try { localStorage.setItem('chaw-side', collapsed ? 'collapsed' : 'open'); } catch { /* ignore */ }
+  const handle = document.getElementById('sideHandle');
+  if (handle) {
+    handle.title = collapsed ? 'باز کردن منو' : 'جمع کردن منو';
+    handle.setAttribute('aria-label', handle.title);
+    handle.setAttribute('aria-expanded', String(!collapsed));
+  }
+}
+
+function toggleSearch() {
+  const open = document.body.classList.toggle('search-open');
+  const input = document.getElementById('globalSearch');
+  if (open) input?.focus();
+  else input?.blur();
+}
+
+function initShellControls() {
+  const collapsed = localStorage.getItem('chaw-side') === 'collapsed';
+  if (collapsed) document.body.classList.add('side-collapsed');
+
+  document.getElementById('menuBtn')?.addEventListener('click', () => {
+    if (document.body.classList.contains('side-open')) closeSide();
+    else openSide();
+  });
+  document.getElementById('sideClose')?.addEventListener('click', closeSide);
+  document.getElementById('sideOverlay')?.addEventListener('click', closeSide);
+  document.getElementById('sideHandle')?.addEventListener('click', toggleCollapsed);
+  document.getElementById('sideToggle')?.addEventListener('click', toggleCollapsed);
+  document.getElementById('searchBtn')?.addEventListener('click', toggleSearch);
+
+  // بستن کشو/جست‌وجو با انتخاب هر لینک منو
+  document.getElementById('navRoot')?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeSide();
+  });
+  // لمس بیرون از جست‌وجوی موبایل
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('search-open')) return;
+    if (!e.target.closest('.topbar')) document.body.classList.remove('search-open');
+  });
+  const searchInput = document.getElementById('globalSearch');
+  searchInput?.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('search-open'), 120));
+  searchInput?.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.remove('search-open'); });
+}
+
+export { applyTheme, chooseTheme, toggleTheme, THEMES, themeInfo, currentTheme };
 /* ---------------- رویدادهای سراسری ---------------- */
 let started = false;
 async function start() {
   if (started) return;
   started = true;
   applyTheme(localStorage.getItem('chaw-theme') || 'light');
-  document.getElementById('menuBtn')?.addEventListener('click', () => {
-    document.body.classList.toggle('side-open');
-  });
-  document.getElementById('sideOverlay')?.addEventListener('click', () => document.body.classList.remove('side-open'));
+  initShellControls();
   document.getElementById('themeBtn')?.addEventListener('click', toggleTheme);
   document.getElementById('notifBtn')?.addEventListener('click', openNotifications);
-  document.getElementById('sideToggle')?.addEventListener('click', () => document.body.classList.toggle('side-collapsed'));
   document.getElementById('navSearch')?.addEventListener('input', (e) => {
     const q = normalize(e.target.value);
     $$('#navRoot .nav-link, #navRoot .nav-group').forEach((el) => {
@@ -353,10 +415,13 @@ async function start() {
       e.preventDefault();
       document.getElementById('globalSearch')?.focus();
     }
-    if (e.key === 'Escape') { closeModal(); document.body.classList.remove('side-open'); }
+    if (e.key === 'Escape') {
+      closeModal();
+      document.body.classList.remove('side-open', 'search-open');
+    }
   });
   window.addEventListener('hashchange', () => {
-    document.body.classList.remove('side-open');
+    document.body.classList.remove('side-open', 'search-open');
     renderRoute();
   });
   initGlobalSearch();

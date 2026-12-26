@@ -258,7 +258,7 @@ function totalsHTML(plan) {
       <div class="divider"></div>
       <div class="row between"><span class="small muted">پرداخت‌شده</span><b>${money(paid)}</b></div>
       <div class="row between"><span class="small muted">مانده</span><b>${money(Math.max(0, total - paid))}</b></div>
-      <button class="btn btn-primary btn-block" style="margin-top:12px" data-submit>${icon('save', 15)} ${draft.mode === 'proforma' ? 'ثبت پیش‌فاکتور' : 'ثبت نهایی فاکتور'}</button>
+      <button class="btn btn-primary btn-block submit-sticky" style="margin-top:12px" data-submit>${icon('save', 15)} ${draft.mode === 'proforma' ? 'ثبت پیش‌فاکتور' : 'ثبت نهایی فاکتور'}</button>
     </div>`;
 }
 function row2(label, value) {
