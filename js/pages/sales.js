@@ -288,6 +288,9 @@ function recalc(root, full = false) {
   try { plan = draft.lines.length ? planSale(draftPayload()) : null; } catch (e) { plan = null; }
   const wrap = root.querySelector('#cartWrap');
   const totals = root.querySelector('#totalsPanel');
+  // شمارندهٔ اقلام هم‌گام با سبد (قبلاً پس از افزودن سریع قدیمی می‌ماند)
+  const countEl = root.querySelector('#lineCount');
+  if (countEl) countEl.textContent = `${toFa(draft.lines.length)} قلم`;
   if (full && wrap) wrap.innerHTML = cartHTML(plan);
   else if (wrap) {
     // به‌روزرسانی مبلغ ردیف‌ها و وضعیت کمبود
