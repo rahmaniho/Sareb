@@ -24,6 +24,7 @@ function rng(seed = 20260101) {
     return s / 4294967296;
   };
 }
+const toFaNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const rand = rng();
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
 const between = (a, b) => Math.round(a + rand() * (b - a));
@@ -116,36 +117,36 @@ const SUPPLIERS = [
 ];
 
 const CUSTOMERS = [
-  ['کافه رست تهران', 'cafe', '۰۹۱۲۱۱۱۲۲۳۳', 'تهران', 'wholesale', 50000000],
-  ['کافی‌شاپ بلک واتر', 'cafe', '۰۹۱۲۳۳۳۴۴۵۵', 'تهران', 'wholesale', 35000000],
-  ['کافه کتاب نارنج', 'cafe', '۰۹۱۹۴۴۴۵۵۶۶', 'تهران', 'wholesale', 25000000],
-  ['قهوه فروشی دانه طلایی', 'shop', '۰۹۱۳۵۵۵۶۶۷۷', 'کرج', 'wholesale', 40000000],
-  ['فروشگاه مواد غذایی آفتاب', 'shop', '۰۹۱۴۶۶۶۷۷۸۸', 'اصفهان', 'wholesale', 20000000],
-  ['کافه بارista', 'cafe', '۰۹۳۵۷۷۷۸۸۹۹', 'مشهد', 'wholesale', 18000000],
-  ['رستوران ایتالیایی ترامونت', 'cafe', '۰۹۱۲۸۸۸۹۹۰۰', 'تهران', 'colleague', 30000000],
-  ['هتل اسپیناس', 'corporate', '۰۲۱۹۹۹۰۰۱۱۲۲', 'تهران', 'special', 120000000],
-  ['شرکت مایکروسافت ایران', 'corporate', '۰۲۱۲۲۳۳۴۴۵۵۶', 'تهران', 'special', 80000000],
-  ['نمایندگی قهوه شمال', 'agent', '۰۹۱۱۱۲۳۴۵۶۷', 'رشت', 'agency', 60000000],
-  ['نمایندگی قهوه جنوب', 'agent', '۰۹۱۷۲۲۳۴۵۶۷', 'شیراز', 'agency', 55000000],
-  ['همکار پخش مرکزی', 'colleague', '۰۹۱۲۵۵۶۶۷۷۸', 'تهران', 'colleague', 30000000],
-  ['همکار تجهیزات غرب', 'colleague', '۰۹۱۲۶۶۷۷۸۸۹', 'همدان', 'colleague', 25000000],
-  ['کافه نخل', 'cafe', '۰۹۱۷۳۳۴۴۵۵۶', 'بندرعباس', 'wholesale', 15000000],
-  ['کافه سنتی گل‌ها', 'cafe', '۰۹۳۱۲۳۴۵۶۷۸', 'تبریز', 'wholesale', 12000000],
-  ['باشگاه ورزشی پارس', 'corporate', '۰۲۱۸۸۷۷۶۶۵۵', 'تهران', 'wholesale', 20000000],
-  ['آژانس هواپیمایی پرواز', 'corporate', '۰۲۱۶۶۵۵۴۴۳۳', 'تهران', 'wholesale', 15000000],
-  ['سوپرمارکت افق', 'shop', '۰۹۱۵۴۴۴۵۵۶۶', 'قم', 'wholesale', 18000000],
-  ['کافه چای و قهوه', 'cafe', '۰۹۳۴۳۳۴۴۵۵۶', 'یزد', 'wholesale', 14000000],
-  ['فروشگاه عطر قهوه', 'shop', '۰۹۱۶۲۲۳۴۵۶۷', 'اهواز', 'wholesale', 16000000],
+  ['کافه رست تهران', 'cafe', '۰۹۱۲۱۱۱۲۲۳۳', 'تهران', 'wholesale', 600000000],
+  ['کافی‌شاپ بلک واتر', 'cafe', '۰۹۱۲۳۳۳۴۴۵۵', 'تهران', 'wholesale', 420000000],
+  ['کافه کتاب نارنج', 'cafe', '۰۹۱۹۴۴۴۵۵۶۶', 'تهران', 'wholesale', 300000000],
+  ['قهوه فروشی دانه طلایی', 'shop', '۰۹۱۳۵۵۵۶۶۷۷', 'کرج', 'wholesale', 480000000],
+  ['فروشگاه مواد غذایی آفتاب', 'shop', '۰۹۱۴۶۶۶۷۷۸۸', 'اصفهان', 'wholesale', 250000000],
+  ['کافه بارista', 'cafe', '۰۹۳۵۷۷۷۸۸۹۹', 'مشهد', 'wholesale', 250000000],
+  ['رستوران ایتالیایی ترامونت', 'cafe', '۰۹۱۲۸۸۸۹۹۰۰', 'تهران', 'colleague', 360000000],
+  ['هتل اسپیناس', 'corporate', '۰۲۱۹۹۹۰۰۱۱۲۲', 'تهران', 'special', 1440000000],
+  ['شرکت مایکروسافت ایران', 'corporate', '۰۲۱۲۲۳۳۴۴۵۵۶', 'تهران', 'special', 960000000],
+  ['نمایندگی قهوه شمال', 'agent', '۰۹۱۱۱۲۳۴۵۶۷', 'رشت', 'agency', 720000000],
+  ['نمایندگی قهوه جنوب', 'agent', '۰۹۱۷۲۲۳۴۵۶۷', 'شیراز', 'agency', 660000000],
+  ['همکار پخش مرکزی', 'colleague', '۰۹۱۲۵۵۶۶۷۷۸', 'تهران', 'colleague', 360000000],
+  ['همکار تجهیزات غرب', 'colleague', '۰۹۱۲۶۶۷۷۸۸۹', 'همدان', 'colleague', 300000000],
+  ['کافه نخل', 'cafe', '۰۹۱۷۳۳۴۴۵۵۶', 'بندرعباس', 'wholesale', 250000000],
+  ['کافه سنتی گل‌ها', 'cafe', '۰۹۳۱۲۳۴۵۶۷۸', 'تبریز', 'wholesale', 250000000],
+  ['باشگاه ورزشی پارس', 'corporate', '۰۲۱۸۸۷۷۶۶۵۵', 'تهران', 'wholesale', 250000000],
+  ['آژانس هواپیمایی پرواز', 'corporate', '۰۲۱۶۶۵۵۴۴۳۳', 'تهران', 'wholesale', 250000000],
+  ['سوپرمارکت افق', 'shop', '۰۹۱۵۴۴۴۵۵۶۶', 'قم', 'wholesale', 250000000],
+  ['کافه چای و قهوه', 'cafe', '۰۹۳۴۳۳۴۴۵۵۶', 'یزد', 'wholesale', 250000000],
+  ['فروشگاه عطر قهوه', 'shop', '۰۹۱۶۲۲۳۴۵۶۷', 'اهواز', 'wholesale', 250000000],
   ['مشتری خرده — علی رضایی', 'normal', '۰۹۱۲۱۱۱۲۲۳۳', 'تهران', 'retail', 0],
   ['مشتری خرده — مریم احمدی', 'normal', '۰۹۳۵۱۲۳۴۵۶۷', 'تهران', 'retail', 0],
   ['مشتری خرده — سعید کریمی', 'normal', '۰۹۱۹۸۷۶۵۴۳۲', 'تهران', 'retail', 0],
   ['مشتری خرده — نگار موسوی', 'normal', '۰۹۱۲۰۰۱۱۲۲۳', 'تهران', 'retail', 0],
   ['مشتری خرده — حسین نوری', 'normal', '۰۹۱۲۸۸۷۷۶۶۵', 'تهران', 'retail', 0],
-  ['کافه باران', 'cafe', '۰۹۳۳۱۱۲۲۳۳۴', 'تهران', 'wholesale', 22000000],
-  ['کافه رستا', 'cafe', '۰۹۳۸۴۴۵۵۶۶۷', 'تهران', 'wholesale', 17000000],
-  ['فروشگاه دانه', 'shop', '۰۹۱۲۳۳۴۴۵۵۶', 'تهران', 'wholesale', 13000000],
-  ['کافه ویترین', 'cafe', '۰۹۳۰۱۲۳۴۵۶۷', 'تهران', 'wholesale', 10000000],
-  ['کافه آفتابگردان', 'cafe', '۰۹۳۶۵۵۶۶۷۷۸', 'کرج', 'wholesale', 12000000],
+  ['کافه باران', 'cafe', '۰۹۳۳۱۱۲۲۳۳۴', 'تهران', 'wholesale', 260000000],
+  ['کافه رستا', 'cafe', '۰۹۳۸۴۴۵۵۶۶۷', 'تهران', 'wholesale', 250000000],
+  ['فروشگاه دانه', 'shop', '۰۹۱۲۳۳۴۴۵۵۶', 'تهران', 'wholesale', 250000000],
+  ['کافه ویترین', 'cafe', '۰۹۳۰۱۲۳۴۵۶۷', 'تهران', 'wholesale', 250000000],
+  ['کافه آفتابگردان', 'cafe', '۰۹۳۶۵۵۶۶۷۷۸', 'کرج', 'wholesale', 250000000],
 ];
 
 const EXPENSES = [
@@ -256,37 +257,45 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
     const equipmentList = EQUIPMENT_PRODUCTS.map((p) => p.name);
 
     const purchases = [];
-    // خریدهای قهوه: ۴ ماه گذشته، هر ۱۰ روز
-    for (let d = 120; d >= 0; d -= 10) {
-      const date = addDays(todayISO(), -d);
-      const lines = coffeeList.slice(0, 8).filter(() => rand() > 0.35).map((name) => ({
-        productId: prodIds[name], qty: between(10, 24), unit: 'کیلوگرم', unitPrice: 0,
-        batch: { batchNo: `B-${between(1000, 9999)}`, roastDate: addDays(date, -between(1, 8)), expiryDate: addDays(date, between(150, 300)) },
+    // موجودی افتتاحیهٔ قهوه: یک رسید بزرگ در ابتدای دوره
+    {
+      const openDate = addDays(todayISO(), -150);
+      const lines = coffeeList.map((name) => ({
+        productId: prodIds[name], qty: between(55, 75), unit: 'کیلوگرم', unitPrice: 0,
+        batch: { batchNo: `B-${between(1000, 9999)}`, roastDate: addDays(openDate, -between(1, 8)), expiryDate: addDays(openDate, between(180, 300)) },
       }));
-      if (!lines.length) continue;
-      // قیمت خرید از تعریف محصول
-      for (const l of lines) {
-        const def = COFFEE_PRODUCTS.find((c) => prodIds[c.name] === l.productId);
-        l.unitPrice = def.buy;
-      }
+      for (const l of lines) l.unitPrice = COFFEE_PRODUCTS.find((c) => prodIds[c.name] === l.productId)?.buy || 900000;
       const p = await postPurchase({
-        date, supplierId: pick(supIds.slice(0, 4)), warehouseId: 'wh_roast', lines,
-        freight: between(300000, 1200000), packaging: between(100000, 400000), discount: 0, taxRate: 0,
-        payments: [{ method: rand() > 0.4 ? 'bank' : 'cash', amount: 0 }],
-      }).catch((e) => { console.warn('demo purchase failed', e.message); return null; });
+        date: openDate, supplierId: pick(supIds.slice(0, 4)), warehouseId: 'wh_roast', lines,
+        freight: between(800000, 1600000), packaging: between(200000, 400000), discount: 0, taxRate: 0,
+        payments: [{ method: 'bank', amount: 0 }],
+      }).catch((e) => { console.warn('demo opening purchase failed', e.message); return null; });
       if (p) {
         purchases.push(p);
-        // پرداخت بخشی نقد/بانک یا نسیه
-        const payRatio = rand();
-        if (payRatio > 0.35) {
-          const amt = Math.round(p.total * (payRatio > 0.75 ? 1 : 0.5));
-          await recordPayment({
-            direction: 'out', partyType: 'supplier', partyId: p.supplierId, amount: amt,
-            method: rand() > 0.5 ? 'bank' : 'cash', date: addDays(date, between(0, 8)),
-            refType: 'purchase', refId: p.id, note: `پرداخت بابت خرید ${p.no}`,
-          });
-        }
+        await recordPayment({ direction: 'out', partyType: 'supplier', partyId: p.supplierId, amount: Math.round(p.total * 0.6), method: 'bank', date: addDays(openDate, 5), refType: 'purchase', refId: p.id, note: `پرداخت بابت خرید ${p.no}` }).catch(() => {});
       }
+    }
+    // خرید دوره‌ای مصرفی‌ها (سیروپ، پودر، چای…) تا در فروش خرده کم نیاید
+    for (let d = 120; d >= 0; d -= 30) {
+      const date = addDays(todayISO(), -d);
+      const lines = consumableList.map((name) => {
+        const def = CONSUMABLE_PRODUCTS.find((c) => c.name === name);
+        return { productId: prodIds[name], qty: between(8, 20), unit: def.unit === 'گرم' ? 'کیلوگرم' : 'عدد', unitPrice: def.buy };
+      });
+      await postPurchase({
+        date, supplierId: pick(supIds), warehouseId: 'wh_pack', taxRate: 9,
+        lines, payments: [{ method: 'bank', amount: 0 }],
+      }).then((p) => recordPayment({ direction: 'out', partyType: 'supplier', partyId: p.supplierId, amount: Math.round(p.total * 0.7), method: 'bank', date: addDays(date, 4), refType: 'purchase', refId: p.id, note: `پرداخت بابت ${p.no}` })).catch(() => null);
+    }
+    // خرید قطعات یدکی برای اسناد خدمات
+    {
+      const partLines = EQUIPMENT_PRODUCTS.filter((p) => p.cat === 'قطعات یدکی').map((p) => ({
+        productId: prodIds[p.name], qty: between(6, 12), unit: 'عدد', unitPrice: p.buy,
+      }));
+      await postPurchase({
+        date: addDays(todayISO(), -110), supplierId: supIds[2], warehouseId: 'wh_equip', taxRate: 9,
+        lines: partLines, payments: [{ method: 'bank', amount: 0 }],
+      }).then((p) => recordPayment({ direction: 'out', partyType: 'supplier', partyId: p.supplierId, amount: Math.round(p.total * 0.8), method: 'bank', date: addDays(todayISO(), -105), refType: 'purchase', refId: p.id, note: `پرداخت بابت ${p.no}` })).catch(() => null);
     }
     // خرید مصرفی و تجهیزات
     for (let i = 0; i < 12; i += 1) {
@@ -326,13 +335,64 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
       }).then((p) => recordPayment({ direction: 'out', partyType: 'supplier', partyId: p.supplierId, amount: p.total, method: 'cash', date, refType: 'purchase', refId: p.id, note: `تسویه ${p.no}` })).catch(() => {});
     }
 
+    // ---------- انتقال بین انبارها ----------
+    onProgress('انتقال بین انبارها…');
+    const { transferStock, adjustStock, stockIn, unitFactor } = await import('./inventory.js');
+    const { CODES } = await import('../core/accounts.js');
+    for (let i = 0; i < coffeeList.length; i += 1) {
+      const name = coffeeList[i];
+      const p = repo.get('products', prodIds[name]);
+      if (!p) continue;
+      const qtyBase = between(8, 16) * 1000;
+      if (num(stockIn(p.id, 'wh_roast')) < qtyBase * 1.15) continue;
+      const date = addDays(todayISO(), -between(4, 70));
+      const id = uid('trf');
+      try {
+        const res = await transferStock({
+          productId: p.id, qtyBase, fromWarehouseId: 'wh_roast', toWarehouseId: 'wh_pack',
+          date, refId: id, note: 'انتقال برای بسته‌بندی سفارش‌ها',
+        });
+        await repo.put('transfers', {
+          id, no: `TR-${toFaNum(i + 1)}`, date, productId: p.id, productName: p.name,
+          fromWarehouseId: 'wh_roast', toWarehouseId: 'wh_pack', qtyBase,
+          value: num(res.cost), unitCost: num(res.unitCost),
+          note: 'انتقال برای بسته‌بندی سفارش‌ها', user: 'انباردار', createdAt: nowStamp(),
+        });
+      } catch (e) { /* انتقال نمونه ناموفق — نادیده */ }
+    }
+
     onProgress('فروش عمده و خرده…');
     const sales = [];
     let failedSales = 0;
-    for (let d = 95; d >= 0; d -= 1) {
+    const failSamples = [];
+    for (let d = 120; d >= 0; d -= 1) {
       const date = addDays(todayISO(), -d);
+      // تأمین دوره‌ای: هر ۲۰ روز یک خرید تازه و انتقال بخشی به انبار بسته‌بندی
+      if (d > 0 && (d % 20 === 0 || d === 6)) {
+        const bigRound = d === 6;
+        const restockLines = coffeeList.filter(() => rand() > 0.1).map((name) => ({
+          productId: prodIds[name], qty: bigRound ? between(45, 60) : between(25, 35), unit: 'کیلوگرم', unitPrice: 0,
+          batch: { batchNo: `B-${between(1000, 9999)}`, roastDate: addDays(date, -between(1, 5)), expiryDate: addDays(date, between(180, 300)) },
+        }));
+        for (const l of restockLines) l.unitPrice = COFFEE_PRODUCTS.find((c) => prodIds[c.name] === l.productId)?.buy || 900000;
+        const rp = await postPurchase({
+          date, supplierId: pick(supIds.slice(0, 4)), warehouseId: 'wh_roast', taxRate: 0,
+          lines: restockLines, payments: [{ method: 'bank', amount: 0 }],
+        }).catch(() => null);
+        if (rp) {
+          purchases.push(rp);
+          await recordPayment({ direction: 'out', partyType: 'supplier', partyId: rp.supplierId, amount: Math.round(rp.total * 0.7), method: 'bank', date: addDays(date, 3), refType: 'purchase', refId: rp.id, note: `پرداخت بابت ${rp.no}` }).catch(() => {});
+        }
+        for (const name of coffeeList.filter(() => rand() > 0.7)) {
+          const p2 = repo.get('products', prodIds[name]);
+          if (!p2) continue;
+          const need = 12000;
+          if (num(stockIn(p2.id, 'wh_roast')) < need * 2) continue;
+          await transferStock({ productId: p2.id, qtyBase: need, fromWarehouseId: 'wh_roast', toWarehouseId: 'wh_pack', date, refId: '', note: 'انتقال برای بسته‌بندی' }).catch(() => {});
+        }
+      }
       const isWeekend = [4, 5].includes(new Date(date).getDay());
-      const count = isWeekend ? between(2, 4) : between(1, 3);
+      const count = isWeekend ? between(4, 7) : between(2, 4);
       for (let k = 0; k < count; k += 1) {
         const wholesale = rand() > 0.42;
         const cust = wholesale ? pick(wholesaleCust) : pick(retailCust);
@@ -340,21 +400,31 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
           ? coffeeList.filter(() => rand() > 0.55).slice(0, 3)
           : [...coffeeList.filter(() => rand() > 0.9).slice(0, 1), ...consumableList.filter(() => rand() > 0.92).slice(0, 1)];
         if (!names.length) names.push(pick(coffeeList));
+        const whId = wholesale ? 'wh_roast' : 'wh_pack';
         const lines = names.map((name) => {
-          const def = COFFEE_PRODUCTS.find((c) => c.name === name) || CONSUMABLE_PRODUCTS.find((c) => c.name === name);
           const unit = wholesale ? (rand() > 0.5 ? 'کیلوگرم' : 'بسته ۱ کیلوگرمی') : (rand() > 0.5 ? 'بسته ۲۵۰ گرمی' : 'بسته ۵۰۰ گرمی');
           return { productId: prodIds[name], qty: wholesale ? between(1, 6) : 1, unit, discount: 0 };
+        }).filter((l) => {
+          // فقط اقلامی که در این انبار موجودی دارند (مثل فروش واقعی: از موجودی فعلی می‌فروشیم)
+          const pr = repo.get('products', l.productId);
+          if (!pr) return false;
+          const need = num(l.qty) * num(unitFactor(pr, l.unit), 1);
+          return num(stockIn(pr.id, whId)) >= need;
         });
+        if (!lines.length) continue;
         const totalPay = { method: wholesale ? (rand() > 0.5 ? 'cash' : 'bank') : pick(['cash', 'card', 'card']), amount: 0 };
         try {
           const sale = await postSale({
-            date, type: wholesale ? 'wholesale' : 'retail', customerId: cust, warehouseId: 'wh_roast',
+            date, type: wholesale ? 'wholesale' : 'retail', customerId: cust,
+            warehouseId: wholesale ? 'wh_roast' : 'wh_pack',
             lines, discount: rand() > 0.85 ? between(20000, 150000) : 0, shipping: wholesale ? between(0, 250000) : 0,
             payments: [totalPay], note: '',
           });
           sales.push(sale);
           const ratio = rand();
-          const payAmount = ratio > 0.45 ? sale.total : Math.round(sale.total * between(30, 80) / 100);
+          const payAmount = wholesale
+            ? (ratio > 0.22 ? sale.total : Math.round(sale.total * between(25, 70) / 100))
+            : (ratio > 0.35 ? sale.total : Math.round(sale.total * between(40, 80) / 100));
           if (payAmount > 0) {
             if (wholesale && rand() > 0.82) {
               await recordPayment({
@@ -370,7 +440,17 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
             }
           }
         } catch (e) {
-          /* موجودی کافی نبود — در داده نمونه طبیعی است */
+          // موجودی کافی نبود — در داده نمونه طبیعی است؛ شمارش می‌کنیم تا کیفیت داده سنجیده شود
+          failedSales += 1;
+          if (failSamples.length < 6) {
+            const whId = wholesale ? 'wh_roast' : 'wh_pack';
+            const detail = lines.map((l) => {
+              const pr = repo.get('products', l.productId);
+              const st = pr?.stocks || {};
+              return `${pr?.name}:${Math.round(st[whId] || 0)}/*${Math.round(pr?.stock || 0)}`;
+            }).join(' , ');
+            failSamples.push(`d=${d} wh=${whId} lines=[${detail}] :: ${String(e?.message || e).slice(0, 50)}`);
+          }
         }
       }
     }
@@ -457,18 +537,38 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
     }
 
     onProgress('هزینه‌ها و اسناد مالی…');
-    for (let m = 3; m >= 0; m -= 1) {
-      const anchor = addJalaliMonths(todayISO(), -m);
-      const range = jalaliMonthRange(anchor);
-      for (const [cat, title] of EXPENSES) {
-        if (rand() > 0.75) continue;
+    // هزینه‌ها به نسبت فروش همان ماه محاسبه می‌شوند تا صورت سود و زیان واقع‌نما باشد
+    const salesByMonth = new Map();
+    for (const sale of sales) {
+      const key = jalaliMonthRange(sale.date).from;
+      salesByMonth.set(key, (salesByMonth.get(key) || 0) + num(sale.total));
+    }
+    const EXPENSE_SHARE = [
+      ['salary', 'حقوق پرسنل فروشگاه', 0.085],
+      ['rent', 'اجاره ماهانه مغازه و انبار', 0.045],
+      ['utility', 'برق و آب و گاز', 0.018],
+      ['ads', 'تبلیغات اینستاگرام و کوپن', 0.010],
+      ['freight', 'هزینه ارسال سفارش‌ها', 0.010],
+      ['comm', 'اینترنت و خطوط تلفن', 0.004],
+      ['repair', 'سرویس و تعمیر تجهیزات فروشگاه', 0.006],
+      ['bankfee', 'کارمزد بانکی و درگاه', 0.003],
+      ['packaging', 'خرید پاکت و لیبل', 0.004],
+    ];
+    for (const [monthStart, monthTotal] of [...salesByMonth.entries()].sort()) {
+      if (!monthTotal) continue;
+      const range = jalaliMonthRange(monthStart);
+      for (const [cat, title, share] of EXPENSE_SHARE) {
+        const amount = Math.round((monthTotal * share) / 50000) * 50000;
+        if (amount < 200000) continue;
         await recordExpense({
-          date: addDays(range.from, between(1, 25)), category: cat, title,
-          amount: between(500000, 12000000), method: rand() > 0.5 ? 'cash' : 'bank',
+          date: addDays(range.from, between(0, 4)), category: cat, title, amount,
+          method: rand() > 0.45 ? 'cash' : 'bank',
         }).catch(() => {});
       }
     }
     await recordIncome({ date: addDays(todayISO(), -20), title: 'درآمد اجاره غرفه نمایشگاه', amount: 25000000, method: 'bank' });
+    await recordIncome({ date: addDays(todayISO(), -11), title: 'درآمد نصب و راه‌اندازی دستگاه', amount: between(9000000, 18000000), method: 'cash' });
+    await recordIncome({ date: addDays(todayISO(), -5), title: 'فروش ضایعات بسته‌بندی', amount: between(2500000, 6000000), method: 'cash' });
 
     // چک‌ها: وصول و برگشت
     const cheques = repo.all('cheques').filter((c) => c.status === 'held');
@@ -491,6 +591,114 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
       }).catch(() => {});
     }
 
+    // ---------- انبارگردانی با مغایرت واقعی ----------
+    onProgress('انبارگردانی…');
+    const { postJournal } = await import('./accounting.js');
+    for (let i = 0; i < 2; i += 1) {
+      const whId = i === 0 ? 'wh_roast' : 'wh_pack';
+      const date = addDays(todayISO(), -between(6, 55));
+      const id = uid('cnt');
+      const no = `CNT-${toFaNum(i + 1)}`;
+      const picks = repo.all('products')
+        .filter((p) => num(stockIn(p.id, whId)) > 8000)
+        .slice(i * 4, i * 4 + 3);
+      const lines = [];
+      let diffQty = 0;
+      let diffValue = 0;
+      for (const p of picks) {
+        const sys = num(stockIn(p.id, whId));
+        const counted = Math.round(sys * (rand() > 0.5 ? 0.982 : 1.014));
+        const res = await adjustStock({
+          productId: p.id, warehouseId: whId, targetQty: counted, date,
+          refType: 'count', refId: id, reason: 'انبارگردانی دوره‌ای',
+        }).catch(() => null);
+        if (!res || !num(res.diff)) continue;
+        lines.push({ productId: p.id, name: p.name, system: sys, counted, diff: num(res.diff), value: num(res.value) });
+        diffQty += num(res.diff);
+        diffValue += num(res.value);
+        if (num(res.value) !== 0) {
+          const v = Math.abs(Math.round(num(res.value)));
+          await postJournal({
+            date, desc: `انبارگردانی ${no} — ${p.name}`, refType: 'count', refId: id,
+            lines: num(res.value) < 0
+              ? [{ accountCode: CODES.waste, debit: v, desc: `کسری انبار ${p.name}` }, { accountCode: CODES.inventory, credit: v, desc: `کاهش موجودی ${p.name}` }]
+              : [{ accountCode: CODES.inventory, debit: v, desc: `اضافه انبار ${p.name}` }, { accountCode: CODES.waste, credit: v, desc: `تعدیل انبار ${p.name}` }],
+          }).catch(() => {});
+        }
+      }
+      if (!lines.length) continue;
+      await repo.put('counts', {
+        id, no, date, warehouseId: whId, lines, diffQty, diffValue,
+        user: 'انباردار', createdAt: nowStamp(),
+      });
+    }
+
+    // ---------- بچ نزدیک انقضا (برای هشدار بچ) ----------
+    await postPurchase({
+      date: addDays(todayISO(), -25), supplierId: supIds[1], warehouseId: 'wh_roast', taxRate: 0,
+      lines: [{
+        productId: prodIds[coffeeList[2]], qty: 8, unit: 'کیلوگرم',
+        unitPrice: COFFEE_PRODUCTS.find((c) => c.name === coffeeList[2])?.buy || 900000,
+        batch: { batchNo: 'B-EXP-1001', roastDate: addDays(todayISO(), -28), expiryDate: addDays(todayISO(), 21) },
+      }],
+      payments: [{ method: 'cash', amount: 0 }],
+    }).catch(() => {});
+
+    // ---------- چند قلم زیر حداقل موجودی (هشدار انبار) ----------
+    const lowPicks = repo.all('products')
+      .filter((p) => p.active !== false && p.kind === 'coffee' && num(p.stock) > 2000)
+      .sort((a, b) => num(a.stock) - num(b.stock))
+      .slice(0, 3);
+    for (const p of lowPicks) {
+      await repo.put('products', {
+        ...p,
+        minStock: Math.round(num(p.stock) * 1.25),
+        reorderPoint: Math.round(num(p.stock) * 1.6),
+      });
+    }
+
+    // ---------- خدمات اخیر (بسته و پرداخت‌شده) ----------
+    const recentSoldUnits = repo.all('equipmentUnits').filter((u) => u.status === 'sold' && u.isDemo);
+    for (let i = 0; i < Math.min(2, recentSoldUnits.length); i += 1) {
+      const date = addDays(todayISO(), -between(1, 4));
+      const t = await saveTicket({
+        date, type: i === 0 ? 'repair' : 'install',
+        customerId: recentSoldUnits[i].customerId, equipmentId: recentSoldUnits[i].id,
+        problem: i === 0 ? 'سرویس دوره‌ای و تنظیم فشار گروه' : 'نصب و آموزش باریستا',
+        technician: pick(['رضا محمدی', 'بابک صادقی']),
+        laborCost: between(2500000, 6500000),
+        parts: [],
+      }).catch(() => null);
+      if (t) await closeTicket(t.id, { date, paid: true, method: 'cash' }).catch(() => {});
+    }
+
+    // ---------- تیکت‌های باز خدمات ----------
+    const openUnits = repo.all('equipmentUnits').filter((u) => u.status === 'sold' && u.isDemo);
+    for (let i = 0; i < Math.min(2, openUnits.length); i += 1) {
+      await saveTicket({
+        date: addDays(todayISO(), -between(1, 6)), type: 'repair',
+        customerId: openUnits[i].customerId, equipmentId: openUnits[i].id,
+        problem: 'صدای غیرعادی گروه و افت فشار بخار',
+        technician: pick(['رضا محمدی', 'امیر حسینی']), laborCost: 0, parts: [],
+      }).catch(() => {});
+    }
+
+    // ---------- پیش‌فاکتور تبدیل‌شده به فاکتور ----------
+    try {
+      const pf = await saveProforma({
+        kind: 'proforma', date: addDays(todayISO(), -4),
+        customerId: pick(wholesaleCust), type: 'wholesale', warehouseId: 'wh_roast',
+        lines: [{ productId: prodIds[coffeeList[0]], qty: 10, unit: 'کیلوگرم' }],
+        validUntil: addDays(todayISO(), 20), note: 'سفارش تأیید شد و به فاکتور تبدیل شد',
+      });
+      await postSale({
+        date: addDays(todayISO(), -2), type: 'wholesale', customerId: pf.customerId,
+        warehouseId: 'wh_roast', proformaId: pf.id,
+        lines: pf.lines.map((l) => ({ productId: l.productId, qty: l.qty, unit: l.unit, discount: 0 })),
+        payments: [{ method: 'bank', amount: 0 }],
+      });
+    } catch (e) { /* نمونهٔ تبدیل پیش‌فاکتور — نادیده */ }
+
     // موجودی اولیه نقدی صندوق و بانک (سند افتتاحیه)
     onProgress('مانده افتتاحیه صندوق و بانک…');
     await withTx(['journal'], async () => {
@@ -499,8 +707,8 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
         date: addDays(todayISO(), -120), desc: 'مانده اول دوره صندوق و بانک', refType: 'opening', refId: 'demo-opening',
         lines: [
           { accountCode: '1101', debit: 80000000, desc: 'موجودی نقد صندوق' },
-          { accountCode: '110201', debit: 650000000, desc: 'موجودی حساب بانک ملت' },
-          { accountCode: '3103', credit: 730000000, desc: 'مانده افتتاحیه' },
+          { accountCode: '110201', debit: 1400000000, desc: 'موجودی حساب بانک ملت' },
+          { accountCode: '3103', credit: 1480000000, desc: 'مانده افتتاحیه' },
         ],
       });
     });
@@ -508,7 +716,14 @@ export async function seedDemoData({ onProgress = () => {} } = {}) {
     void s;
     await logAction('demo-seed', 'system', 'demo', 'بارگذاری داده نمونه');
 
-    return { products: Object.keys(prodIds).length, customers: custIds.length, suppliers: supIds.length, sales: sales.length, purchases: purchases.length, failedSales };
+    const storeCount = (store) => repo.all(store).filter((r) => r.isDemo).length;
+    return {
+      products: Object.keys(prodIds).length, customers: custIds.length, suppliers: supIds.length,
+      sales: sales.length, purchases: purchases.length, failedSales, failSamples: failSamples.slice(0, 3),
+      transfers: storeCount('transfers'), counts: storeCount('counts'),
+      tickets: storeCount('serviceTickets'), cheques: storeCount('cheques'),
+      expenses: storeCount('expenses'), payments: storeCount('payments'),
+    };
   } finally {
     setDemoMode(false);
   }
@@ -543,6 +758,14 @@ export async function purgeDemoData() {
 }
 
 /** وضعیت داده نمونه: تعداد اسناد نمونه و کل اسناد سامانه */
+/** آیا سامانه برای بارگذاری داده نمونه آماده است؟ (خالی و بدون داده نمونه) */
+export function canSeedDemo() {
+  const operational = ['products', 'customers', 'suppliers', 'sales', 'purchases', 'journal', 'equipmentUnits', 'payments', 'expenses', 'proformas'];
+  const realDocs = operational.some((s) => repo.all(s).some((r) => !r.isDemo));
+  const demoDocs = STORE_NAMES.some((s) => repo.all(s).some((r) => r.isDemo));
+  return !realDocs && !demoDocs;
+}
+
 export function demoStatus() {
   const summary = demoSummary();
   const totalDemo = Object.values(summary).reduce((a, b) => a + b, 0);

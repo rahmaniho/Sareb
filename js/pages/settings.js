@@ -8,7 +8,7 @@ import { money, fmt, num, toFa, esc, todayISO, sortBy, download } from '../core/
 import { jDate, jDateLong } from '../core/jalaali.js';
 import {
   icon, card, kpi, table, field, openModal, closeModal, toast, guard, initInputs, fv, fnum,
-  pageHead, emptyState, confirmDialog, dateValue,
+  pageHead, emptyState, confirmDialog, dateValue, progressOverlay,
 } from '../ui/components.js';
 import {
   DEFAULT_SETTINGS, getSettings, saveSettings, currentUser, can, logAction, ensureBaseData,
@@ -17,7 +17,7 @@ import {
   exportBackup, backupFileName, validateBackup, restoreBackup, rollbackToRestorePoint, resetAllData,
   integrityCheck, autoFixIssues, BACKUP_VERSION,
 } from '../services/backup.js';
-import { seedDemoData, purgeDemoData, demoStatus } from '../services/demo.js';
+import { seedDemoData, purgeDemoData, demoStatus, canSeedDemo } from '../services/demo.js';
 import { STORE_NAMES } from '../core/db.js';
 import { fundsBalances, saveFund, accounts, saveAccount } from '../services/accounting.js';
 import { warehouses, saveWarehouse } from '../services/catalog.js';
@@ -81,7 +81,7 @@ function demoBoxHTML() {
     <div class="row between"><span class="muted">کل اسناد سامانه</span><span>${toFa(st.counts.all)}</span></div>
     <div class="hint">داده نمونه فقط در سامانه خالی بارگذاری می‌شود و با یک کلیک کامل حذف می‌گردد.</div>
     <div class="btn-row">
-      <button class="btn btn-sm btn-ghost" data-seed ${st.counts.all ? 'disabled' : ''}>${icon('plus', 14)} بارگذاری نمونه</button>
+      <button class="btn btn-sm btn-ghost" data-seed ${canSeedDemo() ? '' : 'disabled'}>${icon('plus', 14)} بارگذاری نمونه</button>
       <button class="btn btn-sm btn-danger" data-purge ${st.hasDemo ? '' : 'disabled'}>${icon('trash', 14)} حذف داده نمونه</button>
     </div>
   </div>`;
@@ -398,14 +398,21 @@ export const page = {
         await rerender();
       }, null));
       root.querySelector('[data-seed]')?.addEventListener('click', () => guard(async () => {
-        if (!(await confirmDialog({ title: 'بارگذاری داده نمونه', text: 'داده نمونه شامل کالاها، مشتریان، خرید و فروش است. فقط روی سامانه خالی قابل بارگذاری است.', danger: false }))) return;
-        const res = await seedDemoData();
-        toast(`داده نمونه بارگذاری شد — ${toFa(res.products)} کالا، ${toFa(res.customers)} مشتری، ${toFa(res.sales)} فروش`, 'success');
-        await loadAll(); await rerender();
+        if (!(await confirmDialog({ title: 'بارگذاری داده نمونه', text: 'داده نمونه شامل کالاها، مشتریان، خرید و فروش است. فقط روی سامانه خالی قابل بارگذاری است.', confirmLabel: 'بساز', tone: 'primary' }))) return;
+        const prog = progressOverlay('ساخت دادهٔ نمونه…');
+        try {
+          const res = await seedDemoData({ onProgress: (m) => prog.set(m) });
+          await loadAll();
+          prog.close();
+          toast(`داده نمونه بارگذاری شد — ${toFa(res.products)} کالا، ${toFa(res.customers)} مشتری، ${toFa(res.sales)} فروش`, 'success');
+          await rerender();
+        } catch (e) { prog.close(); throw e; }
       }, null));
       root.querySelector('[data-purge]')?.addEventListener('click', () => guard(async () => {
-        if (!(await confirmDialog({ title: 'حذف داده نمونه', text: 'همه اسناد با علامت نمونه حذف می‌شوند و ترازنامه صفر می‌شود. اسناد واقعی دست‌نخورده می‌مانند.', danger: true }))) return;
-        const res = await purgeDemoData();
+        if (!(await confirmDialog({ title: 'حذف داده نمونه', text: 'همه اسناد با علامت نمونه حذف می‌شوند و ترازنامه صفر می‌شود. اسناد واقعی دست‌نخورده می‌مانند.', confirmLabel: 'حذف کن', tone: 'danger' }))) return;
+        const prog = progressOverlay('حذف دادهٔ نمونه…');
+        const res = await purgeDemoData().catch((e) => { prog.close(); throw e; });
+        prog.close();
         const total = Object.values(res).reduce((a, b) => a + b, 0);
         toast(`داده نمونه حذف شد (${toFa(total)} سند)`, 'success');
         await loadAll(); await rerender();

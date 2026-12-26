@@ -3,15 +3,16 @@
    ============================================================ */
 
 import { dashboardData, dailySeries, monthlySeries } from '../services/reports.js';
-import { repo } from '../core/db.js';
+import { repo, loadAll } from '../core/db.js';
 import { todayISO, money, fmt, num, toFa, esc, sortBy } from '../core/utils.js';
 import { jDate, jDateLong, jalaliMonthRange, presetRange } from '../core/jalaali.js';
-import { icon, card, kpi, table, bindRange, guard, toast, initInputs } from '../ui/components.js';
+import { icon, card, kpi, table, bindRange, guard, toast, initInputs, progressOverlay, confirmDialog } from '../ui/components.js';
 import { lineChart, barChart, donut, groupedBars, PALETTE, themeColor, compact } from '../ui/charts.js';
 import { partyBalance } from '../services/parties.js';
 import { lowStockProducts, expiringBatches } from '../services/inventory.js';
 import { dueCheques } from '../services/accounting.js';
 import { getSettings } from '../services/settings.js';
+import { seedDemoData, purgeDemoData, demoStatus } from '../services/demo.js';
 
 let currentRange = presetRange('month');
 
@@ -103,6 +104,8 @@ function heroUrl() {
 
 const c = d.cards;
     const first = repo.all('sales').length === 0 && repo.all('purchases').length === 0;
+    const demo = demoStatus();
+    const demoOn = demo.hasDemo;
     const alerts = d.alerts;
     return `
     <section class="hero" style="--hero-img:url('${heroUrl()}')">
@@ -126,14 +129,29 @@ const c = d.cards;
       </div>
     </section>
 
-    ${first ? `<div class="card" style="margin-top:16px;border-color:var(--gold)">
+    ${demoOn ? `<div class="demo-banner">
+      <span class="demo-badge">${icon('coffee', 14)} دادهٔ نمونه فعال</span>
+      <span class="demo-text">${toFa(demo.counts.total)} سند نمونه در همهٔ بخش‌ها (خرید، فروش، انبار، حسابداری، خدمات) — کاملاً قابل حذف</span>
+      <div class="demo-actions">
+        <button class="btn btn-sm btn-ghost" data-purge-demo>${icon('trash', 14)} حذف دادهٔ نمونه</button>
+      </div>
+    </div>` : ''}
+
+    ${first && !demoOn ? `<div class="card demo-start" style="margin-top:16px">
       <div class="row" style="gap:16px;align-items:flex-start">
-        <span class="kpi-ico" style="width:42px;height:42px;background:rgba(198,155,82,.16);color:#9A742F">${icon('coffee', 22)}</span>
+        <span class="kpi-ico" style="width:44px;height:44px;background:rgba(198,155,82,.16);color:#9A742F">${icon('coffee', 22)}</span>
         <div style="flex:1;min-width:220px">
-          <h3 style="font-size:14px">شروع کار با چاو کافی</h3>
-          <p class="muted small" style="margin-top:4px">سامانه خالی است. برای آشنایی سریع می‌توانید داده نمونه واقع‌نما بارگذاری کنید (کاملاً قابل حذف) یا مستقیم کالا و مشتری واقعی ثبت کنید.</p>
+          <h3 style="font-size:14.5px">همه‌چیز آماده است — با دادهٔ نمونه شروع کنید</h3>
+          <p class="muted small" style="margin-top:5px">
+            دادهٔ نمونه یک دورهٔ چهارماههٔ کامل از یک کسب‌وکار قهوه می‌سازد: ۴۴ کالا، ۳۰ مشتری، ۱۰ تأمین‌کننده،
+            حدود ۴۰۰ فاکتور فروش، خرید و تأمین موجودی، انتقال و انبارگردانی، چک، هزینه، خدمات و تجهیزات.
+            همهٔ این اسناد از مسیر واقعی سامانه ثبت می‌شوند و با یک کلیک پاک می‌شوند.
+          </p>
         </div>
-        <div class="btn-row"><a class="btn btn-sm btn-ghost" href="#/settings/backup">${icon('upload', 14)} داده نمونه</a><a class="btn btn-sm btn-primary" href="#/products/new">${icon('plus', 14)} افزودن کالا</a></div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-primary" data-seed-demo>${icon('plus', 14)} بارگذاری دادهٔ نمونه</button>
+          <a class="btn btn-sm btn-ghost" href="#/products/new">${icon('box', 14)} شروع با دادهٔ واقعی</a>
+        </div>
       </div></div>` : ''}
 
     <div class="section" style="margin-top:16px">
@@ -244,6 +262,46 @@ const c = d.cards;
 
   mount(root) {
     initInputs(root);
+    root.querySelector('[data-seed-demo]')?.addEventListener('click', () => guard(async () => {
+      if (!(await confirmDialog({
+        title: 'بارگذاری دادهٔ نمونه',
+        text: 'یک دورهٔ چهارماهه از خرید، فروش، انبار، حسابداری و خدمات ساخته می‌شود تا کارایی نرم‌افزار را با داده واقع‌نما ببینید. فقط روی سامانهٔ خالی قابل اجراست و بعداً با یک کلیک حذف می‌شود.',
+        confirmLabel: 'بساز', tone: 'primary',
+      }))) return;
+      const prog = progressOverlay('ساخت دادهٔ نمونه…');
+      try {
+        const res = await seedDemoData({ onProgress: (m) => prog.set(m) });
+        prog.set('به‌روزرسانی صفحه…');
+        await loadAll();
+        prog.close();
+        toast(`داده نمونه آماده شد — ${toFa(res.sales)} فروش، ${toFa(res.products)} کالا، ${toFa(res.customers)} مشتری`, 'success');
+        const { renderRoute } = await import('../app.js');
+        renderRoute();
+      } catch (e) {
+        prog.close();
+        throw e;
+      }
+    }, null));
+
+    root.querySelector('[data-purge-demo]')?.addEventListener('click', () => guard(async () => {
+      if (!(await confirmDialog({
+        title: 'حذف دادهٔ نمونه',
+        text: 'همهٔ اسناد با علامت «نمونه» حذف می‌شوند. اسناد واقعی (اگر ثبت کرده باشید) دست‌نخورده می‌مانند.',
+        confirmLabel: 'حذف کن', tone: 'danger',
+      }))) return;
+      const prog = progressOverlay('حذف دادهٔ نمونه…');
+      try {
+        const res = await purgeDemoData();
+        await loadAll();
+        prog.close();
+        toast(`${toFa(Object.values(res).reduce((a, b) => a + b, 0))} سند نمونه حذف شد`, 'success');
+        const { renderRoute } = await import('../app.js');
+        renderRoute();
+      } catch (e) {
+        prog.close();
+        throw e;
+      }
+    }, null));
     bindRange(root, ({ from, to, preset }) => {
       if (!from || !to) return;
       currentRange = { from, to, label: preset };

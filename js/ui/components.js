@@ -432,6 +432,34 @@ export function toast(message, type = 'ok') {
   setTimeout(() => { div.classList.remove('show'); setTimeout(() => div.remove(), 300); }, type === 'error' ? 5200 : 3200);
 }
 
+/** لایهٔ پیشرفت برای کارهای طولانی (ساخت داده نمونه، بازیابی…) */
+export function progressOverlay(title = 'در حال انجام…') {
+  const el = document.createElement('div');
+  el.className = 'prog-overlay';
+  el.innerHTML = `<div class="prog-card" role="status" aria-live="polite">
+    <div class="prog-spin">${icon('refresh', 22)}</div>
+    <div class="prog-title">${esc(title)}</div>
+    <div class="prog-text" data-prog-text>آماده‌سازی…</div>
+    <div class="prog-bar"><i data-prog-bar></i></div>
+  </div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  let step = 0;
+  return {
+    set(text) {
+      step += 1;
+      const t = el.querySelector('[data-prog-text]');
+      const bar = el.querySelector('[data-prog-bar]');
+      if (t) t.textContent = text;
+      if (bar) bar.style.width = `${Math.min(96, 8 + step * 7)}%`;
+    },
+    close() {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 250);
+    },
+  };
+}
+
 export async function guard(fn, okMsg) {
   try {
     const res = await fn();

@@ -16,7 +16,8 @@
     "test:glass": "node tests/check-glass.mjs",
     "test:responsive": "node tests/check-responsive.mjs",
     "test:sw": "node tests/check-sw.mjs",
-    "audit:responsive": "node tests/browser/audit.mjs"
+    "audit:responsive": "node tests/browser/audit.mjs",
+    "test:demo": "node tests/browser/demo.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0",
