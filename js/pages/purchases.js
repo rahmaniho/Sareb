@@ -105,8 +105,8 @@ function purchaseCartHTML(plan) {
           <input class="inp num" data-qty="${i}" value="${toFa(qty(l.qty))}" style="width:60px;min-height:34px" inputmode="decimal">
           <select class="sel" data-unit="${i}" style="min-height:34px;padding:2px 4px">${units.map((u) => `<option value="${esc(u.name)}" ${u.name === l.unit ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select>
         </div></td>
-        <td data-label="قیمت"><input class="inp money" data-price="${i}" value="${toFa(fmt(l.unitPrice))}" style="width:100px;min-height:34px"></td>
-        <td data-label="تخفیف"><input class="inp money" data-discount="${i}" value="${toFa(fmt(l.discount || 0))}" style="width:84px;min-height:34px"></td>
+        <td data-label="قیمت"><input class="inp money" inputmode="numeric" data-price="${i}" value="${toFa(fmt(l.unitPrice))}" style="width:100px;min-height:34px"></td>
+        <td data-label="تخفیف"><input class="inp money" inputmode="numeric" data-discount="${i}" value="${toFa(fmt(l.discount || 0))}" style="width:84px;min-height:34px"></td>
         <td data-label="مبلغ" class="money">${money(line?.net || 0)}</td>
         <td data-label="" class="no-label"><div class="row" style="gap:3px">
           ${hasBatch ? `<button class="btn btn-sm btn-ghost" data-batch="${i}" title="بچ">${icon('tag', 13)}</button>` : ''}
@@ -121,7 +121,7 @@ function purchaseTotalsHTML(plan) {
   return `
     <div class="card">
       <div class="card-head"><h3>جمع فاکتور خرید</h3></div>
-      <label class="fld"><span>تخفیف فاکتور</span><input class="inp money" data-ptotal="discount" value="${toFa(fmt(pd.discount))}"></label>
+      <label class="fld"><span>تخفیف فاکتور</span><input class="inp money" inputmode="numeric" data-ptotal="discount" value="${toFa(fmt(pd.discount))}"></label>
       <label class="check" style="margin-top:8px"><input type="checkbox" data-ptax ${pd.taxEnabled ? 'checked' : ''}><span>مالیات بر ارزش افزوده (اعتبار مالیاتی)</span></label>
       <div class="divider"></div>
       <div class="row between"><span class="small muted">جمع اقلام</span><span>${money(plan?.subtotal || 0)}</span></div>
@@ -334,7 +334,7 @@ function purchasePayModal(done) {
     body: `<div class="form-grid" style="grid-template-columns:1fr">
       <label class="fld"><span>روش</span><select class="sel" id="ppMethod">${PAY_METHODS.filter((m) => m.key !== 'barter').map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" id="ppFund">${fundList.map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="ppAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="ppAmount"></label>
       <div id="ppCheque" style="display:none" class="form-grid">
         <label class="fld"><span>شماره چک</span><input class="inp" id="ppNo" dir="ltr"></label>
         <label class="fld"><span>سررسید</span><input class="inp" data-jdate id="ppDue"></label>
@@ -622,7 +622,7 @@ function purchaseReturnModal() {
       columns: [
         { key: 'name', label: 'کالا' }, { key: 'qty', label: 'خرید', render: (r) => `${qty(r.qty)} ${esc(r.unit)}` },
         { key: 'unitCost', label: 'بهای واحد پایه', type: 'money' },
-        { key: 'in', label: 'مقدار برگشت (واحد پایه)', render: (r) => `<input class="inp num" data-pret="${r.productId}" value="۰" style="width:90px;min-height:32px">` },
+        { key: 'in', label: 'مقدار برگشت (واحد پایه)', render: (r) => `<input class="inp num" inputmode="decimal" data-pret="${r.productId}" value="۰" style="width:90px;min-height:32px">` },
       ], rows: p.lines, dense: true,
     }) : '';
     initInputs(root);
@@ -711,7 +711,7 @@ function supplierPayModal(supplierId, purchase = null) {
       <div class="row between"><span class="small muted">مانده بدهی</span><b>${money(bal)} تومان</b></div>
       <label class="fld"><span>روش پرداخت</span><select class="sel" id="spMethod">${PAY_METHODS.filter((m) => m.key !== 'barter').map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" id="spFund">${fundList.map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="spAmount" value="${toFa(fmt(purchase ? purchase.due : bal))}"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="spAmount" value="${toFa(fmt(purchase ? purchase.due : bal))}"></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="spDate" value="${jDate(todayISO(), false)}"></label>
       <div id="spCheque" style="display:none" class="form-grid">
         <label class="fld"><span>شماره چک</span><input class="inp" id="spNo" dir="ltr"></label>

@@ -197,7 +197,7 @@ function renderUserFoot() {
   if (!foot) return;
   const u = state.user || { name: 'مدیر سیستم', role: 'admin' };
   foot.innerHTML = `<div class="side-user"><div class="avatar">${esc((u.name || 'م').slice(0, 1))}</div><div style="min-width:0"><div class="side-user-name">${esc(u.name)}</div><div class="side-user-role">${esc(roleLabel(u.role))}</div></div></div>
-    <div class="side-actions"><button class="btn btn-sm btn-ghost" id="sideTheme" style="color:#CBB7A2;border-color:rgba(243,235,221,.2)">${icon('moon', 14)} تم</button><a class="btn btn-sm btn-ghost" href="#/settings/backup" style="color:#CBB7A2;border-color:rgba(243,235,221,.2)">${icon('download', 14)} پشتیبان</a></div>`;
+    <div class="side-actions"><button class="btn btn-sm btn-ghost" id="sideTheme">${icon('moon', 14)} تم</button><a class="btn btn-sm btn-ghost" href="#/settings/backup">${icon('download', 14)} پشتیبان</a></div>`;
   document.getElementById('sideTheme')?.addEventListener('click', toggleTheme);
 }
 

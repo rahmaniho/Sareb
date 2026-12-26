@@ -69,7 +69,10 @@ check('حالت لمسی، افکت‌های hover را خنثی می‌کند',
 
 /* ---------- ۵) تم‌های برنامه: هماهنگی JS و CSS ---------- */
 const ids = [...themeJs.matchAll(/\{\s*id:\s*'([a-z-]+)'/g)].map((m) => m[1]);
-check('در JS شش تم تعریف شده است', ids.length === 6, ids.join(','));
+check('در JS دوازده تم تعریف شده است', ids.length === 12, ids.join(','));
+check('تم‌های پایهٔ روشن و تیره در فهرست هستند', ids.includes('light') && ids.includes('dark'), ids.join(','));
+check('تم سفید اپل فقط روشن است', /id: 'apple-white'[^}]*scheme: 'light'/.test(themeJs));
+check('تم کریستالی سه‌بعدی روشن و در فهرست تم‌هاست', /id: 'apple-crystal-glass'[^}]*label: '[^']+'[^}]*scheme: 'light'/.test(themeJs));
 const missingCss = ids.filter((id) => !new RegExp(`\\[data-theme='${id}'\\]`).test(css));
 check('برای هر تم، بلوک CSS وجود دارد', missingCss.length === 0, missingCss.join(','));
 const previews = ids.filter((id) => !new RegExp(`\\[data-preview='${id}'\\]`).test(css));
@@ -79,6 +82,20 @@ const withoutSchemeAlias = css.replace(/^\s*\[data-theme='(?:light|dark)'\] \{ c
 check('همهٔ قواعد ظاهری بر اساس data-scheme نوشته شده‌اند', !/\[data-theme='dark'\]/.test(withoutSchemeAlias), 'قاعدهٔ وابسته به نام تم باقی مانده');
 check('رنگ نوار مرورگر (theme-color) برای هر تم تعریف شده', ids.every((id) => new RegExp(`id: '${id}'[^}]*meta: '#[0-9A-Fa-f]{6}'`).test(themeJs)));
 check('محافظت از تم نامعتبر وجود دارد', /isTheme\(theme\) \? theme : DEFAULT_THEME/.test(themeJs));
+// نقشهٔ تم پیش از رندر (index.html) باید با theme.js یکی باشد
+const schemeBlock = (html.match(/var SCHEME = \{([\s\S]*?)\};/) || ['', ''])[1];
+const schemeMap = [...schemeBlock.matchAll(/'?([a-z-]+)'?\s*:\s*'(light|dark)'/g)].map((m) => [m[1], m[2]]);
+const jsPairs = [...themeJs.matchAll(/id: '([a-z-]+)'[^}]*scheme: '(light|dark)'/g)].map((m) => [m[1], m[2]]);
+const missingScheme = jsPairs.filter(([id, scheme]) => !schemeMap.some(([i2, s2]) => i2 === id && s2 === scheme));
+check('نقشهٔ تم در index.html با theme.js هماهنگ است', missingScheme.length === 0 && schemeMap.length === jsPairs.length,
+  missingScheme.map((x) => x.join(':')).join(','));
+
+const metaBlock = (html.match(/var META = \{([\s\S]*?)\};/) || ['', ''])[1];
+const metaMap = [...metaBlock.matchAll(/'?([a-z-]+)'?\s*:\s*'(#[0-9A-Fa-f]{6})'/g)].map((m) => [m[1], m[2].toUpperCase()]);
+const jsMeta = [...themeJs.matchAll(/id: '([a-z-]+)'[^}]*meta: '(#[0-9A-Fa-f]{6})'/g)].map((m) => [m[1], m[2].toUpperCase()]);
+const missingMeta = jsMeta.filter(([id, meta]) => !metaMap.some(([i2, m2]) => i2 === id && m2 === meta));
+check('رنگ نوار مرورگر در index.html با theme.js هماهنگ است', missingMeta.length === 0,
+  missingMeta.map((x) => x.join(':')).join(','));
 
 /* ---------- گزارش ---------- */
 console.log('\n' + results.join('\n'));

@@ -9,27 +9,51 @@ import { icon } from './components.js';
 export const THEMES = [
   {
     id: 'light', label: 'کرم کلاسیک', sub: 'روشن · اسپرسو و کرم', scheme: 'light', meta: '#F8F6F1',
-    swatches: ['#F8F6F1', '#F3EBDD', '#3B241B', '#C69B52'],
+    swatches: ['#F8F6F1', '#F3EBDD', '#211713', '#C69B52'],
   },
   {
     id: 'dark', label: 'شبانه اسپرسو', sub: 'تیره · مناسب کار طولانی', scheme: 'dark', meta: '#16100D',
-    swatches: ['#16100D', '#2B1E18', '#F3EBDD', '#D2AA64'],
+    swatches: ['#16100D', '#2B1E18', '#120C0A', '#D2AA64'],
   },
   {
-    id: 'latte', label: 'لاته', sub: 'روشن · شیری و کاراملی', scheme: 'light', meta: '#FDF9F3',
-    swatches: ['#FDF9F3', '#F6EBDA', '#3B241B', '#B9814A'],
+    id: 'glass-green', label: 'شیشه‌ای سبز', sub: 'تیره · پنل‌های مات و زمردی', scheme: 'dark', meta: '#0A1A12',
+    swatches: ['#08160F', '#17331F', '#06120C', '#34D399'],
   },
   {
-    id: 'gold', label: 'قهوه طلایی', sub: 'روشن · طلایی پررنگ', scheme: 'light', meta: '#FAF4E6',
-    swatches: ['#FAF4E6', '#F2E3C4', '#2A1A11', '#C08A2E'],
+    id: 'bento-grid', label: 'شبکه‌ای مدرن', sub: 'تیره · کارت‌های درشت بنتو', scheme: 'dark', meta: '#0C1210',
+    swatches: ['#0C1210', '#1E2A25', '#0A0F0D', '#4ADE80'],
   },
   {
-    id: 'mocha', label: 'موکا', sub: 'تیره · کاکائویی گرم', scheme: 'dark', meta: '#1A1110',
-    swatches: ['#1A1110', '#311F1B', '#F6EAE0', '#D9A566'],
+    id: 'minimal', label: 'مینیمال روشن', sub: 'روشن · خطوط نازک و آرام', scheme: 'light', meta: '#FAFAFA',
+    swatches: ['#FAFAFA', '#F1F3F4', '#1F2937', '#111827'],
   },
   {
-    id: 'cold-brew', label: 'کلد برو', sub: 'روشن · خنک و آرام', scheme: 'light', meta: '#F1F4F6',
-    swatches: ['#F1F4F6', '#E7EDF1', '#17303A', '#3E7C86'],
+    id: 'classic', label: 'کلاسیک شرکتی', sub: 'روشن · سرمه‌ای و رسمی', scheme: 'light', meta: '#F2F5F9',
+    swatches: ['#F2F5F9', '#E8EEF6', '#12263F', '#2B5AA6'],
+  },
+  {
+    id: 'neumorphism', label: 'نرم و برجسته', sub: 'روشن · نئومورفیسم نرم', scheme: 'light', meta: '#E7E9EC',
+    swatches: ['#E7E9EC', '#DFE3E7', '#42566B', '#54677D'],
+  },
+  {
+    id: 'apple-white', label: 'سفید اپل', sub: 'روشن · سفید و شیشه‌ای', scheme: 'light', meta: '#EEF2F9',
+    swatches: ['#EEF2F9', '#E9EFF8', '#FFFFFF', '#159B62'],
+  },
+  {
+    id: 'dark-premium', label: 'تیره لوکس', sub: 'تیره · زغال و طلا', scheme: 'dark', meta: '#0A0A0C',
+    swatches: ['#0A0A0C', '#1E1E22', '#101013', '#C9A24B'],
+  },
+  {
+    id: 'swiss-modern', label: 'سوئیسی مدرن', sub: 'روشن · هندسی و تیزگوشه', scheme: 'light', meta: '#FFFFFF',
+    swatches: ['#FFFFFF', '#F2F2F2', '#000000', '#111111'],
+  },
+  {
+    id: 'botanical', label: 'طبیعت سبز', sub: 'روشن · مریم‌گلی و خاکی', scheme: 'light', meta: '#F3F5EE',
+    swatches: ['#F3F5EE', '#E7EDDB', '#2F4A3E', '#52796F'],
+  },
+  {
+    id: 'apple-crystal-glass', label: 'شیشه‌ای کریستالی سه‌بعدی', sub: 'روشن · Premium Glass، نئومورفیسم سه‌بعدی', scheme: 'light', meta: '#DCE9FA',
+    swatches: ['#DCE9FA', '#F8FBFF', '#2679DB', '#9A83ED'],
   },
 ];
 

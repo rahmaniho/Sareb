@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="apple-crystal-glass" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگهٔ طراحی — Apple Crystal Glass · چاو کافی</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  /* این صفحه فقط برگهٔ بازبینی بصری تم است، نه بخشی از خود اپ */
+  html, body { min-height: 100%; }
+  body { padding: 22px; }
+  .board { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .board-head {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 16px 18px; border-radius: 22px;
+    background: linear-gradient(158deg, rgba(255,255,255,.8), rgba(255,255,255,.5));
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 14px 34px rgba(47,75,125,.14), inset 0 1px 1px rgba(255,255,255,.95);
+    -webkit-backdrop-filter: blur(18px) saturate(165%); backdrop-filter: blur(18px) saturate(165%);
+  }
+  .board-head h1 { font-size: 17px; }
+  .board-head p { font-size: 12px; color: var(--muted); }
+  .board-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .two { display: grid; gap: 14px; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  .frame-modal { position: relative; height: 320px; border-radius: 18px; overflow: hidden; background: rgba(30,51,92,.22); display: grid; place-items: center; padding: 14px; }
+  .frame-modal .modal-card { position: relative; width: 100%; max-width: 420px; max-height: none; }
+  .demo-sidebar { position: relative; inset: auto; width: 100%; height: auto; border-radius: 22px; overflow: hidden; }
+  .demo-sidebar .nav { overflow: visible; }
+  .glass-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; display: block; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch-row i { width: 34px; height: 22px; border-radius: 7px; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 3px 8px rgba(47,75,125,.18); }
+  .hero { padding: 18px; }
+</style>
+</head>
+<body>
+
+<div class="board">
+
+  <div class="board-head">
+    <div class="brand-logo" style="width:46px;height:46px;flex:0 0 46px"><img src="../assets/img/icons/logo.png" alt="چاو کافی"></div>
+    <div class="brand-text">
+      <div class="brand-name">Apple Crystal Glass <span>— 3D Neumorphism</span></div>
+      <p>برگهٔ بازبینی بصری تم «شیشه‌ای کریستالی سه‌بعدی» · شناسهٔ فنی: <code dir="ltr">apple-crystal-glass</code></p>
+    </div>
+    <div style="margin-inline-start:auto" class="row">
+      <a class="btn btn-sm btn-ghost" href="../index.html">بازگشت به برنامه</a>
+      <a class="btn btn-sm btn-primary" href="#colors">پالت</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-eyebrow">Apple Crystal Glass</div>
+        <h2>پنل‌های شیشه‌ای شفاف، عمق سه‌بعدی و نور روی لبه‌ها</h2>
+        <p>این تم با لایه‌های شیشه، بلور پس‌زمینه، هایلایت داخلی و نئومورفیسم نرم ساخته شده است؛ اعداد مالی خوانا و ساختار جدول‌ها دست‌نخورده مانده‌اند.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary">ثبت فروش</button>
+        <button class="btn btn-ghost">گزارش‌ها</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-label">فروش امروز</div><div class="hero-stat-value">۱۲٬۴۵۰٬۰۰۰ تومان</div></div>
+      <div><div class="hero-stat-label">سود ناخالص</div><div class="hero-stat-value">۳٬۱۲۰٬۰۰۰ تومان</div></div>
+      <div><div class="hero-stat-label">مانده صندوق</div><div class="hero-stat-value">۸٬۹۴۰٬۰۰۰ تومان</div></div>
+    </div>
+  </div>
+
+  <div class="board-grid">
+    <div class="kpi" data-tone="gold">
+      <div class="kpi-top"><span class="kpi-ico">▦</span><span class="kpi-label">فروش امروز</span></div>
+      <div class="kpi-value">۱۲٬۴۵۰٬۰۰۰<small>تومان</small></div>
+      <div class="kpi-foot">۱۸ فاکتور · ۹٪ بیشتر از دیروز</div>
+    </div>
+    <div class="kpi" data-tone="success">
+      <div class="kpi-top"><span class="kpi-ico">↗</span><span class="kpi-label">سود ناخالص</span></div>
+      <div class="kpi-value">۳٬۱۲۰٬۰۰۰<small>تومان</small></div>
+      <div class="kpi-foot">حاشیه ۲۵٪</div>
+    </div>
+    <div class="kpi" data-tone="info">
+      <div class="kpi-top"><span class="kpi-ico">◈</span><span class="kpi-label">موجودی صندوق</span></div>
+      <div class="kpi-value">۸٬۹۴۰٬۰۰۰<small>تومان</small></div>
+      <div class="kpi-foot">۲ حساب فعال</div>
+    </div>
+    <div class="kpi" data-tone="danger">
+      <div class="kpi-top"><span class="kpi-ico">!</span><span class="kpi-label">مطالبات سررسید</span></div>
+      <div class="kpi-value">۱٬۲۵۰٬۰۰۰<small>تومان</small></div>
+      <div class="kpi-foot">۳ مشتری</div>
+    </div>
+    <div class="kpi" data-tone="violet">
+      <div class="kpi-top"><span class="kpi-ico">✦</span><span class="kpi-label">ارزش انبار</span></div>
+      <div class="kpi-value">۴۶٬۳۰۰٬۰۰۰<small>تومان</small></div>
+      <div class="kpi-foot">۱۲۴ قلم کالا</div>
+    </div>
+    <div class="kpi" data-tone="coffee">
+      <div class="kpi-top"><span class="kpi-ico">★</span><span class="kpi-label">مشتریان باشگاه</span></div>
+      <div class="kpi-value">۱۸۴<small>نفر</small></div>
+      <div class="kpi-foot">۲۲ عضو جدید این ماه</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="sidebar demo-sidebar">
+      <div class="brand">
+        <div class="brand-logo"><img src="../assets/img/icons/logo.png" alt=""></div>
+        <div class="brand-text"><div class="brand-name">چاو <span>کافی</span></div><div class="brand-sub">سامانه مدیریت قهوه</div></div>
+      </div>
+      <div class="side-search"><input type="search" placeholder="جست‌وجو در منو…" aria-label="جست‌وجو در منو"></div>
+      <div class="nav">
+        <a class="nav-link active" href="#"><span class="ico">▦</span><span>داشبورد</span></a>
+        <a class="nav-link" href="#"><span class="ico">◧</span><span>فروش</span></a>
+        <a class="nav-link" href="#"><span class="ico">◫</span><span>صندوق</span></a>
+        <a class="nav-link" href="#"><span class="ico">▣</span><span>انبار</span></a>
+        <a class="nav-link" href="#"><span class="ico">◈</span><span>هزینه‌ها</span></a>
+        <a class="nav-link" href="#"><span class="ico">↗</span><span>گزارش‌ها</span></a>
+        <a class="nav-link" href="#"><span class="ico">☰</span><span>تنظیمات</span></a>
+      </div>
+      <div class="side-foot">
+        <div class="side-user">
+          <div class="avatar">م</div>
+          <div><div class="side-user-name">مدیر سامانه</div><div class="side-user-role">مدیر کل</div></div>
+        </div>
+        <div class="side-actions">
+          <button class="btn btn-sm">خروج</button>
+          <button class="btn btn-sm">قفل صفحه</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h3>دکمه‌ها</h3><span class="spacer"></span><span class="small muted">شیشهٔ برجسته</span></div>
+        <div class="row">
+          <button class="btn btn-primary">دکمهٔ اصلی</button>
+          <button class="btn">دکمهٔ ثانویه</button>
+          <button class="btn btn-gold">عملیات طلایی</button>
+          <button class="btn btn-ghost">شبح</button>
+          <button class="btn btn-danger">حذف</button>
+          <button class="btn" disabled>غیرفعال</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>فرم‌ها — شیشهٔ فرورفته</h3></div>
+        <div class="form-grid">
+          <label class="fld"><span>نام مشتری</span><input class="inp" placeholder="مثلاً کافه نوا"></label>
+          <label class="fld"><span>شماره تماس</span><input class="inp" dir="ltr" placeholder="0912…"></label>
+          <label class="fld"><span>مبلغ (تومان)</span><input class="inp money" inputmode="numeric" placeholder="۰"></label>
+          <label class="fld"><span>نوع مشتری</span><select class="sel"><option>خرده‌فروشی</option><option>عمده</option></select></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label class="check"><input type="checkbox" checked> فعال</label>
+          <label class="switch"><input type="checkbox" checked><span></span></label>
+          <div class="chips"><span class="chip active">همه</span><span class="chip">فروش</span><span class="chip">خرید</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>جدول شیشه‌ای</h3><span class="spacer"></span><span class="badge success">تسویه‌شده</span></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>شماره</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+            <tbody>
+              <tr><td data-label="شماره">۱۴۰۵-۱۲۸</td><td data-label="مشتری">کافه نوا</td><td data-label="مبلغ" class="money">۴٬۲۵۰٬۰۰۰</td><td data-label="وضعیت"><span class="badge success">تسویه‌شده</span></td></tr>
+              <tr><td data-label="شماره">۱۴۰۵-۱۲۷</td><td data-label="مشتری">رُستری الماس</td><td data-label="مبلغ" class="money">۹٬۸۰۰٬۰۰۰</td><td data-label="وضعیت"><span class="badge warn">پرداخت جزئی</span></td></tr>
+              <tr><td data-label="شماره">۱۴۰۵-۱۲۶</td><td data-label="مشتری">قهوهٔ شهر</td><td data-label="مبلغ" class="money">۱٬۲۰۰٬۰۰۰</td><td data-label="وضعیت"><span class="badge danger">نسیه</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card" id="colors">
+      <div class="card-head"><h3>پالت کریستالی</h3></div>
+      <div class="stack small">
+        <div class="row between"><span>Crystal Blue</span><code dir="ltr">#DCE9FA</code></div>
+        <div class="row between"><span>Ice Blue</span><code dir="ltr">#C9DDF7</code></div>
+        <div class="row between"><span>Glass White</span><code dir="ltr">#F8FBFF</code></div>
+        <div class="row between"><span>Apple Blue</span><code dir="ltr">#2679DB</code></div>
+        <div class="row between"><span>Soft Violet</span><code dir="ltr">#9A83ED</code></div>
+        <div class="row between"><span>Crystal Pink</span><code dir="ltr">#E6A7D0</code></div>
+        <div class="row between"><span>Aqua</span><code dir="ltr">#58C9D8</code></div>
+        <div class="row between"><span>Mint</span><code dir="ltr">#67CDA5</code></div>
+        <div class="swatch-row">
+          <i style="background:#DCE9FA"></i><i style="background:#C9DDF7"></i><i style="background:#F8FBFF"></i>
+          <i style="background:#2679DB"></i><i style="background:#9A83ED"></i><i style="background:#E6A7D0"></i>
+          <i style="background:#58C9D8"></i><i style="background:#67CDA5"></i><i style="background:#202A40"></i>
+          <i style="background:#71809A"></i><i style="background:#E8AE51"></i><i style="background:#E66E7A"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>مودال شیشه‌ای شناور</h3></div>
+      <div class="frame-modal">
+        <div class="modal-card slim">
+          <div class="modal-head"><h3>تأیید ثبت فروش</h3><span class="spacer"></span><button class="modal-close" aria-label="بستن">×</button></div>
+          <div class="modal-body">
+            <p class="small">فاکتور برای «کافه نوا» با مبلغ ۴٬۲۵۰٬۰۰۰ تومان ثبت شود؟</p>
+            <label class="fld" style="margin-top:10px"><span>یادداشت</span><input class="inp" placeholder="اختیاری"></label>
+          </div>
+          <div class="modal-foot"><button class="btn btn-primary">ثبت</button><span class="spacer"></span><button class="btn">انصراف</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>یادداشت پیاده‌سازی</h3></div>
+    <div class="stack small">
+      <div class="row between"><span>شیشهٔ واقعی</span><b>backdrop-filter + rgba + border سفید + هایلایت داخلی</b></div>
+      <div class="row between"><span>نئومورفیسم</span><b>کارت/دکمهٔ برجسته، ورودی فرورفته (inset)</b></div>
+      <div class="row between"><span>سقوط امن</span><b>@supports not (backdrop-filter) → شیشهٔ مات</b></div>
+      <div class="row between"><span>چاپ</span><b>شفافیت و بلور حذف، کاغذ سفید</b></div>
+      <div class="row between"><span>موبایل</span><b>کشو و نوار پایین شیشه‌ای، جداول کارتی</b></div>
+      <div class="row between"><span>تم‌های دیگر</span><b>۱۱ تم قبلی دست‌نخورده</b></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -64,6 +64,14 @@
   --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --num: 'Vazirmatn', system-ui, sans-serif;
+  --chart-1: #C69B52;
+  --chart-2: #3B241B;
+  --chart-3: #27845D;
+  --chart-4: #2C6E8F;
+  --chart-5: #B7791F;
+  --chart-6: #8E5B3E;
+  --chart-7: #6B7F5E;
+  --chart-8: #A65D57;
 }
 
 [data-scheme='dark'] {
@@ -90,129 +98,525 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.38);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --chart-1: #D2AA64;
+  --chart-2: #E6CFA3;
+  --chart-3: #47B486;
+  --chart-4: #6FAFCE;
+  --chart-5: #D8A955;
+  --chart-6: #C08A6A;
+  --chart-7: #9DB08C;
+  --chart-8: #D98F89;
 }
 
 
+/* ---------- تم‌های برنامه به سبک سارن (۹ تم + روشن/تیره پایه) ---------- */
+
+/* تم: شیشهای سبز — تیره */
+[data-theme='glass-green'] {
+  color-scheme: dark;
+  --bg: #08160F;
+  --surface: rgba(19, 42, 29, 0.66);
+  --surface-2: rgba(27, 58, 40, 0.74);
+  --surface-3: #12301F;
+  --ink: #E8F5EC;
+  --ink-2: #BAD3C1;
+  --muted: #84A68F;
+  --line: rgba(34, 64, 46, 0.75);
+  --line-strong: rgba(52, 96, 70, 0.9);
+  --gold: #34D399;
+  --gold-soft: #A7F3D0;
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.16);
+  --danger: #F0716A;
+  --danger-soft: rgba(240, 113, 106, 0.16);
+  --warn: #E9A23B;
+  --warn-soft: rgba(233, 162, 59, 0.16);
+  --info: #4CC9F0;
+  --info-soft: rgba(76, 201, 240, 0.16);
+  --espresso: #10B981;
+  --espresso-deep: #10B981;
+  --cream: #ECFDF5;
+  --sidebar-bg: #06120C;
+  --sidebar-ink: #E8F5EC;
+  --sidebar-muted: #7FA891;
+  --sidebar-active: rgba(52, 211, 153, 0.16);
+  --btn-bg: #34D399;
+  --btn-bg-hover: #6EE7B7;
+  --btn-ink: #04231A;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 8px 30px rgba(0, 20, 10, 0.45);
+  --shadow-md: 0 16px 44px rgba(0, 20, 10, 0.55);
+  --shadow-lg: 0 26px 70px rgba(0, 20, 10, 0.6);
+  --chart-1: #34D399;
+  --chart-2: #A7F3D0;
+  --chart-3: #10B981;
+  --chart-4: #4CC9F0;
+  --chart-5: #E9A23B;
+  --chart-6: #6EE7B7;
+  --chart-7: #2DD4BF;
+  --chart-8: #F472B6;}
+
+/* تم: شبکهای مدرن — تیره */
+[data-theme='bento-grid'] {
+  color-scheme: dark;
+  --bg: #0C1210;
+  --surface: #151D1A;
+  --surface-2: #1E2A25;
+  --surface-3: #26332C;
+  --ink: #ECF5EF;
+  --ink-2: #B7CBC0;
+  --muted: #8CA398;
+  --line: #26332C;
+  --line-strong: #3A4C42;
+  --gold: #4ADE80;
+  --gold-soft: #BBF7D0;
+  --success: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --warn: #EAB308;
+  --warn-soft: rgba(234, 179, 8, 0.14);
+  --info: #38BDF8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --espresso: #22C55E;
+  --espresso-deep: #22C55E;
+  --cream: #F0FDF4;
+  --sidebar-bg: #0A0F0D;
+  --sidebar-ink: #ECF5EF;
+  --sidebar-muted: #8CA398;
+  --sidebar-active: rgba(74, 222, 128, 0.16);
+  --btn-bg: #4ADE80;
+  --btn-bg-hover: #86EFAC;
+  --btn-ink: #052E16;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 6px 24px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.6);
+  --chart-1: #4ADE80;
+  --chart-2: #EAB308;
+  --chart-3: #38BDF8;
+  --chart-4: #A78BFA;
+  --chart-5: #F472B6;
+  --chart-6: #22C55E;
+  --chart-7: #FBBF24;
+  --chart-8: #2DD4BF;}
+
+/* تم: مینیمال روشن — روشن */
+[data-theme='minimal'] {
+  color-scheme: light;
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F1F3F4;
+  --surface-3: #E8EBED;
+  --ink: #111827;
+  --ink-2: #4B5563;
+  --muted: #858E99;
+  --line: #E5E7EB;
+  --line-strong: #D6DADF;
+  --gold: #1F2937;
+  --gold-soft: #E5E7EB;
+  --success: #16A34A;
+  --success-soft: #E7F6EC;
+  --danger: #DC2626;
+  --danger-soft: #FDECEC;
+  --warn: #B45309;
+  --warn-soft: #FBF0E0;
+  --info: #2563EB;
+  --info-soft: #E8EFFD;
+  --espresso: #111827;
+  --espresso-deep: #111827;
+  --cream: #F9FAFB;
+  --sidebar-bg: #1F2937;
+  --sidebar-ink: #F9FAFB;
+  --sidebar-muted: #9CA3AF;
+  --sidebar-active: rgba(255, 255, 255, 0.12);
+  --btn-bg: #111827;
+  --btn-bg-hover: #374151;
+  --btn-ink: #FFFFFF;
+  --radius: 12px;
+  --radius-sm: 9px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 10px 28px rgba(17, 24, 39, 0.09);
+  --shadow-lg: 0 18px 44px rgba(17, 24, 39, 0.12);
+  --chart-1: #111827;
+  --chart-2: #6B7280;
+  --chart-3: #9CA3AF;
+  --chart-4: #B45309;
+  --chart-5: #16A34A;
+  --chart-6: #2563EB;
+  --chart-7: #78716C;
+  --chart-8: #374151;}
+
+/* تم: کلاسیک شرکتی — روشن */
+[data-theme='classic'] {
+  color-scheme: light;
+  --bg: #F2F5F9;
+  --surface: #FFFFFF;
+  --surface-2: #E8EEF6;
+  --surface-3: #DDE6F1;
+  --ink: #16233A;
+  --ink-2: #3E4F6B;
+  --muted: #7587A3;
+  --line: #D8E1EE;
+  --line-strong: #C3D0E2;
+  --gold: #2B5AA6;
+  --gold-soft: #D6E3F5;
+  --success: #1E7A46;
+  --success-soft: #E6F3EC;
+  --danger: #C0392B;
+  --danger-soft: #F9E8E6;
+  --warn: #B45309;
+  --warn-soft: #FBF0E0;
+  --info: #1F6FB2;
+  --info-soft: #E6F0F9;
+  --espresso: #1E3A5F;
+  --espresso-deep: #1E3A5F;
+  --cream: #EEF3FA;
+  --sidebar-bg: #12263F;
+  --sidebar-ink: #E8F0FA;
+  --sidebar-muted: #93AAC8;
+  --sidebar-active: rgba(43, 90, 166, 0.35);
+  --btn-bg: #1E3A5F;
+  --btn-bg-hover: #2B5AA6;
+  --btn-ink: #F5F9FF;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 12px rgba(22, 35, 58, 0.07);
+  --shadow-md: 0 14px 36px rgba(22, 35, 58, 0.12);
+  --shadow-lg: 0 22px 54px rgba(22, 35, 58, 0.18);
+  --chart-1: #2B5AA6;
+  --chart-2: #1E3A5F;
+  --chart-3: #1E7A46;
+  --chart-4: #C07A1E;
+  --chart-5: #7587A3;
+  --chart-6: #1F6FB2;
+  --chart-7: #3E4F6B;
+  --chart-8: #8FA8C8;}
+
+/* تم: نرم و برجسته — روشن */
+[data-theme='neumorphism'] {
+  color-scheme: light;
+  --bg: #E7E9EC;
+  --surface: #E7E9EC;
+  --surface-2: #DFE3E7;
+  --surface-3: #D6DBE0;
+  --ink: #3A4353;
+  --ink-2: #55606F;
+  --muted: #6E7A8C;
+  --line: #D3D8DE;
+  --line-strong: #C3C9D1;
+  --gold: #54677D;
+  --gold-soft: #C9D2DC;
+  --success: #4C956C;
+  --success-soft: #E2EEE7;
+  --danger: #D9534F;
+  --danger-soft: #F7E4E3;
+  --warn: #B97A1E;
+  --warn-soft: #F6EDDC;
+  --info: #4A7BA7;
+  --info-soft: #E4EDF4;
+  --espresso: #54677D;
+  --espresso-deep: #54677D;
+  --cream: #F3F5F7;
+  --sidebar-bg: #42566B;
+  --sidebar-ink: #F0F4F8;
+  --sidebar-muted: #B8C4D2;
+  --sidebar-active: rgba(255, 255, 255, 0.18);
+  --btn-bg: #54677D;
+  --btn-bg-hover: #42566B;
+  --btn-ink: #FFFFFF;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 26px;
+  --shadow-sm: 8px 8px 18px rgba(163, 177, 198, 0.45), -8px -8px 18px rgba(255, 255, 255, 0.9);
+  --shadow-md: 12px 12px 26px rgba(163, 177, 198, 0.48), -12px -12px 26px rgba(255, 255, 255, 0.92);
+  --shadow-lg: 16px 16px 34px rgba(163, 177, 198, 0.52), -16px -16px 34px rgba(255, 255, 255, 0.95);
+  --chart-1: #54677D;
+  --chart-2: #4C956C;
+  --chart-3: #C07A1E;
+  --chart-4: #8A94A6;
+  --chart-5: #42566B;
+  --chart-6: #D9534F;
+  --chart-7: #7C8AA0;
+  --chart-8: #B0BAC8;}
+
+/* تم: سفید اپل — روشن */
+[data-theme='apple-white'] {
+  color-scheme: light;
+  --bg: #EEF2F9;
+  --surface: #F8FAFF;
+  --surface-2: #E9EFF8;
+  --surface-3: #E1E9F4;
+  --ink: #17243A;
+  --ink-2: #42536B;
+  --muted: #64748B;
+  --line: #DFE6F0;
+  --line-strong: #CFD8E6;
+  --gold: #159B62;
+  --gold-soft: #DDF5E8;
+  --success: #159B62;
+  --success-soft: #DDF5E8;
+  --danger: #E5484D;
+  --danger-soft: #FFE3E6;
+  --warn: #C47F17;
+  --warn-soft: #FDF0DC;
+  --info: #3995F5;
+  --info-soft: #E2EFFF;
+  --espresso: #159B62;
+  --espresso-deep: #159B62;
+  --cream: #F7FBF8;
+  --sidebar-bg: #FFFFFF;
+  --sidebar-ink: #17243A;
+  --sidebar-muted: #64748B;
+  --sidebar-active: #E9EFF8;
+  --btn-bg: #0C7A4C;
+  --btn-bg-hover: #159B62;
+  --btn-ink: #FFFFFF;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 26px;
+  --shadow-sm: 10px 10px 24px rgba(163, 177, 205, 0.38), -10px -10px 24px rgba(255, 255, 255, 0.85);
+  --shadow-md: 14px 14px 32px rgba(163, 177, 205, 0.4), -14px -14px 32px rgba(255, 255, 255, 0.88);
+  --shadow-lg: 18px 18px 40px rgba(163, 177, 205, 0.42), -18px -18px 40px rgba(255, 255, 255, 0.9);
+  --chart-1: #159B62;
+  --chart-2: #3995F5;
+  --chart-3: #F5A33A;
+  --chart-4: #9876ED;
+  --chart-5: #E5484D;
+  --chart-6: #64748B;
+  --chart-7: #0C7A4C;
+  --chart-8: #1BB473;}
+
+/* تم: تیره لوکس — تیره */
+[data-theme='dark-premium'] {
+  color-scheme: dark;
+  --bg: #0A0A0C;
+  --surface: #151518;
+  --surface-2: #1E1E22;
+  --surface-3: #26262B;
+  --ink: #F4F4F5;
+  --ink-2: #C9C9CE;
+  --muted: #8E8E96;
+  --line: #2A2A2E;
+  --line-strong: #3A3A40;
+  --gold: #C9A24B;
+  --gold-soft: #F0DFA4;
+  --success: #3FB96F;
+  --success-soft: rgba(63, 185, 111, 0.15);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --warn: #E0BE6E;
+  --warn-soft: rgba(224, 190, 110, 0.15);
+  --info: #7FB6E8;
+  --info-soft: rgba(127, 182, 232, 0.15);
+  --espresso: #C9A24B;
+  --espresso-deep: #C9A24B;
+  --cream: #FFF8E6;
+  --sidebar-bg: #101013;
+  --sidebar-ink: #F4F4F5;
+  --sidebar-muted: #8E8E96;
+  --sidebar-active: rgba(201, 162, 75, 0.22);
+  --btn-bg: #C9A24B;
+  --btn-bg-hover: #E0BE6E;
+  --btn-ink: #1A1405;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.68);
+  --chart-1: #C9A24B;
+  --chart-2: #E0BE6E;
+  --chart-3: #3FB96F;
+  --chart-4: #F87171;
+  --chart-5: #7FB6E8;
+  --chart-6: #A78BFA;
+  --chart-7: #F0DFA4;
+  --chart-8: #8E8E96;}
+
+/* تم: سوئیسی مدرن — روشن */
+[data-theme='swiss-modern'] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F2;
+  --surface-3: #E8E8E8;
+  --ink: #111111;
+  --ink-2: #333333;
+  --muted: #767676;
+  --line: #E0E0E0;
+  --line-strong: #C9C9C9;
+  --gold: #111111;
+  --gold-soft: #F0F0F0;
+  --success: #0E7A3D;
+  --success-soft: #E6F2EA;
+  --danger: #D92323;
+  --danger-soft: #FBE7E7;
+  --warn: #B45309;
+  --warn-soft: #FAEFDF;
+  --info: #0B63A8;
+  --info-soft: #E7F0F8;
+  --espresso: #111111;
+  --espresso-deep: #111111;
+  --cream: #FFFFFF;
+  --sidebar-bg: #000000;
+  --sidebar-ink: #FFFFFF;
+  --sidebar-muted: #A3A3A3;
+  --sidebar-active: rgba(255, 255, 255, 0.14);
+  --btn-bg: #111111;
+  --btn-bg-hover: #333333;
+  --btn-ink: #FFFFFF;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.12);
+  --chart-1: #111111;
+  --chart-2: #E30613;
+  --chart-3: #767676;
+  --chart-4: #333333;
+  --chart-5: #0E7A3D;
+  --chart-6: #B45309;
+  --chart-7: #000000;
+  --chart-8: #A3A3A3;}
+
+/* تم: طبیعت سبز — روشن */
+[data-theme='botanical'] {
+  color-scheme: light;
+  --bg: #F3F5EE;
+  --surface: #FFFFFF;
+  --surface-2: #E7EDDB;
+  --surface-3: #DCE4CD;
+  --ink: #22301F;
+  --ink-2: #46543F;
+  --muted: #7D8B6F;
+  --line: #DCE5CF;
+  --line-strong: #C9D5B8;
+  --gold: #52796F;
+  --gold-soft: #D7E3DC;
+  --success: #4C956C;
+  --success-soft: #E3EFE7;
+  --danger: #CF5B45;
+  --danger-soft: #F8E7E3;
+  --warn: #A97A2F;
+  --warn-soft: #F6EEDC;
+  --info: #4A7B8C;
+  --info-soft: #E5EFF2;
+  --espresso: #52796F;
+  --espresso-deep: #52796F;
+  --cream: #F7F9F2;
+  --sidebar-bg: #2F4A3E;
+  --sidebar-ink: #EDF2E8;
+  --sidebar-muted: #A7BCAE;
+  --sidebar-active: rgba(107, 144, 128, 0.35);
+  --btn-bg: #52796F;
+  --btn-bg-hover: #6B9080;
+  --btn-ink: #FFFFFF;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 26px;
+  --shadow-sm: 0 3px 16px rgba(82, 121, 111, 0.12);
+  --shadow-md: 0 12px 32px rgba(82, 121, 111, 0.16);
+  --shadow-lg: 0 20px 48px rgba(82, 121, 111, 0.22);
+  --chart-1: #52796F;
+  --chart-2: #6B9080;
+  --chart-3: #4C956C;
+  --chart-4: #D9A441;
+  --chart-5: #CF5B45;
+  --chart-6: #7D8B6F;
+  --chart-7: #A7BCAE;
+  --chart-8: #2F4A3E;}
+
 /* نام‌های پایه: طرح رنگ هر تم با data-theme و data-scheme هم‌زمان هماهنگ است */
+
+/* تم: شیشه‌ای کریستالی سه‌بعدی (Apple Crystal Glass) — روشن */
+[data-theme='apple-crystal-glass'] {
+  color-scheme: light;
+  /* پالت کریستالی */
+  --bg: #DCE9FA;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(233, 242, 253, 0.74);
+  --surface-3: rgba(201, 221, 247, 0.68);
+  --ink: #202A40;
+  --ink-2: #3B4A66;
+  --muted: #55647F;
+  --line: rgba(38, 63, 115, 0.14);
+  --line-strong: rgba(38, 63, 115, 0.26);
+  --gold: #1E63B4;
+  --gold-soft: #D6E6FA;
+  --success: #1C7A58;
+  --success-soft: rgba(103, 205, 165, 0.24);
+  --danger: #B23D4B;
+  --danger-soft: rgba(230, 110, 122, 0.2);
+  --warn: #8A5F0C;
+  --warn-soft: rgba(232, 174, 81, 0.24);
+  --info: #1B5AA6;
+  --info-soft: rgba(88, 201, 216, 0.22);
+  --espresso: #1B5AA6;
+  --espresso-deep: #263F73;
+  --cream: #F8FBFF;
+  --sidebar-bg: rgba(248, 251, 255, 0.74);
+  --sidebar-ink: #202A40;
+  --sidebar-muted: #55647F;
+  --sidebar-active: rgba(38, 121, 219, 0.14);
+  --btn-bg: #1E63B4;
+  --btn-bg-hover: #2679DB;
+  --btn-ink: #FFFFFF;
+  --on-gold: #FFFFFF;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 26px;
+  --switch-travel: -18px;
+  /* پالت اصلی طراحی (سیستم مرکزی رنگ تم) */
+  --crystal-blue: #DCE9FA;
+  --ice-blue: #C9DDF7;
+  --glass-white: #F8FBFF;
+  --apple-blue: #2679DB;
+  --deep-blue: #263F73;
+  --soft-violet: #9A83ED;
+  --crystal-pink: #E6A7D0;
+  --aqua: #58C9D8;
+  --mint: #67CDA5;
+  --midnight: #202A40;
+  --slate: #71809A;
+  --amber: #E8AE51;
+  --coral: #E66E7A;
+  /* شیشهٔ استاندارد */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-soft: rgba(255, 255, 255, 0.38);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-blur: 18px;
+  --glass-shadow: 0 12px 32px rgba(47, 75, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --shadow-sm: 0 6px 18px rgba(47, 75, 125, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  --shadow-md: 0 14px 34px rgba(47, 75, 125, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  --shadow-lg: 0 28px 64px rgba(38, 63, 115, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  /* نمودارها: آبی اپل، بنفش، فیروزه‌ای، نعنا، کهربا، صورتی، سرمه‌ای، سنگ‌لوح */
+  --chart-1: #2679DB;
+  --chart-2: #9A83ED;
+  --chart-3: #58C9D8;
+  --chart-4: #3FA37C;
+  --chart-5: #C98B22;
+  --chart-6: #D272AE;
+  --chart-7: #263F73;
+  --chart-8: #71809A;
+}
+
 [data-theme='light'] { color-scheme: light; }
 [data-theme='dark'] { color-scheme: dark; }
 
 /* ---------- خانواده تم‌های برنامه (روشن/تیره/لاته/طلایی/موکا/کلد برو) ---------- */
 
-/* تم: لاته — روشن */
-[data-theme='latte'] {
-  color-scheme: light;
-  --bg: #FDF9F3;
-  --surface: #FFFFFF;
-  --surface-2: #F6EBDA;
-  --surface-3: #EFE2CE;
-  --ink: #2E1F18;
-  --ink-2: #574036;
-  --muted: #8B7363;
-  --line: rgba(46, 31, 24, 0.12);
-  --line-strong: rgba(46, 31, 24, 0.20);
-  --gold: #B9814A;
-  --gold-soft: #EBD3B4;
-  --success: #2C8158;
-  --success-soft: #E5F3EC;
-  --danger: #CF5348;
-  --danger-soft: #FAE7E4;
-  --warn: #B0771F;
-  --warn-soft: #FAF1DF;
-  --info: #2F6C87;
-  --info-soft: #E6F0F6;
-  --sidebar-bg: #3B241B;
-  --sidebar-ink: #F5E9D9;
-  --sidebar-muted: #B79E88;
-  --sidebar-active: rgba(185, 129, 74, 0.18);
-}
 
-/* تم: قهوه طلایی — روشن */
-[data-theme='gold'] {
-  color-scheme: light;
-  --bg: #FAF4E6;
-  --surface: #FFFDF6;
-  --surface-2: #F2E3C4;
-  --surface-3: #EAD7B2;
-  --ink: #291A10;
-  --ink-2: #523A28;
-  --muted: #85705A;
-  --line: rgba(41, 26, 16, 0.14);
-  --line-strong: rgba(41, 26, 16, 0.22);
-  --gold: #C08A2E;
-  --gold-soft: #EBD49F;
-  --success: #2F7C58;
-  --success-soft: #E7F2EA;
-  --danger: #CC4F45;
-  --danger-soft: #F9E5E2;
-  --warn: #A9721A;
-  --warn-soft: #FAF0DB;
-  --info: #33697F;
-  --info-soft: #E5EFF4;
-  --sidebar-bg: #2A1A11;
-  --sidebar-ink: #F7EDDD;
-  --sidebar-muted: #BBA189;
-  --sidebar-active: rgba(192, 138, 46, 0.22);
-}
 
-/* تم: موکا — تیره */
-[data-theme='mocha'] {
-  color-scheme: dark;
-  --bg: #1A1110;
-  --surface: #251715;
-  --surface-2: #311F1B;
-  --surface-3: #3E2823;
-  --ink: #F6EAE0;
-  --ink-2: #E3D0C3;
-  --muted: #B39C8D;
-  --line: rgba(246, 234, 224, 0.12);
-  --line-strong: rgba(246, 234, 224, 0.22);
-  --gold: #D9A566;
-  --gold-soft: #5B3D2A;
-  --success: #4CB88B;
-  --success-soft: rgba(76, 184, 139, 0.15);
-  --danger: #E57F79;
-  --danger-soft: rgba(229, 127, 121, 0.15);
-  --warn: #DCAE5D;
-  --warn-soft: rgba(220, 174, 93, 0.15);
-  --info: #78B2CE;
-  --info-soft: rgba(120, 178, 206, 0.15);
-  --sidebar-bg: #120B0A;
-  --sidebar-ink: #F3E7DC;
-  --sidebar-muted: #AD9686;
-  --sidebar-active: rgba(217, 165, 102, 0.18);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.58);
-}
 
-/* تم: کلد برو — روشن */
-[data-theme='cold-brew'] {
-  color-scheme: light;
-  --bg: #F1F4F6;
-  --surface: #FFFFFF;
-  --surface-2: #E7EDF1;
-  --surface-3: #DCE5EA;
-  --ink: #17262A;
-  --ink-2: #3A5058;
-  --muted: #6E838B;
-  --line: rgba(23, 38, 42, 0.12);
-  --line-strong: rgba(23, 38, 42, 0.20);
-  --gold: #3E7C86;
-  --gold-soft: #CFE3E5;
-  --success: #2A7F62;
-  --success-soft: #E4F2EC;
-  --danger: #CE5548;
-  --danger-soft: #FAE6E3;
-  --warn: #A8791F;
-  --warn-soft: #F8F0DE;
-  --info: #3A6E9E;
-  --info-soft: #E6EFF7;
-  --sidebar-bg: #17303A;
-  --sidebar-ink: #E8F2F4;
-  --sidebar-muted: #9FB6BE;
-  --sidebar-active: rgba(62, 124, 134, 0.30);
-}
 
 /* ---------- ریست ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -542,12 +946,12 @@ main.view { flex: 1; padding: 20px; max-width: 1560px; width: 100%; margin: 0 au
 }
 .btn:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 .btn:active { transform: translateY(0); }
-.btn-primary { background: var(--espresso); color: #FBF4E7; border-color: var(--espresso); }
-.btn-primary:hover { background: #4A2E22; border-color: #4A2E22; }
-[data-scheme='dark'] .btn-primary { background: var(--gold); color: #241811; border-color: var(--gold); }
-[data-scheme='dark'] .btn-primary:hover { background: #D8B173; }
-.btn-gold { background: var(--gold); color: #241811; border-color: var(--gold); }
-.btn-gold:hover { background: #D8B173; }
+.btn-primary { background: var(--btn-bg, var(--espresso)); color: var(--btn-ink, #FBF4E7); border-color: var(--btn-bg, var(--espresso)); }
+.btn-primary:hover { background: var(--btn-bg-hover, #4A2E22); border-color: var(--btn-bg-hover, #4A2E22); }
+[data-scheme='dark'] .btn-primary { background: var(--btn-bg, var(--gold)); color: var(--btn-ink, #241811); border-color: var(--btn-bg, var(--gold)); }
+[data-scheme='dark'] .btn-primary:hover { background: var(--btn-bg-hover, #D8B173); }
+.btn-gold { background: var(--gold); color: var(--on-gold, #241811); border-color: var(--gold); }
+.btn-gold:hover { background: color-mix(in srgb, var(--gold) 82%, #fff); }
 .btn-ghost { background: transparent; }
 .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
 .btn-danger:hover { background: var(--danger); color: #fff; }
@@ -600,8 +1004,8 @@ textarea.inp { min-height: 80px; resize: vertical; }
   font-size: 11.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px;
 }
 .chip:hover { border-color: var(--gold); }
-.chip.active { background: var(--espresso); color: #F7F0E3; border-color: var(--espresso); }
-[data-scheme='dark'] .chip.active { background: var(--gold); color: #241811; border-color: var(--gold); }
+.chip.active { background: var(--btn-bg, var(--espresso)); color: var(--btn-ink, #F7F0E3); border-color: var(--btn-bg, var(--espresso)); }
+[data-scheme='dark'] .chip.active { background: var(--btn-bg, var(--gold)); color: var(--btn-ink, #241811); border-color: var(--btn-bg, var(--gold)); }
 
 /* ---------- جدول ---------- */
 .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
@@ -635,8 +1039,9 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
 .badge.danger { background: var(--danger-soft); color: var(--danger); }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.info { background: var(--info-soft); color: var(--info); }
-.badge.gold { background: rgba(198, 155, 82, 0.18); color: #8F6B2B; }
+.badge.gold { background: color-mix(in srgb, var(--gold) 20%, transparent); color: color-mix(in srgb, var(--gold) 68%, var(--ink)); }
 [data-scheme='dark'] .badge.gold { color: var(--gold-soft); }
+[data-scheme='light'] .badge.gold { color: color-mix(in srgb, var(--gold) 62%, var(--ink)); }
 
 /* ---------- نمودار ---------- */
 .chart { width: 100%; overflow: hidden; min-width: 0; }
@@ -952,8 +1357,31 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
   .hero h2 { font-size: 18px; }
   .hero-stats { gap: 14px; }
   .btn { font-size: 12px; }
-  .topbar-title h1 { font-size: 13px; }
-  .icon-btn { width: 34px; height: 34px; }
+}
+
+/* ---------- پالایش موبایل: هدف لمس، فیلترها، متن‌های بلند ---------- */
+.table-wrap, .tabs, .card, .modal-body, .modal-card, .invoice-sheet, .hero, .theme-card { overflow-wrap: anywhere; }
+.table-wrap { max-width: 100%; }
+.tabs { max-width: 100%; }
+main.view, .card, .grid-bento > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+
+@media screen and (max-width: 900px) {
+  .mobile-nav a { min-height: 46px; justify-content: center; }
+  .row > .sel, .row > .inp, .row > input[type='search'], .row > input[type='text'] {
+    flex: 1 1 100%; max-width: 100% !important;
+  }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .page-head .actions .btn, .section-head .btn-row .btn { flex: 1 1 auto; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .invoice-totals, .invoice-totals table { width: 100% !important; }
+}
+
+@media screen and (max-width: 420px) {
+  .modal-foot .btn { flex: 1 1 100%; }
+  .mobile-nav a { font-size: 10px; }
+  .chip { height: 36px; }
+  .btn-row .btn { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1036,7 +1464,7 @@ html[dir='rtl'] { direction: rtl; }
   width: 30px; height: 46px; border-radius: 12px;
   display: grid; place-items: center;
   background: var(--sidebar-bg); color: var(--gold-soft);
-  border: 1px solid rgba(198, 155, 82, 0.35);
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
   box-shadow: 0 6px 20px rgba(20, 13, 10, 0.28);
   z-index: 2; transition: 0.18s;
 }
@@ -1114,10 +1542,16 @@ body.side-collapsed .nav-sub a::before { display: none; }
 .theme-preview .tp-card.b { inset-block-start: 46px; width: 24%; background: var(--pv-accent); border-color: transparent; }
 [data-preview='light'] { --pv-bg: #F8F6F1; --pv-surface: #FFFFFF; --pv-rail: #211713; --pv-line: rgba(59,36,27,.18); --pv-accent: #C69B52; }
 [data-preview='dark'] { --pv-bg: #16100D; --pv-surface: #2B1E18; --pv-rail: #120C0A; --pv-line: rgba(243,235,221,.2); --pv-accent: #D2AA64; }
-[data-preview='latte'] { --pv-bg: #FDF9F3; --pv-surface: #FFFFFF; --pv-rail: #3B241B; --pv-line: rgba(46,31,24,.18); --pv-accent: #B9814A; }
-[data-preview='gold'] { --pv-bg: #FAF4E6; --pv-surface: #FFFDF6; --pv-rail: #2A1A11; --pv-line: rgba(41,26,16,.2); --pv-accent: #C08A2E; }
-[data-preview='mocha'] { --pv-bg: #1A1110; --pv-surface: #311F1B; --pv-rail: #120B0A; --pv-line: rgba(246,234,224,.2); --pv-accent: #D9A566; }
-[data-preview='cold-brew'] { --pv-bg: #F1F4F6; --pv-surface: #FFFFFF; --pv-rail: #17303A; --pv-line: rgba(23,38,42,.18); --pv-accent: #3E7C86; }
+[data-preview='glass-green'] { --pv-bg: #08160F; --pv-surface: #17331F; --pv-rail: #06120C; --pv-line: rgba(52,211,153,.28); --pv-accent: #34D399; }
+[data-preview='bento-grid'] { --pv-bg: #0C1210; --pv-surface: #1E2A25; --pv-rail: #0A0F0D; --pv-line: rgba(255,255,255,.12); --pv-accent: #4ADE80; }
+[data-preview='minimal'] { --pv-bg: #FAFAFA; --pv-surface: #FFFFFF; --pv-rail: #1F2937; --pv-line: #E5E7EB; --pv-accent: #111827; }
+[data-preview='classic'] { --pv-bg: #F2F5F9; --pv-surface: #FFFFFF; --pv-rail: #12263F; --pv-line: #D8E1EE; --pv-accent: #2B5AA6; }
+[data-preview='neumorphism'] { --pv-bg: #E7E9EC; --pv-surface: #EFEFF2; --pv-rail: #42566B; --pv-line: #D3D8DE; --pv-accent: #54677D; }
+[data-preview='apple-white'] { --pv-bg: #EEF2F9; --pv-surface: #F8FAFF; --pv-rail: #FFFFFF; --pv-line: #DFE6F0; --pv-accent: #159B62; }
+[data-preview='dark-premium'] { --pv-bg: #0A0A0C; --pv-surface: #1E1E22; --pv-rail: #101013; --pv-line: rgba(244,244,245,.14); --pv-accent: #C9A24B; }
+[data-preview='swiss-modern'] { --pv-bg: #FFFFFF; --pv-surface: #FFFFFF; --pv-rail: #000000; --pv-line: #E0E0E0; --pv-accent: #111111; }
+[data-preview='botanical'] { --pv-bg: #F3F5EE; --pv-surface: #FFFFFF; --pv-rail: #2F4A3E; --pv-line: #DCE5CF; --pv-accent: #52796F; }
+[data-preview='apple-crystal-glass'] { --pv-bg: linear-gradient(158deg, #EFF5FE, #C9DDF7); --pv-surface: rgba(255,255,255,.86); --pv-rail: rgba(248,251,255,.9); --pv-line: rgba(38,63,115,.18); --pv-accent: linear-gradient(150deg, #2679DB, #9A83ED); }
 
 /* ---------- محافظت‌های چیدمان ---------- */
 img, svg, canvas, video { max-width: 100%; }
@@ -1193,4 +1627,775 @@ img, svg, canvas, video { max-width: 100%; }
     z-index: 40;
     box-shadow: 0 10px 26px rgba(20, 13, 10, 0.22);
   }
+}
+
+
+/* ============================================================
+   امضای بصری هر تم (بر اساس زبان طراحی تم‌های سارن)
+   ============================================================ */
+
+/* شیشه‌ای سبز: پنل‌های مات/شیشه‌ای روی پس‌زمینهٔ زمردی */
+[data-theme='glass-green'] body {
+  background-image:
+    radial-gradient(900px 620px at 82% -12%, rgba(52, 211, 153, 0.18), transparent 62%),
+    radial-gradient(760px 560px at 8% 104%, rgba(16, 185, 129, 0.14), transparent 66%);
+  background-attachment: fixed;
+}
+[data-theme='glass-green'] .card,
+[data-theme='glass-green'] .kpi,
+[data-theme='glass-green'] .modal-card,
+[data-theme='glass-green'] .topbar { backdrop-filter: blur(16px) saturate(150%); }
+[data-theme='glass-green'] .card,
+[data-theme='glass-green'] .kpi {
+  border-color: rgba(52, 211, 153, 0.18);
+  box-shadow: 0 12px 36px rgba(0, 20, 10, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+[data-theme='glass-green'] .sidebar {
+  background: linear-gradient(180deg, rgba(6, 24, 16, 0.94), rgba(4, 16, 11, 0.98));
+  backdrop-filter: blur(18px);
+}
+[data-theme='glass-green'] .side-search input,
+[data-theme='glass-green'] .side-user { background: rgba(255, 255, 255, 0.06); }
+
+/* شبکه‌ای مدرن (بنتو): پس‌زمینهٔ شطرنجی، کارت‌های درشت با نوار رنگی */
+[data-theme='bento-grid'] body {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
+[data-theme='bento-grid'] .kpi { background: linear-gradient(135deg, #1C2B25, #141C19); border-color: #2C3B33; }
+[data-theme='bento-grid'] .kpi:nth-child(4n+1) { box-shadow: inset 3px 0 0 #4ADE80; }
+[data-theme='bento-grid'] .kpi:nth-child(4n+2) { box-shadow: inset 3px 0 0 #EAB308; }
+[data-theme='bento-grid'] .kpi:nth-child(4n+3) { box-shadow: inset 3px 0 0 #38BDF8; }
+[data-theme='bento-grid'] .kpi:nth-child(4n+4) { box-shadow: inset 3px 0 0 #A78BFA; }
+[data-theme='bento-grid'] .card-head h3 { letter-spacing: -0.01em; }
+
+/* مینیمال روشن: خطوط نازک، سایهٔ کم، آیتم فعال سفید */
+[data-theme='minimal'] .card,
+[data-theme='minimal'] .kpi { border-color: #ECEEF0; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04); }
+[data-theme='minimal'] .nav-link.active,
+[data-theme='swiss-modern'] .nav-link.active { background: #FFFFFF; color: #111827; }
+[data-theme='minimal'] .nav-link.active .ico,
+[data-theme='swiss-modern'] .nav-link.active .ico { color: #111827; }
+[data-theme='minimal'] .nav-sub a.active,
+[data-theme='swiss-modern'] .nav-sub a.active { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+[data-theme='minimal'] .sidebar { background: linear-gradient(180deg, #243040, #161E28); }
+
+/* کلاسیک شرکتی: سایدبار سرمه‌ای گرادیانی */
+[data-theme='classic'] .sidebar {
+  background-image:
+    radial-gradient(640px 320px at 50% -6%, rgba(255, 255, 255, 0.14), transparent 62%),
+    linear-gradient(180deg, #1E3A5F, #12263F);
+}
+[data-theme='classic'] .nav-link.active { background: linear-gradient(120deg, #2B5AA6, #1E3A5F); color: #EAF2FF; }
+[data-theme='classic'] .nav-link.active .ico { color: #9DC4FF; }
+[data-theme='classic'] .nav-link.active::after { background: #7FB2FF; }
+
+/* نرم و برجسته (نئومورفیسم): بدون کادر، سایهٔ دوطرفهٔ نرم */
+[data-theme='neumorphism'] .card,
+[data-theme='neumorphism'] .kpi { border-color: transparent; box-shadow: var(--shadow-sm); }
+[data-theme='neumorphism'] .inp,
+[data-theme='neumorphism'] .sel,
+[data-theme='neumorphism'] .side-search input {
+  border-color: transparent;
+  box-shadow: inset 4px 4px 10px rgba(163, 177, 198, 0.5), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+}
+[data-theme='neumorphism'] .topbar { box-shadow: 0 8px 20px rgba(163, 177, 198, 0.28); }
+[data-theme='neumorphism'] .sidebar { background-image: radial-gradient(640px 320px at 50% -6%, rgba(255, 255, 255, 0.16), transparent 62%), linear-gradient(180deg, #4C6280, #37485C); }
+
+/* سفید اپل: سایدبار سفید، ورودی‌های فرورفته، آیتم فعال سبزِ نرم */
+[data-theme='apple-white'] .sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 250, 0.96));
+  border-inline-start: 1px solid var(--line);
+  box-shadow: -8px 0 28px rgba(163, 177, 205, 0.22);
+}
+[data-theme='apple-white'] .sidebar::after { opacity: 0.25; }
+[data-theme='apple-white'] .brand-logo { background: #FFFFFF; border-color: var(--line); }
+[data-theme='apple-white'] .side-search input {
+  background: #FFFFFF; border-color: var(--line); color: var(--ink);
+  box-shadow: inset 3px 3px 8px rgba(163, 177, 205, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.8);
+}
+[data-theme='apple-white'] .side-search input::placeholder { color: var(--muted); }
+[data-theme='apple-white'] .nav-link,
+[data-theme='apple-white'] .nav-group-btn { color: var(--ink-2); }
+[data-theme='apple-white'] .nav-link .ico,
+[data-theme='apple-white'] .nav-group-btn .ico { color: var(--muted); }
+[data-theme='apple-white'] .nav-link:hover,
+[data-theme='apple-white'] .nav-group-btn:hover { background: rgba(21, 155, 98, 0.08); }
+[data-theme='apple-white'] .nav-link.active {
+  background: var(--sidebar-active); color: var(--gold);
+  box-shadow: inset 3px 3px 8px rgba(163, 177, 205, 0.35), inset -3px -3px 8px rgba(255, 255, 255, 0.9);
+}
+[data-theme='apple-white'] .nav-link.active .ico { color: var(--gold); }
+[data-theme='apple-white'] .nav-sub a { color: var(--muted); }
+[data-theme='apple-white'] .nav-sub a.active { background: #DDF5E8; color: #0C7A4C; }
+[data-theme='apple-white'] .side-user { background: rgba(255, 255, 255, 0.7); border: 1px solid var(--line); }
+[data-theme='apple-white'] .side-user-name { color: var(--ink); }
+[data-theme='apple-white'] .side-user-role { color: var(--muted); }
+[data-theme='apple-white'] .brand-name { color: var(--ink); }
+[data-theme='apple-white'] .side-foot { border-top-color: var(--line); }
+[data-theme='apple-white'] .inp,
+[data-theme='apple-white'] .sel {
+  border-color: transparent;
+  box-shadow: inset 3px 3px 8px rgba(163, 177, 205, 0.22), inset -3px -3px 8px rgba(255, 255, 255, 0.75);
+}
+[data-theme='apple-white'] .icon-btn { border-color: transparent; box-shadow: 5px 5px 12px rgba(163, 177, 205, 0.3), -5px -5px 12px rgba(255, 255, 255, 0.85); }
+[data-theme='apple-white'] .btn-primary { color: #FFFFFF; }
+
+/* تیره لوکس: دکمهٔ طلایی گرادیانی روی زغال */
+[data-theme='dark-premium'] .btn-primary {
+  background: linear-gradient(135deg, #D9B45F, #B8912F);
+  color: #1A1405; border-color: transparent;
+  box-shadow: 0 8px 22px rgba(201, 162, 75, 0.22);
+}
+[data-theme='dark-premium'] .btn-primary:hover { background: linear-gradient(135deg, #E7C878, #C9A24B); }
+[data-theme='dark-premium'] .chip.active { background: linear-gradient(135deg, #D9B45F, #B8912F); color: #1A1405; }
+[data-theme='dark-premium'] .sidebar { background: linear-gradient(180deg, #1C1C20, #101013); }
+[data-theme='dark-premium'] .kpi { background: linear-gradient(135deg, #17171A, #121214); }
+[data-theme='dark-premium'] .brand-logo { border-color: rgba(201, 162, 75, 0.55); }
+
+/* سوئیسی مدرن: هندسی، تیزگوشه، بدون سایه */
+[data-theme='swiss-modern'] .card,
+[data-theme='swiss-modern'] .kpi { border-color: #E0E0E0; box-shadow: none; }
+[data-theme='swiss-modern'] .sidebar { background-image: linear-gradient(180deg, #1A1A1A, #000000); }
+[data-theme='swiss-modern'] .badge { border-radius: 3px; }
+[data-theme='swiss-modern'] .mobile-nav .fab { border-radius: 8px; }
+[data-theme='swiss-modern'] .section-head h2 { letter-spacing: -0.02em; }
+[data-theme='swiss-modern'] .btn { font-weight: 600; }
+[data-theme='swiss-modern'] .nav-link.active::after { width: 4px; }
+
+/* طبیعت سبز: سایدبار جنگلی گرادیانی */
+[data-theme='botanical'] .sidebar {
+  background-image:
+    radial-gradient(640px 320px at 50% -6%, rgba(255, 255, 255, 0.14), transparent 62%),
+    linear-gradient(180deg, #3D5C4C, #263D33);
+}
+[data-theme='botanical'] .nav-link.active { background: linear-gradient(120deg, #6B9080, #52796F); color: #F2F7F0; }
+[data-theme='botanical'] .nav-link.active .ico { color: #D7E3DC; }
+[data-theme='botanical'] .kpi { border-color: #E3EAD8; }
+
+/* دکمه‌های پایین منو: رنگ از توکن‌های سایدبار هر تم */
+.side-actions .btn {
+  color: var(--sidebar-ink);
+  border-color: color-mix(in srgb, var(--sidebar-ink) 22%, transparent);
+  background: color-mix(in srgb, var(--sidebar-ink) 7%, transparent);
+}
+.side-actions .btn:hover { color: var(--gold); border-color: var(--gold); }
+
+/* جزئیات تم‌های سیاه‌وسفید: نشانگر آیتم فعال و متن دکمهٔ طلایی */
+[data-theme='minimal'], [data-theme='swiss-modern'] { --on-gold: #FFFFFF; }
+[data-theme='minimal'] .nav-link.active::after,
+[data-theme='swiss-modern'] .nav-link.active::after { background: #FFFFFF; }
+[data-theme='minimal'] .side-handle,
+[data-theme='swiss-modern'] .side-handle { color: #FFFFFF; }
+[data-theme='neumorphism'] .btn-gold,
+[data-theme='apple-white'] .btn-gold { --on-gold: #FFFFFF; }
+[data-theme='glass-green'] .badge.gold,
+[data-theme='bento-grid'] .badge.gold { color: var(--gold); }
+
+/* نام برند در سایدبار: در تم‌هایی که لهجهٔ آن‌ها تیره است، نسخهٔ روشن */
+[data-theme='minimal'] .brand-name span,
+[data-theme='swiss-modern'] .brand-name span { color: #FFFFFF; }
+[data-theme='classic'] .brand-name span { color: #9DC4FF; }
+[data-theme='botanical'] .brand-name span { color: #B9D8CB; }
+[data-theme='neumorphism'] .brand-name span { color: #D6E2F0; }
+[data-theme='glass-green'] .brand-name span { color: #6EE7B7; }
+
+/* ============================================================
+   Apple Crystal Glass — 3D Neumorphism
+   لایه‌های شیشه، نور محیطی، برجستگی نئومورفیک و عمق سه‌بعدی
+   ============================================================ */
+
+/* ---------- ۱) پس‌زمینهٔ چندلایه (نور محیطی بنفش/فیروزه‌ای/صورتی) ---------- */
+[data-theme='apple-crystal-glass'] body {
+  background-color: #DCE9FA;
+  background-image:
+    radial-gradient(1200px 780px at 88% -14%, rgba(154, 131, 237, 0.30), transparent 62%),
+    radial-gradient(980px 660px at 4% 2%, rgba(88, 201, 216, 0.26), transparent 60%),
+    radial-gradient(820px 560px at 46% 108%, rgba(230, 167, 208, 0.22), transparent 64%),
+    linear-gradient(158deg, #F1F6FE 0%, #DCE9FA 44%, #C9DDF7 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ---------- ۲) شیشهٔ پایه: کارت، مودال، پنل جست‌وجو، نوار پایین ---------- */
+[data-theme='apple-crystal-glass'] .card,
+[data-theme='apple-crystal-glass'] .kpi,
+[data-theme='apple-crystal-glass'] .report-card,
+[data-theme='apple-crystal-glass'] .theme-card,
+[data-theme='apple-crystal-glass'] .modal-card,
+[data-theme='apple-crystal-glass'] .search-panel {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+}
+[data-theme='apple-crystal-glass'] .card {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.46));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 -1px 1px rgba(201, 221, 247, 0.6);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+[data-theme='apple-crystal-glass'] .card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 42px rgba(47, 75, 125, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+}
+[data-theme='apple-crystal-glass'] .card.flat { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7); }
+[data-theme='apple-crystal-glass'] .card-head { border-bottom: 1px solid rgba(38, 63, 115, 0.07); padding-bottom: 10px; }
+[data-theme='apple-crystal-glass'] .divider { background: linear-gradient(90deg, transparent, rgba(38, 63, 115, 0.16), transparent); }
+
+/* ---------- ۳) هدر شیشه‌ای شناور ---------- */
+[data-theme='apple-crystal-glass'] .topbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(248, 251, 255, 0.56));
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 28px rgba(47, 75, 125, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme='apple-crystal-glass'] .icon-btn {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(226, 237, 252, 0.68));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(47, 75, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  color: var(--ink-2);
+}
+[data-theme='apple-crystal-glass'] .icon-btn:hover {
+  color: var(--gold); border-color: rgba(38, 121, 219, 0.42);
+  box-shadow: 0 10px 24px rgba(47, 75, 125, 0.18), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .global-search input {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 2px 6px rgba(47, 75, 125, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme='apple-crystal-glass'] .global-search input:focus {
+  border-color: rgba(38, 121, 219, 0.5);
+  box-shadow: 0 0 0 3px rgba(38, 121, 219, 0.16), inset 0 2px 6px rgba(47, 75, 125, 0.1);
+}
+
+/* ---------- ۴) سایدبار شیشه‌ای (مهم‌ترین جزء تم) ---------- */
+[data-theme='apple-crystal-glass'] .sidebar {
+  background: linear-gradient(184deg, rgba(248, 251, 255, 0.84), rgba(233, 240, 252, 0.7) 58%, rgba(220, 233, 250, 0.64));
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: -18px 0 46px rgba(38, 63, 115, 0.13), inset 1px 0 0 rgba(255, 255, 255, 0.9);
+  color: var(--sidebar-ink);
+}
+[data-theme='apple-crystal-glass'] .sidebar::after {
+  background: linear-gradient(180deg, rgba(38, 121, 219, 0.6), rgba(154, 131, 237, 0.34) 42%, transparent 76%);
+  opacity: 0.9;
+}
+[data-theme='apple-crystal-glass'] .brand-logo {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(201, 221, 247, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 22px rgba(38, 63, 115, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+}
+[data-theme='apple-crystal-glass'] .brand-name { color: var(--ink); }
+[data-theme='apple-crystal-glass'] .brand-name span { color: var(--gold); }
+[data-theme='apple-crystal-glass'] .brand-sub,
+[data-theme='apple-crystal-glass'] .side-user-role { color: var(--muted); }
+[data-theme='apple-crystal-glass'] .side-search input {
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  box-shadow: inset 0 2px 6px rgba(47, 75, 125, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme='apple-crystal-glass'] .side-search input::placeholder { color: var(--muted); }
+[data-theme='apple-crystal-glass'] .nav-link,
+[data-theme='apple-crystal-glass'] .nav-group-btn {
+  color: var(--ink-2);
+  border-radius: 12px;
+  transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s;
+}
+[data-theme='apple-crystal-glass'] .nav-link .ico,
+[data-theme='apple-crystal-glass'] .nav-group-btn .ico { color: var(--muted); transition: color 0.2s; }
+[data-theme='apple-crystal-glass'] .nav-link:hover,
+[data-theme='apple-crystal-glass'] .nav-group-btn:hover {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 6px 16px rgba(47, 75, 125, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  transform: translateY(-1px);
+}
+[data-theme='apple-crystal-glass'] .nav-link:hover .ico,
+[data-theme='apple-crystal-glass'] .nav-group-btn:hover .ico { color: var(--gold); }
+[data-theme='apple-crystal-glass'] .nav-link.active {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(226, 237, 252, 0.8));
+  color: var(--gold);
+  box-shadow: 0 8px 20px rgba(47, 75, 125, 0.15), inset 0 1px 1px #FFFFFF, inset 0 -2px 4px rgba(38, 121, 219, 0.12);
+}
+[data-theme='apple-crystal-glass'] .nav-link.active .ico { color: var(--gold); }
+[data-theme='apple-crystal-glass'] .nav-link:active,
+[data-theme='apple-crystal-glass'] .nav-group-btn:active {
+  transform: scale(0.985);
+  box-shadow: inset 0 3px 8px rgba(47, 75, 125, 0.18);
+}
+[data-theme='apple-crystal-glass'] .nav-sub a { color: var(--muted); border-radius: 10px; }
+[data-theme='apple-crystal-glass'] .nav-sub a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.62); }
+[data-theme='apple-crystal-glass'] .nav-sub a.active { color: var(--gold); background: rgba(38, 121, 219, 0.13); }
+[data-theme='apple-crystal-glass'] .side-user {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 1px #FFFFFF, 0 6px 16px rgba(47, 75, 125, 0.1);
+}
+[data-theme='apple-crystal-glass'] .avatar {
+  background: linear-gradient(150deg, #2679DB, #9A83ED);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(38, 121, 219, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+[data-theme='apple-crystal-glass'] .side-foot { border-top: 1px solid rgba(255, 255, 255, 0.75); }
+[data-theme='apple-crystal-glass'] .nav::-webkit-scrollbar-thumb { background: rgba(38, 63, 115, 0.16); }
+[data-theme='apple-crystal-glass'] .side-overlay { background: rgba(38, 63, 115, 0.34) !important; }
+
+/* ---------- ۵) دکمه‌ها: شیشهٔ برجسته + گرادیان آبی ---------- */
+[data-theme='apple-crystal-glass'] .btn {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(232, 241, 253, 0.62));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--ink-2);
+  box-shadow: 0 6px 16px rgba(47, 75, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s, border-color 0.18s;
+}
+[data-theme='apple-crystal-glass'] .btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(38, 121, 219, 0.36);
+  box-shadow: 0 12px 26px rgba(47, 75, 125, 0.17), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .btn:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: inset 0 3px 8px rgba(47, 75, 125, 0.2);
+}
+[data-theme='apple-crystal-glass'] .btn-primary {
+  background: linear-gradient(150deg, #2E79D6, #1B5AA6);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 26px rgba(38, 121, 219, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+[data-theme='apple-crystal-glass'] .btn-primary:hover {
+  background: linear-gradient(150deg, #3A87E2, #2068BC);
+  box-shadow: 0 16px 32px rgba(38, 121, 219, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+[data-theme='apple-crystal-glass'] .btn-gold {
+  background: linear-gradient(150deg, #2E79D6, #1B5AA6);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 12px 26px rgba(38, 121, 219, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+[data-theme='apple-crystal-glass'] .btn-gold:hover { background: linear-gradient(150deg, #3A87E2, #2068BC); }
+[data-theme='apple-crystal-glass'] .btn-ghost {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+[data-theme='apple-crystal-glass'] .btn-ghost:hover { background: rgba(255, 255, 255, 0.72); }
+[data-theme='apple-crystal-glass'] .btn-danger {
+  background: linear-gradient(150deg, rgba(230, 110, 122, 0.26), rgba(230, 110, 122, 0.16));
+  color: #A63A47;
+  border-color: rgba(230, 110, 122, 0.4);
+  box-shadow: 0 8px 20px rgba(230, 110, 122, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+[data-theme='apple-crystal-glass'] .btn-danger:hover { background: linear-gradient(150deg, #D9535F, #B23D4B); color: #FFFFFF; border-color: transparent; }
+[data-theme='apple-crystal-glass'] .btn:disabled { box-shadow: none; opacity: 0.55; }
+
+/* ---------- ۶) فرم‌ها: شیشهٔ فرورفته (Inset Glass) ---------- */
+[data-theme='apple-crystal-glass'] .inp,
+[data-theme='apple-crystal-glass'] .sel,
+[data-theme='apple-crystal-glass'] textarea.inp {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(240, 246, 254, 0.56));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: inset 0 2px 6px rgba(47, 75, 125, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme='apple-crystal-glass'] .inp::placeholder,
+[data-theme='apple-crystal-glass'] textarea.inp::placeholder { color: var(--muted); }
+[data-theme='apple-crystal-glass'] .inp:focus,
+[data-theme='apple-crystal-glass'] .sel:focus,
+[data-theme='apple-crystal-glass'] textarea.inp:focus {
+  border-color: rgba(38, 121, 219, 0.55);
+  box-shadow: 0 0 0 3px rgba(38, 121, 219, 0.18), inset 0 2px 6px rgba(47, 75, 125, 0.1);
+}
+[data-theme='apple-crystal-glass'] .inp[readonly] { background: rgba(240, 246, 254, 0.62); color: var(--muted); }
+[data-theme='apple-crystal-glass'] .check input,
+[data-theme='apple-crystal-glass'] .switch span { box-shadow: inset 0 2px 5px rgba(47, 75, 125, 0.2); }
+[data-theme='apple-crystal-glass'] .switch input:checked + span { background: linear-gradient(150deg, #2E79D6, #1B5AA6); }
+[data-theme='apple-crystal-glass'] .switch span::after { background: #FFFFFF; }
+[data-theme='apple-crystal-glass'] .fld > span,
+[data-theme='apple-crystal-glass'] .fld-label { color: var(--ink-2); }
+[data-theme='apple-crystal-glass'] .err { color: var(--danger); }
+[data-theme='apple-crystal-glass'] .jdp {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(240, 246, 254, 0.88)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 24px 56px rgba(38, 63, 115, 0.24), inset 0 1px 1px #FFFFFF !important;
+}
+[data-theme='apple-crystal-glass'] .jdp .jdp-day.sel { background: linear-gradient(150deg, #2E79D6, #1B5AA6); color: #FFFFFF; box-shadow: 0 6px 14px rgba(38, 121, 219, 0.32); }
+[data-theme='apple-crystal-glass'] .jdp .jdp-day.today { box-shadow: inset 0 0 0 1px rgba(38, 121, 219, 0.6); }
+
+/* ---------- ۷) جدول‌ها: هدر شیشه‌ای، ردیف‌های نیمه‌شفاف ---------- */
+[data-theme='apple-crystal-glass'] .table-wrap {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(248, 251, 255, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 32px rgba(47, 75, 125, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  /* بلور سبک‌تر از پنل‌ها: جدول‌ها بزرگ‌اند و روی کارت شیشه‌ای می‌نشینند (کارایی موبایل) */
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+}
+[data-theme='apple-crystal-glass'] table.tbl th {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(226, 237, 252, 0.72));
+  color: var(--ink-2);
+  border-bottom: 1px solid rgba(38, 63, 115, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+[data-theme='apple-crystal-glass'] table.tbl td { border-bottom: 1px solid rgba(38, 63, 115, 0.08); }
+[data-theme='apple-crystal-glass'] table.tbl tbody tr { transition: background 0.16s ease; }
+[data-theme='apple-crystal-glass'] table.tbl tbody tr:hover { background: rgba(255, 255, 255, 0.6); }
+[data-theme='apple-crystal-glass'] table.tbl tfoot td { background: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(38, 63, 115, 0.16); }
+[data-theme='apple-crystal-glass'] .tbl-empty { color: var(--muted); }
+
+/* ---------- ۸) نشان‌ها، چیپ‌ها، تب‌ها ---------- */
+[data-theme='apple-crystal-glass'] .badge {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(47, 75, 125, 0.08);
+}
+[data-theme='apple-crystal-glass'] .badge.success { background: rgba(103, 205, 165, 0.26); color: #12664A; }
+[data-theme='apple-crystal-glass'] .badge.danger { background: rgba(230, 110, 122, 0.24); color: #A63A47; }
+[data-theme='apple-crystal-glass'] .badge.warn { background: rgba(232, 174, 81, 0.28); color: #7C540A; }
+[data-theme='apple-crystal-glass'] .badge.info { background: rgba(88, 201, 216, 0.26); color: #14556B; }
+[data-theme='apple-crystal-glass'] .badge.gold { background: rgba(38, 121, 219, 0.16); color: #1B5AA6; }
+[data-theme='apple-crystal-glass'] .chip {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(47, 75, 125, 0.08);
+}
+[data-theme='apple-crystal-glass'] .chip:hover { border-color: rgba(38, 121, 219, 0.4); }
+[data-theme='apple-crystal-glass'] .chip.active {
+  background: linear-gradient(150deg, #2E79D6, #1B5AA6);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 18px rgba(38, 121, 219, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+[data-theme='apple-crystal-glass'] .tabs {
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 2px 5px rgba(47, 75, 125, 0.12);
+}
+[data-theme='apple-crystal-glass'] .tabs a.active,
+[data-theme='apple-crystal-glass'] .tabs button.active {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(233, 241, 253, 0.86));
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(47, 75, 125, 0.14), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .pill { background: rgba(255, 255, 255, 0.6); }
+
+/* ---------- ۹) مودال: پنل شیشه‌ای شناور ---------- */
+[data-theme='apple-crystal-glass'] .modal-overlay {
+  background: rgba(30, 51, 92, 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+[data-theme='apple-crystal-glass'] .modal-card {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.9), rgba(238, 245, 254, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 34px 84px rgba(38, 63, 115, 0.3), inset 0 1px 1px #FFFFFF;
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  backdrop-filter: blur(30px) saturate(185%);
+}
+[data-theme='apple-crystal-glass'] .modal-head { border-bottom: 1px solid rgba(38, 63, 115, 0.1); }
+[data-theme='apple-crystal-glass'] .modal-foot {
+  background: rgba(255, 255, 255, 0.52);
+  border-top: 1px solid rgba(38, 63, 115, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+[data-theme='apple-crystal-glass'] .modal-close {
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(47, 75, 125, 0.12);
+}
+[data-theme='apple-crystal-glass'] .search-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(240, 246, 254, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 26px 62px rgba(38, 63, 115, 0.26), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .search-panel .item:hover { background: rgba(38, 121, 219, 0.1); }
+
+/* ---------- ۱۰) هیرو داشبورد: شیشهٔ آبی-بنفش ---------- */
+[data-theme='apple-crystal-glass'] .hero {
+  background: linear-gradient(135deg, rgba(46, 121, 214, 0.94), rgba(154, 131, 237, 0.86) 55%, rgba(88, 201, 216, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #F8FBFF;
+  box-shadow: 0 26px 60px rgba(38, 63, 115, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+[data-theme='apple-crystal-glass'] .hero::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 60%, transparent);
+}
+[data-theme='apple-crystal-glass'] .hero h2 { color: #FFFFFF; text-shadow: 0 2px 12px rgba(9, 39, 86, 0.28); }
+[data-theme='apple-crystal-glass'] .hero p { color: rgba(248, 251, 255, 0.9); }
+[data-theme='apple-crystal-glass'] .hero-eyebrow { color: rgba(255, 255, 255, 0.9); }
+[data-theme='apple-crystal-glass'] .hero-stat-label { color: rgba(248, 251, 255, 0.78); }
+[data-theme='apple-crystal-glass'] .hero-stat-value { color: #FFFFFF; }
+[data-theme='apple-crystal-glass'] .hero .btn-primary {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1B5AA6;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(9, 39, 86, 0.22), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .hero .btn-primary:hover { background: #FFFFFF; color: #1E63B4; }
+[data-theme='apple-crystal-glass'] .hero .btn-ghost {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+}
+[data-theme='apple-crystal-glass'] .hero .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.8); }
+
+/* ---------- ۱۱) کارت‌های آماری: شش نوع شیشه با تن‌های متفاوت ---------- */
+[data-theme='apple-crystal-glass'] .kpi {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.82), rgba(248, 251, 255, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 34px rgba(47, 75, 125, 0.13), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+[data-theme='apple-crystal-glass'] .kpi::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -46%;
+  inset-inline-end: -18%;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 66%);
+  pointer-events: none;
+}
+[data-theme='apple-crystal-glass'] .kpi:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 22px 48px rgba(47, 75, 125, 0.18), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='gold'] { background: linear-gradient(158deg, rgba(255, 255, 255, 0.84), rgba(210, 228, 251, 0.6)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='info'] { background: linear-gradient(158deg, rgba(255, 255, 255, 0.84), rgba(216, 240, 246, 0.58)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='success'] { background: linear-gradient(158deg, rgba(255, 255, 255, 0.84), rgba(220, 244, 232, 0.58)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='danger'] { background: linear-gradient(158deg, rgba(255, 255, 255, 0.86), rgba(250, 226, 232, 0.58)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='violet'] { background: linear-gradient(158deg, rgba(255, 255, 255, 0.84), rgba(233, 226, 253, 0.58)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='coffee'] {
+  background: linear-gradient(150deg, rgba(46, 121, 214, 0.94), rgba(154, 131, 237, 0.9));
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #F8FBFF;
+  box-shadow: 0 18px 42px rgba(38, 63, 115, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='coffee'] .kpi-label,
+[data-theme='apple-crystal-glass'] .kpi[data-tone='coffee'] .kpi-foot,
+[data-theme='apple-crystal-glass'] .kpi[data-tone='coffee'] .kpi-value small { color: rgba(248, 251, 255, 0.84); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='coffee'] .kpi-ico { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+[data-theme='apple-crystal-glass'] .kpi-label { color: var(--muted); }
+[data-theme='apple-crystal-glass'] .kpi-value { color: var(--ink); }
+
+/* ---------- ۱۲) آیکون‌های سه‌بعدی براق (SVG محلی + نور و سایهٔ نرم) ---------- */
+[data-theme='apple-crystal-glass'] .kpi-ico,
+[data-theme='apple-crystal-glass'] .stat-ico {
+  background: linear-gradient(150deg, #63A8F2, #2679DB 52%, #1B5AA6);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 16px rgba(38, 121, 219, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(9, 39, 86, 0.3);
+  border-radius: 10px;
+}
+[data-theme='apple-crystal-glass'] .kpi-ico svg,
+[data-theme='apple-crystal-glass'] .stat-ico svg { filter: drop-shadow(0 1px 1px rgba(9, 39, 86, 0.35)); }
+[data-theme='apple-crystal-glass'] .kpi[data-tone='success'] .kpi-ico {
+  background: linear-gradient(150deg, #8CEBCB, #3FA37C 55%, #1C7A58);
+  box-shadow: 0 8px 16px rgba(63, 163, 124, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(9, 61, 44, 0.28);
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='danger'] .kpi-ico {
+  background: linear-gradient(150deg, #F3A7B1, #E66E7A 55%, #B23D4B);
+  box-shadow: 0 8px 16px rgba(230, 110, 122, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(90, 22, 32, 0.28);
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='info'] .kpi-ico {
+  background: linear-gradient(150deg, #A9E6EE, #58C9D8 55%, #2E94A8);
+  box-shadow: 0 8px 16px rgba(88, 201, 216, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(10, 55, 64, 0.26);
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='gold'] .kpi-ico {
+  background: linear-gradient(150deg, #93C2F6, #2679DB 55%, #1B5AA6);
+  box-shadow: 0 8px 16px rgba(38, 121, 219, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(9, 39, 86, 0.3);
+}
+[data-theme='apple-crystal-glass'] .kpi[data-tone='violet'] .kpi-ico,
+[data-theme='apple-crystal-glass'] .kpi-ico[data-tone='violet'] {
+  background: linear-gradient(150deg, #D6C7FB, #9A83ED 55%, #6E56C8);
+  box-shadow: 0 8px 16px rgba(154, 131, 237, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(43, 28, 86, 0.28);
+}
+[data-theme='apple-crystal-glass'] .icon-btn svg { filter: drop-shadow(0 1px 1px rgba(9, 39, 86, 0.18)); }
+[data-theme='apple-crystal-glass'] .nav-link.active .ico svg { filter: drop-shadow(0 1px 1px rgba(9, 39, 86, 0.22)); }
+
+/* ---------- ۱۳) نمودارها: شیشهٔ شفاف، خطوط ظریف ---------- */
+[data-theme='apple-crystal-glass'] .chart svg { filter: drop-shadow(0 2px 6px rgba(47, 75, 125, 0.08)); }
+[data-theme='apple-crystal-glass'] .chart-legend span { color: var(--ink-2); }
+[data-theme='apple-crystal-glass'] .chart-legend i { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); }
+[data-theme='apple-crystal-glass'] .chart-empty { color: var(--muted); }
+
+/* ---------- ۱۴) توست، اسکلتون، لودر ---------- */
+[data-theme='apple-crystal-glass'] .toast {
+  background: rgba(30, 63, 115, 0.9);
+  color: #F8FBFF;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 20px 44px rgba(38, 63, 115, 0.32);
+}
+[data-theme='apple-crystal-glass'] .toast.success { background: rgba(28, 122, 88, 0.92); }
+[data-theme='apple-crystal-glass'] .toast.error { background: rgba(178, 61, 75, 0.92); }
+[data-theme='apple-crystal-glass'] .skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 25%, rgba(201, 221, 247, 0.8) 37%, rgba(255, 255, 255, 0.5) 63%);
+}
+[data-theme='apple-crystal-glass'] .loader-screen {
+  background:
+    radial-gradient(900px 600px at 82% -10%, rgba(154, 131, 237, 0.34), transparent 62%),
+    radial-gradient(760px 520px at 8% 6%, rgba(88, 201, 216, 0.3), transparent 60%),
+    linear-gradient(158deg, #EFF5FE, #C9DDF7);
+  color: var(--ink);
+}
+[data-theme='apple-crystal-glass'] .loader-logo {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 56px rgba(38, 63, 115, 0.24), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .loader-sub { color: var(--muted); }
+[data-theme='apple-crystal-glass'] .loader-bar { background: rgba(38, 63, 115, 0.14); }
+[data-theme='apple-crystal-glass'] .loader-bar i { background: linear-gradient(90deg, #2679DB, #9A83ED); }
+[data-theme='apple-crystal-glass'] .loader-pct { color: var(--muted); }
+
+/* ---------- ۱۵) گالری تم‌ها ---------- */
+[data-theme='apple-crystal-glass'] .theme-card {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.72), rgba(240, 246, 254, 0.5));
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(47, 75, 125, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+[data-theme='apple-crystal-glass'] .theme-card:hover { border-color: rgba(38, 121, 219, 0.45); transform: translateY(-2px); }
+[data-theme='apple-crystal-glass'] .theme-card.active {
+  border-color: rgba(38, 121, 219, 0.75);
+  box-shadow: 0 16px 34px rgba(38, 121, 219, 0.22), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .swatches i { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 1px 3px rgba(47, 75, 125, 0.2); }
+
+/* ---------- ۱۶) موبایل: کشو و نوار پایین شیشه‌ای ---------- */
+@media screen and (max-width: 900px) {
+  [data-theme='apple-crystal-glass'] body { background-attachment: scroll; }
+  [data-theme='apple-crystal-glass'] .sidebar {
+    border-start-start-radius: 26px;
+    border-end-start-radius: 26px;
+    box-shadow: -8px 0 34px rgba(38, 63, 115, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.9);
+  }
+  [data-theme='apple-crystal-glass'] .mobile-nav {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(238, 245, 254, 0.92));
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 -12px 32px rgba(47, 75, 125, 0.14);
+  }
+  [data-theme='apple-crystal-glass'] .mobile-nav .fab {
+    background: linear-gradient(150deg, #3A8BEA, #1B5AA6);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 30px rgba(38, 121, 219, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  }
+  [data-theme='apple-crystal-glass'] .mobile-nav a.active { color: var(--gold); background: rgba(38, 121, 219, 0.12); }
+}
+
+/* ---------- ۱۷) بدون backdrop-filter: شیشهٔ مات جایگزین (سافاری قدیمی -webkit دارد) ---------- */
+@supports not (backdrop-filter: blur(1px)) {
+  @supports not (-webkit-backdrop-filter: blur(1px)) {
+    [data-theme='apple-crystal-glass'] .card,
+    [data-theme='apple-crystal-glass'] .kpi,
+    [data-theme='apple-crystal-glass'] .modal-card,
+    [data-theme='apple-crystal-glass'] .topbar,
+    [data-theme='apple-crystal-glass'] .sidebar,
+    [data-theme='apple-crystal-glass'] .table-wrap,
+    [data-theme='apple-crystal-glass'] .theme-card {
+      background: linear-gradient(158deg, rgba(255, 255, 255, 0.96), rgba(238, 245, 254, 0.93));
+    }
+  }
+}
+
+/* ---------- ۲۰) پنل‌های کوچک: کارت گزارش، هشدار، دستگیرهٔ منو ---------- */
+[data-theme='apple-crystal-glass'] .report-card {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.78), rgba(240, 246, 254, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 26px rgba(47, 75, 125, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+[data-theme='apple-crystal-glass'] .report-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(38, 121, 219, 0.5);
+  box-shadow: 0 16px 34px rgba(47, 75, 125, 0.16), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .report-card::after {
+  background: linear-gradient(180deg, #2679DB, #9A83ED);
+  width: 4px;
+}
+[data-theme='apple-crystal-glass'] .report-card .ico {
+  background: linear-gradient(150deg, #63A8F2, #2679DB);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(38, 121, 219, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+[data-theme='apple-crystal-glass'] .alert-row {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(47, 75, 125, 0.07);
+}
+[data-theme='apple-crystal-glass'] .alert-row.danger { background: rgba(230, 110, 122, 0.14); border-color: rgba(230, 110, 122, 0.34); }
+[data-theme='apple-crystal-glass'] .alert-row.warn { background: rgba(232, 174, 81, 0.16); border-color: rgba(232, 174, 81, 0.36); }
+[data-theme='apple-crystal-glass'] .alert-row.info { background: rgba(88, 201, 216, 0.16); border-color: rgba(88, 201, 216, 0.36); }
+[data-theme='apple-crystal-glass'] .alert-ico {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--gold);
+  box-shadow: inset 0 1px 1px #FFFFFF, 0 3px 8px rgba(47, 75, 125, 0.12);
+}
+[data-theme='apple-crystal-glass'] .side-handle {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(226, 237, 252, 0.9));
+  color: var(--gold);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px rgba(38, 63, 115, 0.22), inset 0 1px 1px #FFFFFF;
+}
+[data-theme='apple-crystal-glass'] .side-handle:hover { color: var(--gold-soft); background: linear-gradient(150deg, #3A87E2, #1B5AA6); border-color: transparent; }
+[data-theme='apple-crystal-glass'] .rank-bar { background: rgba(38, 63, 115, 0.1); }
+[data-theme='apple-crystal-glass'] .rank-bar i { background: linear-gradient(90deg, #1E63B4, #58C9D8); }
+[data-theme='apple-crystal-glass'] .timeline::before { background: rgba(38, 63, 115, 0.14); }
+[data-theme='apple-crystal-glass'] .timeline-item::before { background: #2679DB; border-color: rgba(255, 255, 255, 0.9); }
+[data-theme='apple-crystal-glass'] .stat-inline .item b { color: var(--ink); }
+[data-theme='apple-crystal-glass'] .badge { border: 1px solid rgba(255, 255, 255, 0.7); }
+
+/* ---------- ۱۸) کاهش حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='apple-crystal-glass'] .card:hover,
+  [data-theme='apple-crystal-glass'] .kpi:hover,
+  [data-theme='apple-crystal-glass'] .btn:hover,
+  [data-theme='apple-crystal-glass'] .btn:active,
+  [data-theme='apple-crystal-glass'] .nav-link:hover,
+  [data-theme='apple-crystal-glass'] .nav-link:active,
+  [data-theme='apple-crystal-glass'] .theme-card:hover { transform: none; }
+}
+
+/* ---------- ۱۹) چاپ: شیشه خاموش، کاغذ سفید ---------- */
+@media print {
+  [data-theme='apple-crystal-glass'] body { background: #FFFFFF !important; }
+  [data-theme='apple-crystal-glass'] .card,
+  [data-theme='apple-crystal-glass'] .kpi,
+  [data-theme='apple-crystal-glass'] .table-wrap,
+  [data-theme='apple-crystal-glass'] .modal-card,
+  [data-theme='apple-crystal-glass'] .topbar,
+  [data-theme='apple-crystal-glass'] .sidebar,
+  [data-theme='apple-crystal-glass'] .mobile-nav,
+  [data-theme='apple-crystal-glass'] .hero {
+    background: #FFFFFF !important;
+    color: #202A40 !important;
+    border-color: #D8DEE8 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-theme='apple-crystal-glass'] .hero h2,
+  [data-theme='apple-crystal-glass'] .hero p,
+  [data-theme='apple-crystal-glass'] .hero-stat-value,
+  [data-theme='apple-crystal-glass'] .hero-stat-label { color: #202A40 !important; }
+  [data-theme='apple-crystal-glass'] table.tbl th { background: #F3F6FB !important; }
 }
