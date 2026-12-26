@@ -302,3 +302,15 @@ after 1 reload → help:true · navItem:true · caches:["chaw-v1.3.1-shell","cha
 (و `localStorage['chaw-autodemo'] !== 'off'`) یک بار داده را می‌سازد؛ بعد از حذف داده هم دیگر تکرار نمی‌شود.
 `tests/browser/lib.mjs#seed` هم idempotent شد تا آزمون‌های مرورگر با دادهٔ خودکار تداخل نکنند.
 `npm run audit:responsive`: ۸ اندازه × ۶۰ مسیر — بدون مشکل.
+
+### اثبات مسیر واقعی کاربر (نسخهٔ قدیمی → یک رفرش → داده و راهنما)
+
+`git worktree` از کامیت قدیمی `27e9f0d` روی :۸۰۹۹ سرو شد (کش `chaw-v1.3.0`، بدون دکمهٔ راهنما، سامانهٔ خالی)،
+سپس فایل‌های جدید روی همان سرور منتشر شدند و صفحه **فقط یک بار** رفرش شد:
+
+```
+before          → help:false · sales:0   · caches:["chaw-v1.3.0-shell"]
+after 1 reload  → help:true  · sales:432 · banner:true · navItem:true
+                  caches:["chaw-v1.3.1-shell","chaw-v1.3.1-runtime"]
+                  KPI: فروش امروز ۲۹,۸۱۷,۴۰۰ تومان (۳ فاکتور)
+```
