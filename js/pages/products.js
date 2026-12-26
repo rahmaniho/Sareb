@@ -69,10 +69,10 @@ function unitsHTML() {
   return `<div class="table-wrap"><table class="tbl dense"><thead><tr>
       <th>نام واحد</th><th style="width:150px">ضریب تبدیل</th><th style="width:80px">قابل فروش</th><th style="width:40px"></th></tr></thead>
     <tbody>${(pf.units.length ? pf.units : [{ name: '', factor: 1000, sale: true }]).map((u, i) => `<tr data-unit-row>
-      <td><input class="inp" data-u-name value="${esc(u.name)}" placeholder="کیلوگرم"></td>
-      <td><input class="inp num" data-u-factor value="${toFa(fmt(u.factor))}" placeholder="۱۰۰۰"></td>
-      <td><label class="check"><input type="checkbox" data-u-sale ${u.sale !== false ? 'checked' : ''}><span class="sr">فروش</span></label></td>
-      <td><button class="btn btn-sm btn-danger" data-del-unit="${i}">${icon('trash', 13)}</button></td></tr>`).join('')}
+      <td data-label="نام واحد"><input class="inp" data-u-name value="${esc(u.name)}" placeholder="کیلوگرم"></td>
+      <td data-label="ضریب تبدیل"><input class="inp num" inputmode="decimal" data-u-factor value="${toFa(fmt(u.factor))}" placeholder="۱۰۰۰"></td>
+      <td data-label="قابل فروش"><label class="check"><input type="checkbox" data-u-sale ${u.sale !== false ? 'checked' : ''}><span class="sr">فروش</span></label></td>
+      <td class="no-label"><button class="btn btn-sm btn-danger" data-del-unit="${i}" aria-label="حذف واحد">${icon('trash', 13)}</button></td></tr>`).join('')}
     </tbody></table></div>
     <div class="row" style="margin-top:6px"><button class="btn btn-sm btn-ghost" data-add-unit>${icon('plus', 13)} واحد</button>
       <div class="row" style="gap:4px;margin-inline-start:auto">${DEFAULT_UNITS.slice(0, 5).map((u) => `<button class="chip" data-preset-unit="${esc(u.name)}" data-factor="${u.factor}">${esc(u.name)}</button>`).join('')}</div></div>`;
@@ -82,12 +82,12 @@ function packagesHTML() {
   return `<div class="table-wrap"><table class="tbl dense"><thead><tr>
       <th>بسته‌بندی</th><th style="width:110px">مقدار (واحد پایه)</th><th style="width:110px">هزینه بسته</th><th style="width:110px">قیمت فروش</th><th style="width:120px">بارکد</th><th style="width:40px"></th></tr></thead>
     <tbody>${pf.packages.map((p, i) => `<tr data-pkg-row>
-      <td><input class="inp" data-p-name value="${esc(p.name)}" placeholder="بسته ۲۵۰ گرمی"></td>
-      <td><input class="inp num" data-p-qty value="${toFa(fmt(p.baseQty))}" placeholder="۲۵۰"></td>
-      <td><input class="inp money" data-p-cost value="${toFa(fmt(p.cost))}" placeholder="۵۰۰۰"></td>
-      <td><input class="inp money" data-p-price value="${toFa(fmt(p.price))}" placeholder="۲۵۰۰۰۰"></td>
-      <td><input class="inp" data-p-barcode value="${esc(p.barcode || '')}" dir="ltr"></td>
-      <td><button class="btn btn-sm btn-danger" data-del-pkg="${i}">${icon('trash', 13)}</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted small">بسته‌بندی تعریف نشده — فروش با واحد پایه و واحدهای تبدیل انجام می‌شود.</td></tr>'}
+      <td data-label="نام بسته"><input class="inp" data-p-name value="${esc(p.name)}" placeholder="بسته ۲۵۰ گرمی"></td>
+      <td data-label="مقدار (واحد پایه)"><input class="inp num" inputmode="decimal" data-p-qty value="${toFa(fmt(p.baseQty))}" placeholder="۲۵۰"></td>
+      <td data-label="هزینهٔ بسته"><input class="inp money" inputmode="numeric" data-p-cost value="${toFa(fmt(p.cost))}" placeholder="۵۰۰۰"></td>
+      <td data-label="قیمت فروش"><input class="inp money" inputmode="numeric" data-p-price value="${toFa(fmt(p.price))}" placeholder="۲۵۰۰۰۰"></td>
+      <td data-label="بارکد"><input class="inp" data-p-barcode value="${esc(p.barcode || '')}" dir="ltr"></td>
+      <td class="no-label"><button class="btn btn-sm btn-danger" data-del-pkg="${i}" aria-label="حذف بسته">${icon('trash', 13)}</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted small no-label">بسته‌بندی تعریف نشده — فروش با واحد پایه و واحدهای تبدیل انجام می‌شود.</td></tr>'}
     </tbody></table></div>
     <div class="row" style="margin-top:6px"><button class="btn btn-sm btn-ghost" data-add-pkg>${icon('plus', 13)} بسته‌بندی</button></div>`;
 }
@@ -96,11 +96,11 @@ function breaksHTML() {
   return `<div class="table-wrap"><table class="tbl dense"><thead><tr>
       <th style="width:130px">از مقدار (واحد پایه)</th><th style="width:120px">تخفیف ٪</th><th style="width:130px">یا قیمت ثابت</th><th>برچسب</th><th style="width:40px"></th></tr></thead>
     <tbody>${pf.breaks.map((b, i) => `<tr data-break-row>
-      <td><input class="inp num" data-b-min value="${toFa(fmt(b.minQty))}"></td>
-      <td><input class="inp num" data-b-percent value="${b.percent ? toFa(fmt(b.percent)) : ''}"></td>
-      <td><input class="inp money" data-b-price value="${b.price ? toFa(fmt(b.price)) : ''}"></td>
-      <td><input class="inp" data-b-label value="${esc(b.label || '')}" placeholder="پله عمده ۵ کیلو"></td>
-      <td><button class="btn btn-sm btn-danger" data-del-break="${i}">${icon('trash', 13)}</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted small">پله تعداد تعریف نشده است.</td></tr>'}
+      <td data-label="از مقدار"><input class="inp num" inputmode="decimal" data-b-min value="${toFa(fmt(b.minQty))}"></td>
+      <td data-label="تخفیف ٪"><input class="inp num" inputmode="decimal" data-b-percent value="${b.percent ? toFa(fmt(b.percent)) : ''}"></td>
+      <td data-label="قیمت ثابت"><input class="inp money" inputmode="numeric" data-b-price value="${b.price ? toFa(fmt(b.price)) : ''}"></td>
+      <td data-label="برچسب"><input class="inp" data-b-label value="${esc(b.label || '')}" placeholder="پله عمده ۵ کیلو"></td>
+      <td class="no-label"><button class="btn btn-sm btn-danger" data-del-break="${i}" aria-label="حذف پله">${icon('trash', 13)}</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted small no-label">پله تعداد تعریف نشده است.</td></tr>'}
     </tbody></table></div>
     <div class="row" style="margin-top:6px"><button class="btn btn-sm btn-ghost" data-add-break>${icon('plus', 13)} پله تعداد</button></div>`;
 }
@@ -312,9 +312,9 @@ function productsView(params) {
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
       <input class="inp" id="pSearch" placeholder="جست‌وجوی نام، کد، بارکد…" style="max-width:260px">
-      <select class="sel" id="pKindFilter" style="max-width:170px"><option value="">همه انواع</option>${PRODUCT_KINDS.map((k) => `<option value="${k.key}" ${kind === k.key ? 'selected' : ''}>${k.label}</option>`).join('')}</select>
-      <select class="sel" id="pCatFilter" style="max-width:190px"><option value="">همه دسته‌ها</option>${categories().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
-      <select class="sel" id="pStockFilter" style="max-width:170px"><option value="">همه وضعیت‌ها</option><option value="low">کم‌موجود</option><option value="out">ناموجود</option></select>
+      <select aria-label="نوع کالا" class="sel" id="pKindFilter" style="max-width:170px"><option value="">همه انواع</option>${PRODUCT_KINDS.map((k) => `<option value="${k.key}" ${kind === k.key ? 'selected' : ''}>${k.label}</option>`).join('')}</select>
+      <select aria-label="دستهٔ کالا" class="sel" id="pCatFilter" style="max-width:190px"><option value="">همه دسته‌ها</option>${categories().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+      <select aria-label="وضعیت موجودی" class="sel" id="pStockFilter" style="max-width:170px"><option value="">همه وضعیت‌ها</option><option value="low">کم‌موجود</option><option value="out">ناموجود</option></select>
       <div class="btn-row" style="margin-inline-start:auto"><a class="btn btn-sm btn-ghost" href="#/products/categories">دسته‌بندی</a><a class="btn btn-sm btn-ghost" href="#/products/pricing">قیمت‌گذاری</a></div>
     </div>
   </div>

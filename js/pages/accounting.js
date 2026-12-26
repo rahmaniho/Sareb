@@ -234,7 +234,7 @@ function transferModal(done) {
     body: `<div class="form-grid" style="grid-template-columns:1fr">
       <label class="fld"><span>از حساب</span><select class="sel" id="tfFrom">${list.map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
       <label class="fld"><span>به حساب</span><select class="sel" id="tfTo">${list.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="tfAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="tfAmount"></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="tfDate" value="${jDate(todayISO(), false)}"></label>
       ${field({ label: 'توضیح', name: 'tfNote', placeholder: 'واریز به حساب جاری' })}
     </div>`,
@@ -306,7 +306,7 @@ function receiptModal() {
       <label class="fld"><span>مشتری</span><select class="sel" id="rvParty">${list.map((c) => `<option value="${c.id}">${esc(c.name)} — بدهی ${money(partyBalance('customer', c.id))}</option>`).join('')}</select></label>
       <label class="fld"><span>روش</span><select class="sel" id="rvMethod">${PAY_METHODS.map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" id="rvFund">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="rvAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="rvAmount"></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="rvDate" value="${jDate(todayISO(), false)}"></label>
       <div id="rvCheque" style="display:none" class="form-grid">
         <label class="fld"><span>شماره چک</span><input class="inp" id="rvNo" dir="ltr"></label>
@@ -350,7 +350,7 @@ function paymentModal() {
       <label class="fld"><span>طرف حساب</span><select class="sel" id="pvParty">${suppliers().map((s) => `<option value="${s.id}">${esc(s.name)} — بدهی ${money(partyBalance('supplier', s.id))}</option>`).join('')}</select></label>
       <label class="fld"><span>روش</span><select class="sel" id="pvMethod">${PAY_METHODS.filter((m) => m.key !== 'barter').map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" id="pvFund">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="pvAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="pvAmount"></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="pvDate" value="${jDate(todayISO(), false)}"></label>
       <div id="pvCheque" style="display:none" class="form-grid">
         <label class="fld"><span>شماره چک</span><input class="inp" id="pvNo" dir="ltr"></label>
@@ -407,8 +407,8 @@ function chequesView() {
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
       <input class="inp" id="chSearch" placeholder="شماره چک، طرف حساب یا بانک…" style="max-width:280px">
-      <select class="sel" id="chDir" style="max-width:180px"><option value="">همه چک‌ها</option><option value="received">دریافتی</option><option value="payable">پرداختی</option></select>
-      <select class="sel" id="chStatus" style="max-width:190px"><option value="">همه وضعیت‌ها</option>${Object.entries(statusMap).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+      <select aria-label="نوع چک" class="sel" id="chDir" style="max-width:180px"><option value="">همه چک‌ها</option><option value="received">دریافتی</option><option value="payable">پرداختی</option></select>
+      <select aria-label="وضعیت چک" class="sel" id="chStatus" style="max-width:190px"><option value="">همه وضعیت‌ها</option>${Object.entries(statusMap).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
       <span class="small muted" style="margin-inline-start:auto">${toFa(held.length)} چک در جریان</span>
     </div>
   </div>
@@ -443,7 +443,7 @@ function chequeModal() {
       <label class="fld"><span>طرف حساب</span><select class="sel" id="ckParty">${customers().map((c) => `<option value="${c.id}" data-type="customer">${esc(c.name)}</option>`).join('')}${suppliers().map((s) => `<option value="${s.id}" data-type="supplier">${esc(s.name)}</option>`).join('')}</select></label>
       ${field({ label: 'شماره چک', name: 'ckNo', dir: 'ltr' })}
       ${field({ label: 'بانک', name: 'ckBank' })}
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="ckAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="ckAmount"></label>
       <label class="fld"><span>سررسید</span><input class="inp" data-jdate id="ckDue"></label>
       <label class="fld"><span>تاریخ ثبت</span><input class="inp" data-jdate id="ckDate" value="${jDate(todayISO(), false)}"></label>
       ${field({ label: 'توضیح', name: 'ckNote' })}
@@ -502,7 +502,7 @@ function expenseModal(done) {
     body: `<div class="form-grid" style="grid-template-columns:1fr">
       <label class="fld"><span>دسته هزینه</span><select class="sel" name="exCat">${EXPENSE_CATEGORIES.map((c) => `<option value="${c.key}">${c.name}</option>`).join('')}</select></label>
       ${field({ label: 'شرح', name: 'exTitle', required: true, placeholder: 'اجاره مغازه — آذر' })}
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money name="exAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money name="exAmount"></label>
       <label class="fld"><span>روش پرداخت</span><select class="sel" name="exMethod">${PAY_METHODS.filter((m) => m.key !== 'barter' && m.key !== 'cheque').map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>صندوق/بانک</span><select class="sel" name="exFund">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate name="exDate" value="${jDate(todayISO(), false)}"></label>
@@ -546,7 +546,7 @@ function incomeModal(done) {
     title: 'ثبت درآمد', size: 'slim',
     body: `<div class="form-grid" style="grid-template-columns:1fr">
       ${field({ label: 'شرح', name: 'inTitle', required: true, placeholder: 'فروش ضایعات، اجاره غرفه…' })}
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money name="inAmount"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money name="inAmount"></label>
       <label class="fld"><span>روش</span><select class="sel" name="inMethod">${PAY_METHODS.filter((m) => m.key !== 'cheque' && m.key !== 'barter').map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" name="inFund">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate name="inDate" value="${jDate(todayISO(), false)}"></label>
@@ -576,7 +576,7 @@ function journalView(params) {
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
       <input class="inp" id="jrSearch" placeholder="شرح یا شماره سند…" style="max-width:260px">
-      <select class="sel" id="jrType" style="max-width:190px"><option value="">همه منابع</option>
+      <select aria-label="منبع سند" class="sel" id="jrType" style="max-width:190px"><option value="">همه منابع</option>
         ${[...new Set(journal().map((j) => j.refType))].map((t) => `<option value="${t}">${refLabel(t)}</option>`).join('')}</select>
       <span class="small muted" style="margin-inline-start:auto">توازن دفاتر: <b id="jrBalance"></b></span>
     </div>
@@ -604,7 +604,7 @@ function journalTable(rows) {
         <td data-label="بستانکار" class="money">${money(cr)}</td>
         <td data-label="منبع"><span class="badge">${refLabel(j.refType)}</span></td>
       </tr>`;
-  }).join('') || '<tr><td colspan="6" class="empty-state small">سندی یافت نشد</td></tr>'}</tbody></table></div>`;
+  }).join('') || '<tr><td colspan="6" class="empty-state small no-label">سندی یافت نشد</td></tr>'}</tbody></table></div>`;
   return html;
 }
 
@@ -625,11 +625,11 @@ function manualEntryModal(done) {
   const rows = [{ code: '', debit: 0, credit: 0, desc: '' }, { code: '', debit: 0, credit: 0, desc: '' }];
   const draw = () => {
     root.querySelector('#meRows').innerHTML = `<table class="tbl dense"><thead><tr><th>حساب</th><th style="width:130px">بدهکار</th><th style="width:130px">بستانکار</th><th>شرح</th><th></th></tr></thead><tbody>
-      ${rows.map((r, i) => `<tr><td><select class="sel" data-mc="${i}">${accountsOpts(r.code)}</select></td>
-        <td><input class="inp money" data-md="${i}" value="${r.debit ? toFa(fmt(r.debit)) : ''}"></td>
-        <td><input class="inp money" data-mcr="${i}" value="${r.credit ? toFa(fmt(r.credit)) : ''}"></td>
-        <td><input class="inp" data-mdesc="${i}" value="${esc(r.desc)}"></td>
-        <td><button class="btn btn-sm btn-danger" data-mdel="${i}">${icon('close', 12)}</button></td></tr>`).join('')}
+      ${rows.map((r, i) => `<tr><td data-label="حساب"><select class="sel" aria-label="حساب" data-mc="${i}">${accountsOpts(r.code)}</select></td>
+        <td data-label="بدهکار"><input class="inp money" inputmode="numeric" aria-label="بدهکار" data-md="${i}" value="${r.debit ? toFa(fmt(r.debit)) : ''}"></td>
+        <td data-label="بستانکار"><input class="inp money" inputmode="numeric" aria-label="بستانکار" data-mcr="${i}" value="${r.credit ? toFa(fmt(r.credit)) : ''}"></td>
+        <td data-label="شرح"><input class="inp" aria-label="شرح" data-mdesc="${i}" value="${esc(r.desc)}"></td>
+        <td class="no-label"><button class="btn btn-sm btn-danger" data-mdel="${i}" aria-label="حذف ردیف">${icon('close', 12)}</button></td></tr>`).join('')}
       </tbody></table>`;
     initInputs(root);
     const upd = () => {
@@ -683,7 +683,7 @@ function ledgerView(params) {
       <button class="btn btn-sm btn-ghost" data-print-ledger>${icon('print', 14)} چاپ</button>` })}
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
-      <select class="sel" id="lgAccount" style="max-width:340px">${accounts().filter((a) => !a.group).map((a) => `<option value="${a.code}" ${a.code === code ? 'selected' : ''}>${a.code} — ${esc(a.name)}</option>`).join('')}</select>
+      <select aria-label="حساب دفتر کل" class="sel" id="lgAccount" style="max-width:340px">${accounts().filter((a) => !a.group).map((a) => `<option value="${a.code}" ${a.code === code ? 'selected' : ''}>${a.code} — ${esc(a.name)}</option>`).join('')}</select>
       <span class="small muted">${acc ? `${typeLabel(acc.type)} — ماهیت ${acc.nature === 'debit' ? 'بدهکار' : 'بستانکار'}` : ''}</span>
     </div>
   </div>

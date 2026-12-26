@@ -3,7 +3,7 @@
    راهبرد: پیش‌کش پوسته برنامه، پاسخ آفلاین از کش، شبکه‌اول برای داده‌های پویا
    ============================================================ */
 
-const VERSION = 'chaw-v1.1.0';
+const VERSION = 'chaw-v1.1.1';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 

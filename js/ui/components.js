@@ -198,6 +198,8 @@ export function formData(root) {
 
 /* ---------------- تاریخ شمسی ---------------- */
 export function initDatePickers(root = document) {
+  // پاپ‌اورهای تقویمِ صفحات قبلی که ورودی‌شان از DOM جدا شده، حذف می‌شوند (جلوگیری از انباشت در موبایل)
+  document.querySelectorAll('body > .jdp').forEach((p) => { if (p._for && !p._for.isConnected) p.remove(); });
   root.querySelectorAll('[data-jdate]').forEach((input) => {
     if (input.dataset.jready) return;
     input.dataset.jready = '1';
@@ -205,7 +207,8 @@ export function initDatePickers(root = document) {
     input.classList.add('inp');
     const pop = document.createElement('div');
     pop.className = 'jdp';
-    pop.style.cssText = 'position:absolute;z-index:250;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px;width:268px;display:none';
+    pop._for = input;
+    pop.style.cssText = 'position:absolute;z-index:250;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px;width:min(268px, calc(100vw - 16px));max-height:min(70vh, 430px);overflow:auto;display:none';
     document.body.appendChild(pop);
     let view = isoToJalali(parseDateInput(input.value) || new Date().toISOString().slice(0, 10));
     const draw = () => {
@@ -229,12 +232,28 @@ export function initDatePickers(root = document) {
         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;color:var(--muted);text-align:center;margin-bottom:4px">${WEEKDAYS.map((w) => `<span>${w.slice(0, 1)}</span>`).join('')}</div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">${cells.join('')}</div>
         <div style="display:flex;gap:6px;margin-top:8px"><button type="button" class="btn btn-sm" data-today style="flex:1">امروز</button><button type="button" class="btn btn-sm btn-ghost" data-clear>پاک کردن</button></div>
-        <style>.jdp-day{border:0;background:transparent;border-radius:8px;height:30px;font-size:11.5px;cursor:pointer;color:var(--ink)}.jdp-day:hover{background:var(--surface-2)}.jdp-day.sel{background:var(--gold);color:#241811;font-weight:700}.jdp-day.today{box-shadow:inset 0 0 0 1px var(--gold)}</style>`;
+        <style>.jdp-day{border:0;background:transparent;border-radius:8px;height:30px;font-size:11.5px;cursor:pointer;color:var(--ink)}.jdp-day:hover{background:var(--surface-2)}.jdp-day.sel{background:var(--gold);color:#241811;font-weight:700}.jdp-day.today{box-shadow:inset 0 0 0 1px var(--gold)}@media (max-width:520px){.jdp-day{height:40px;font-size:13.5px}}</style>`;
     };
     const place = () => {
+      if (window.innerWidth <= 520) {
+        // در موبایل تقویم به‌صورت شیت پایین‌چسب تمام‌عرض باز می‌شود
+        pop.style.position = 'fixed';
+        pop.style.insetInline = '8px';
+        pop.style.left = '8px';
+        pop.style.right = '8px';
+        pop.style.width = 'auto';
+        pop.style.top = 'auto';
+        pop.style.bottom = 'max(12px, env(safe-area-inset-bottom))';
+        return;
+      }
       const r = input.getBoundingClientRect();
+      const w = pop.offsetWidth || 268;
+      pop.style.position = 'absolute';
+      pop.style.insetInline = 'auto';
+      pop.style.width = `${w}px`;
+      pop.style.bottom = 'auto';
       pop.style.top = `${r.bottom + window.scrollY + 4}px`;
-      pop.style.left = `${Math.max(8, Math.min(r.right + window.scrollX - 268, window.innerWidth - 276))}px`;
+      pop.style.left = `${Math.max(8, Math.min(r.right + window.scrollX - w, window.innerWidth - w - 8))}px`;
     };
     input.addEventListener('focus', () => {
       view = isoToJalali(parseDateInput(input.value));

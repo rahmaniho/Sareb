@@ -165,7 +165,7 @@ function saleFormHTML() {
             <input class="inp" id="productSearch" placeholder="جست‌وجوی کالا / بارکد / برند…" autocomplete="off">
             <div id="productResults" class="search-panel" style="display:none;position:absolute;top:calc(100% + 4px);inset-inline:0;width:auto;max-height:300px;z-index:30"></div>
           </div>
-          <select class="sel" id="quickCategory" style="max-width:180px"><option value="">همه دسته‌ها</option>${[...new Set(activeProducts().map((p) => p.categoryId))].map((c) => `<option value="${c}">${esc(categoryName(c))}</option>`).join('')}</select>
+          <select aria-label="دستهٔ کالا" class="sel" id="quickCategory" style="max-width:180px"><option value="">همه دسته‌ها</option>${[...new Set(activeProducts().map((p) => p.categoryId))].map((c) => `<option value="${c}">${esc(categoryName(c))}</option>`).join('')}</select>
         </div>
         <div id="cartWrap">${cartHTML(plan)}</div>
       </div>
@@ -395,7 +395,7 @@ function listView(kind, params) {
     </div>
     <div class="card" style="padding:12px;margin-bottom:12px">
       <div class="row"><input class="inp" id="saleSearch" placeholder="جست‌وجوی شماره فاکتور یا مشتری…" style="max-width:280px">
-      <select class="sel" id="salePayFilter" style="max-width:180px"><option value="">همه وضعیت‌ها</option><option value="paid">تسویه‌شده</option><option value="partial">پرداخت جزئی</option><option value="credit">نسیه</option></select>
+      <select aria-label="وضعیت پرداخت" class="sel" id="salePayFilter" style="max-width:180px"><option value="">همه وضعیت‌ها</option><option value="paid">تسویه‌شده</option><option value="partial">پرداخت جزئی</option><option value="credit">نسیه</option></select>
       <div class="btn-row" style="margin-inline-start:auto"><button class="btn btn-sm btn-ghost" data-export>${icon('download', 14)} اکسل</button><button class="btn btn-sm btn-ghost" data-print>${icon('print', 14)} چاپ</button></div></div>
     </div>
     <div id="saleTable"></div>`;
@@ -883,7 +883,7 @@ export const page = {
           body: `<div class="form-grid" style="grid-template-columns:1fr">
             <label class="fld"><span>روش دریافت</span><select class="sel" id="rcMethod">${PAY_METHODS.map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
             <label class="fld"><span>حساب</span><select class="sel" id="rcFund">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-            <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="rcAmount" value="${toFa(fmt(remaining))}"></label>
+            <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="rcAmount" value="${toFa(fmt(remaining))}"></label>
             <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="rcDate" value="${jDate(todayISO(), false)}"></label>
             <div class="hint">این دریافت فقط مانده بدهی را کم می‌کند و فروش جدید محسوب نمی‌شود.</div>
           </div>`,

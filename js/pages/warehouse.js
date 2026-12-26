@@ -53,8 +53,8 @@ function inventoryView() {
   </div>
   <div class="card" style="padding:12px;margin:12px 0">
     <div class="row"><input class="inp" id="invSearch" placeholder="جست‌وجوی کالا…" style="max-width:280px">
-      <select class="sel" id="invWh" style="max-width:190px"><option value="">همه انبارها</option>${whs.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
-      <select class="sel" id="invStatus" style="max-width:170px"><option value="">همه</option><option value="out">ناموجود</option><option value="low">کم‌موجود</option></select>
+      <select aria-label="انبار" class="sel" id="invWh" style="max-width:190px"><option value="">همه انبارها</option>${whs.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
+      <select aria-label="وضعیت موجودی" class="sel" id="invStatus" style="max-width:170px"><option value="">همه</option><option value="out">ناموجود</option><option value="low">کم‌موجود</option></select>
       <div class="btn-row" style="margin-inline-start:auto"><a class="btn btn-sm btn-ghost" href="#/warehouse/alerts">هشدارها</a><a class="btn btn-sm btn-ghost" href="#/warehouse/moves">گردش کالا</a></div></div>
   </div>
   <div id="invTable"></div>`;
@@ -85,8 +85,8 @@ function movesView(params) {
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
       <input class="inp" id="mvSearch" placeholder="کالا، شرح یا شماره سند…" style="max-width:280px">
-      <select class="sel" id="mvType" style="max-width:170px"><option value="">همه انواع</option>${Object.entries(MOVE_TYPES).filter(([k]) => ['in', 'out', 'transfer', 'count', 'waste'].includes(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
-      <select class="sel" id="mvWh" style="max-width:180px"><option value="">همه انبارها</option>${warehouses().map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
+      <select aria-label="نوع تراکنش" class="sel" id="mvType" style="max-width:170px"><option value="">همه انواع</option>${Object.entries(MOVE_TYPES).filter(([k]) => ['in', 'out', 'transfer', 'count', 'waste'].includes(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+      <select aria-label="انبار" class="sel" id="mvWh" style="max-width:180px"><option value="">همه انبارها</option>${warehouses().map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
       <div class="btn-row" style="margin-inline-start:auto"><button class="btn btn-sm btn-ghost" data-export-moves>${icon('download', 14)} اکسل</button></div>
     </div>
   </div>
@@ -120,8 +120,8 @@ function cardexView(params) {
     actions: p ? `<button class="btn btn-sm btn-ghost" data-print-cardex>${icon('print', 14)} چاپ</button>` : '' })}
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
-      <select class="sel" id="cdProduct" style="max-width:320px"><option value="">— انتخاب کالا —</option>${products().map((x) => `<option value="${x.id}" ${x.id === pid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
-      <select class="sel" id="cdWh" style="max-width:200px"><option value="">همه انبارها</option>${warehouses().map((w) => `<option value="${w.id}" ${w.id === whId ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>
+      <select aria-label="انتخاب کالا" class="sel" id="cdProduct" style="max-width:320px"><option value="">— انتخاب کالا —</option>${products().map((x) => `<option value="${x.id}" ${x.id === pid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+      <select aria-label="انبار شمارش" class="sel" id="cdWh" style="max-width:200px"><option value="">همه انبارها</option>${warehouses().map((w) => `<option value="${w.id}" ${w.id === whId ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>
       <span class="small muted">${p ? `موجودی: ${qty(totalStock(p.id))} ${esc(p.baseUnit)} — بهای میانگین: ${money(p.avgCost)}` : ''}</span>
     </div>
   </div>
@@ -257,9 +257,9 @@ function countModal() {
     const whId = root.querySelector('#ctWh').value;
     const rows = products().filter((p) => stockIn(p.id, whId) !== 0 || p.kind === 'coffee').slice(0, 80);
     root.querySelector('#ctLines').innerHTML = `<table class="tbl dense"><thead><tr><th>کالا</th><th>موجودی سیستم</th><th>شمارش واقعی</th><th>اختلاف</th></tr></thead><tbody>
-      ${rows.map((p) => `<tr><td>${esc(p.name)}</td><td>${qty(stockIn(p.id, whId))}</td>
-        <td><input class="inp num" data-ct="${p.id}" data-sys="${stockIn(p.id, whId)}" value="${toFa(qty(stockIn(p.id, whId)))}" style="width:92px;min-height:32px"></td>
-        <td class="small" data-diff="${p.id}">—</td></tr>`).join('')}</tbody></table>`;
+      ${rows.map((p) => `<tr><td data-label="کالا">${esc(p.name)}</td><td data-label="موجودی سیستم">${qty(stockIn(p.id, whId))}</td>
+        <td data-label="شمارش واقعی"><input class="inp num" inputmode="decimal" aria-label="شمارش واقعی ${esc(p.name)}" data-ct="${p.id}" data-sys="${stockIn(p.id, whId)}" value="${toFa(qty(stockIn(p.id, whId)))}" style="width:92px;min-height:32px"></td>
+        <td class="small" data-label="اختلاف" data-diff="${p.id}">—</td></tr>`).join('')}</tbody></table>`;
     initInputs(root);
     root.querySelectorAll('[data-ct]').forEach((inp) => inp.addEventListener('input', () => {
       const diff = num(inp.value) - num(inp.dataset.sys);
@@ -312,7 +312,7 @@ function adjustModal() {
     body: `<div class="form-grid" style="grid-template-columns:1fr">
       <label class="fld"><span>کالا</span><select class="sel" id="adProduct">${activeProducts().map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
       <label class="fld"><span>انبار</span><select class="sel" id="adWh">${warehouses().map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></label>
-      <label class="fld"><span>مقدار جدید (واحد پایه)</span><input class="inp num" id="adQty"></label>
+      <label class="fld"><span>مقدار جدید (واحد پایه)</span><input class="inp num" inputmode="decimal" id="adQty"></label>
       <label class="fld"><span>دلیل</span><select class="sel" id="adReason"><option value="ضایعات">ضایعات</option><option value="کسری انبار">کسری انبار</option><option value="اضافه انبار">اضافه انبار</option><option value="اصلاح اشتباه ثبت">اصلاح اشتباه ثبت</option></select></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="adDate" value="${jDate(todayISO(), false)}"></label>
     </div>`,

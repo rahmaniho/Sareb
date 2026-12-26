@@ -1283,8 +1283,31 @@ table.tbl td.strong, table.tbl .strong { font-weight: 700; }
   .hero h2 { font-size: 18px; }
   .hero-stats { gap: 14px; }
   .btn { font-size: 12px; }
-  .topbar-title h1 { font-size: 13px; }
-  .icon-btn { width: 34px; height: 34px; }
+}
+
+/* ---------- پالایش موبایل: هدف لمس، فیلترها، متن‌های بلند ---------- */
+.table-wrap, .tabs, .card, .modal-body, .modal-card, .invoice-sheet, .hero, .theme-card { overflow-wrap: anywhere; }
+.table-wrap { max-width: 100%; }
+.tabs { max-width: 100%; }
+main.view, .card, .grid-bento > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+
+@media screen and (max-width: 900px) {
+  .mobile-nav a { min-height: 46px; justify-content: center; }
+  .row > .sel, .row > .inp, .row > input[type='search'], .row > input[type='text'] {
+    flex: 1 1 100%; max-width: 100% !important;
+  }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .page-head .actions .btn, .section-head .btn-row .btn { flex: 1 1 auto; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .invoice-totals, .invoice-totals table { width: 100% !important; }
+}
+
+@media screen and (max-width: 420px) {
+  .modal-foot .btn { flex: 1 1 100%; }
+  .mobile-nav a { font-size: 10px; }
+  .chip { height: 36px; }
+  .btn-row .btn { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

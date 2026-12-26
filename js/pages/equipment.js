@@ -35,7 +35,7 @@ function unitsView() {
   </div>
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row"><input class="inp" id="eqSearch" placeholder="سریال، مدل یا مشتری…" style="max-width:280px">
-      <select class="sel" id="eqStatus" style="max-width:190px"><option value="">همه وضعیت‌ها</option>${EQUIPMENT_STATUS.map((s) => `<option value="${s.key}">${s.label}</option>`).join('')}</select>
+      <select aria-label="وضعیت دستگاه" class="sel" id="eqStatus" style="max-width:190px"><option value="">همه وضعیت‌ها</option>${EQUIPMENT_STATUS.map((s) => `<option value="${s.key}">${s.label}</option>`).join('')}</select>
       <div class="btn-row" style="margin-inline-start:auto"><a class="btn btn-sm btn-ghost" href="#/equipment/warranties">گارانتی</a><a class="btn btn-sm btn-ghost" href="#/equipment/service">خدمات</a></div></div>
   </div>
   <div id="eqTable"></div>`;
@@ -242,10 +242,10 @@ function ticketModal(preEquipmentId, done) {
   const partRows = [];
   const drawParts = () => {
     root.querySelector('#tkParts').innerHTML = `<table class="tbl dense"><thead><tr><th>قطعه</th><th style="width:90px">تعداد</th><th style="width:120px">قیمت واحد</th><th style="width:40px"></th></tr></thead><tbody>
-      ${partRows.map((r, i) => `<tr><td><select class="sel" data-pp="${i}">${parts.map((p) => `<option value="${p.id}" ${r.productId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td>
-        <td><input class="inp num" data-pq="${i}" value="${toFa(fmt(r.qty))}" style="min-height:30px"></td>
-        <td><input class="inp money" data-pprice="${i}" value="${toFa(fmt(r.unitPrice))}" style="min-height:30px"></td>
-        <td><button class="btn btn-sm btn-danger" data-pdel="${i}">${icon('close', 12)}</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted small">قطعه‌ای افزوده نشده</td></tr>'}
+      ${partRows.map((r, i) => `<tr><td data-label="قطعه"><select class="sel" aria-label="قطعه" data-pp="${i}">${parts.map((p) => `<option value="${p.id}" ${r.productId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td>
+        <td data-label="تعداد"><input class="inp num" inputmode="decimal" aria-label="تعداد" data-pq="${i}" value="${toFa(fmt(r.qty))}" style="min-height:30px"></td>
+        <td data-label="قیمت واحد"><input class="inp money" inputmode="numeric" aria-label="قیمت واحد" data-pprice="${i}" value="${toFa(fmt(r.unitPrice))}" style="min-height:30px"></td>
+        <td class="no-label"><button class="btn btn-sm btn-danger" data-pdel="${i}" aria-label="حذف قطعه">${icon('close', 12)}</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted small no-label">قطعه‌ای افزوده نشده</td></tr>'}
       </tbody></table>`;
     initInputs(root);
     root.querySelectorAll('[data-pp]').forEach((s) => s.addEventListener('change', () => { partRows[Number(s.dataset.pp)].productId = s.value; }));

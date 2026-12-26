@@ -79,8 +79,8 @@ function listView(mode, params) {
   <div class="card" style="padding:12px;margin-bottom:12px">
     <div class="row">
       <input class="inp" id="cuSearch" placeholder="نام، تلفن یا شهر…" style="max-width:280px">
-      <select class="sel" id="cuTypeFilter" style="max-width:180px"><option value="">همه انواع</option>${CUSTOMER_TYPES.map((t) => `<option value="${t.key}">${t.label}</option>`).join('')}</select>
-      <select class="sel" id="cuBalFilter" style="max-width:170px"><option value="">همه</option><option value="debt">بدهکار</option><option value="credit">بستانکار</option><option value="zero">تسویه</option></select>
+      <select aria-label="نوع مشتری" class="sel" id="cuTypeFilter" style="max-width:180px"><option value="">همه انواع</option>${CUSTOMER_TYPES.map((t) => `<option value="${t.key}">${t.label}</option>`).join('')}</select>
+      <select aria-label="وضعیت حساب مشتری" class="sel" id="cuBalFilter" style="max-width:170px"><option value="">همه</option><option value="debt">بدهکار</option><option value="credit">بستانکار</option><option value="zero">تسویه</option></select>
       <div class="btn-row" style="margin-inline-start:auto"><a class="btn btn-sm btn-ghost" href="#/customers/loyalty">باشگاه مشتریان</a><a class="btn btn-sm btn-ghost" href="#/customers/ledger">گردش حساب</a></div>
     </div>
   </div>
@@ -172,7 +172,7 @@ function detailView(id) {
         </div>
         <div class="divider"></div>
         <label class="fld"><span>امتیاز باشگاه</span>
-          <div class="row" style="gap:6px"><input class="inp num" id="ptDelta" placeholder="+ / -"><button class="btn btn-sm btn-gold" data-add-points>ثبت</button></div>
+          <div class="row" style="gap:6px"><input class="inp num" inputmode="decimal" id="ptDelta" placeholder="+ / -"><button class="btn btn-sm btn-gold" data-add-points>ثبت</button></div>
           <span class="hint">هر ۱۰۰٬۰۰۰ تومان خرید = ${toFa(lty.pointsPer100k)} امتیاز · هر امتیاز = ${money(lty.pointValue)} تومان</span></label>
         ${c.active === false ? '<span class="badge danger">غیرفعال</span>' : ''}
         <button class="btn btn-sm btn-danger btn-block" style="margin-top:10px" data-del-cus>${icon('trash', 14)} حذف / غیرفعال‌سازی</button>
@@ -385,7 +385,7 @@ function receiptModal(c) {
       <div class="row between"><span class="small muted">مانده بدهی</span><b>${money(bal)} تومان</b></div>
       <label class="fld"><span>روش دریافت</span><select class="sel" id="rcM">${PAY_METHODS.map((m) => `<option value="${m.key}">${m.label}</option>`).join('')}</select></label>
       <label class="fld"><span>حساب</span><select class="sel" id="rcF">${fundsBalances().map((f) => `<option value="${f.id}">${esc(f.name)} (${money(f.balance)})</option>`).join('')}</select></label>
-      <label class="fld"><span>مبلغ</span><input class="inp money" data-money id="rcA" value="${toFa(fmt(Math.max(0, bal)))}"></label>
+      <label class="fld"><span>مبلغ</span><input class="inp money" inputmode="numeric" data-money id="rcA" value="${toFa(fmt(Math.max(0, bal)))}"></label>
       <label class="fld"><span>تاریخ</span><input class="inp" data-jdate id="rcD" value="${jDate(todayISO(), false)}"></label>
       <div id="rcCh" style="display:none" class="form-grid">
         <label class="fld"><span>شماره چک</span><input class="inp" id="rcNo" dir="ltr"></label>
