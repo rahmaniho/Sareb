@@ -333,7 +333,7 @@ document.body.classList.remove('search-open');
 
 // ۱۵) شش تم برنامه
 const { THEMES, applyTheme } = await import('../js/ui/theme.js');
-flow('شش تم برنامه تعریف شده است', THEMES.length === 6, THEMES.map((t) => t.id).join(','));
+flow('یازده تم برنامه تعریف شده است', THEMES.length === 11, THEMES.map((t) => t.id).join(','));
 let themeOk = true;
 const themeLog = [];
 for (const t of THEMES) {
@@ -348,13 +348,17 @@ flow('هر تم، نام/طرح/رنگ مرورگر را درست اعمال و 
 // گالری تم در تنظیمات
 h('#/settings/theme');
 await sleep(300);
-flow('گالری تنظیمات همهٔ تم‌ها را نشان می‌دهد', document.querySelectorAll('[data-set-theme]').length === 6, `${document.querySelectorAll('[data-set-theme]').length} کارت`);
-const mochaCard = document.querySelector('[data-set-theme="mocha"]');
-if (mochaCard) fires(mochaCard);
-await sleep(600);
-flow('انتخاب تم از گالری، فوراً اعمال می‌شود', document.documentElement.dataset.theme === 'mocha' && document.documentElement.dataset.scheme === 'dark', document.documentElement.dataset.theme);
+flow('گالری تنظیمات همهٔ تم‌ها را نشان می‌دهد', document.querySelectorAll('[data-set-theme]').length === 11, `${document.querySelectorAll('[data-set-theme]').length} کارت`);
+const appleCard = document.querySelector('[data-set-theme="apple-white"]');
+if (appleCard) fires(appleCard);
+await sleep(700);
+flow('انتخاب تم از گالری، فوراً اعمال می‌شود', document.documentElement.dataset.theme === 'apple-white' && document.documentElement.dataset.scheme === 'light', document.documentElement.dataset.theme);
 const savedTheme = (await getSettings()).theme;
-flow('تم انتخابی در تنظیمات ذخیره می‌شود', savedTheme === 'mocha', String(savedTheme));
+flow('تم انتخابی در تنظیمات ذخیره می‌شود', savedTheme === 'apple-white', String(savedTheme));
+const darkCard = document.querySelector('[data-set-theme="dark-premium"]');
+if (darkCard) fires(darkCard);
+await sleep(700);
+flow('تم تیرهٔ لوکس از گالری اعمال می‌شود', document.documentElement.dataset.theme === 'dark-premium' && document.documentElement.dataset.scheme === 'dark', document.documentElement.dataset.theme);
 applyTheme('light');
 
 const failedFlows = flows.filter((f) => !f.ok);

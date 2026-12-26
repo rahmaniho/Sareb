@@ -9,8 +9,9 @@
     "test": "node tests/run.mjs",
     "test:dom": "node tests/smoke-dom.mjs",
     "test:imports": "node tests/check-imports.mjs",
-    "verify": "node tests/check-imports.mjs && node tests/check-rtl.mjs && node tests/run.mjs && node tests/smoke-dom.mjs",
-    "test:rtl": "node tests/check-rtl.mjs"
+    "verify": "node tests/check-imports.mjs && node tests/check-rtl.mjs && node tests/check-contrast.mjs && node tests/run.mjs && node tests/smoke-dom.mjs",
+    "test:rtl": "node tests/check-rtl.mjs",
+    "test:contrast": "node tests/check-contrast.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0",

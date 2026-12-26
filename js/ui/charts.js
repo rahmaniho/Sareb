@@ -147,6 +147,7 @@ export function sparkline(values, { width = 110, height = 30, color = 'var(--gol
   return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="display:inline-block;vertical-align:middle"><path d="M ${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 }
 
-export const PALETTE = ['#C69B52', '#3B241B', '#27845D', '#2C6E8F', '#B7791F', '#8E5B3E', '#6B7F5E', '#A65D57'];
+/* پالت نمودار از توکن‌های تم می‌آید تا هر تم رنگ‌های خودش را داشته باشد */
+export const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)', 'var(--chart-8)'];
 
 export { compact };

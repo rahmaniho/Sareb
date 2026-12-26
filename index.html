@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="light" data-scheme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,32 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="چاو کافی">
+<script>
+/* اعمال تم پیش از اولین رنگ‌آمیزی (جلوگیری از پرش تم و فلش سفید در تم‌های تیره) */
+(function () {
+  try {
+    var SCHEME = {
+      light: 'light', dark: 'dark', 'glass-green': 'dark', 'bento-grid': 'dark',
+      minimal: 'light', classic: 'light', neumorphism: 'light', 'apple-white': 'light',
+      'dark-premium': 'dark', 'swiss-modern': 'light', botanical: 'light'
+    };
+    var META = {
+      light: '#F8F6F1', dark: '#16100D', 'glass-green': '#0A1A12', 'bento-grid': '#0C1210',
+      minimal: '#FAFAFA', classic: '#F2F5F9', neumorphism: '#E7E9EC', 'apple-white': '#EEF2F9',
+      'dark-premium': '#0A0A0C', 'swiss-modern': '#FFFFFF', botanical: '#F3F5EE'
+    };
+    var saved = localStorage.getItem('chaw-theme');
+    var t = SCHEME[saved] ? saved : 'light';
+    var scheme = SCHEME[t];
+    var root = document.documentElement;
+    root.dataset.theme = t;
+    root.dataset.scheme = scheme;
+    root.style.colorScheme = scheme;
+    var meta = document.getElementById('metaThemeColor');
+    if (meta && META[t]) meta.setAttribute('content', META[t]);
+  } catch (e) { /* دسترسی به localStorage ممکن نیست */ }
+})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./assets/img/icons/logo.png">
 <link rel="apple-touch-icon" href="./assets/img/icons/logo.png">

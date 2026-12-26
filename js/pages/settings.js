@@ -253,35 +253,40 @@ function accountingSettingsView() {
 function themeView() {
   const theme = document.documentElement.dataset.theme || 'light';
   const info = themeInfo(theme);
-  const darkCount = THEMES.filter((t) => t.scheme === 'dark').length;
+  const lightThemes = THEMES.filter((t) => t.scheme === 'light');
+  const darkThemes = THEMES.filter((t) => t.scheme === 'dark');
+  const card = (t) => `
+    <button class="theme-card ${theme === t.id ? 'active' : ''}" data-set-theme="${t.id}" aria-pressed="${theme === t.id}">
+      <div class="theme-preview" data-preview="${t.id}">
+        <span class="tp-rail"></span>
+        <span class="tp-bar"></span>
+        <span class="tp-card a"></span>
+        <span class="tp-card b"></span>
+      </div>
+      <div class="swatches">${t.swatches.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="row between" style="gap:6px">
+        <b>${esc(t.label)}</b>
+        ${theme === t.id ? '<span class="badge success">فعال</span>' : `<span class="badge">${t.scheme === 'dark' ? 'تیره' : 'روشن'}</span>`}
+      </div>
+      <span class="small muted">${esc(t.sub)}</span>
+    </button>`;
   return `
-  ${pageHead({ title: 'تم و ظاهر', sub: `${toFa(THEMES.length)} تم آمادهٔ پالت قهوه — انتخاب فوری و ماندگار`, back: '#/settings',
+  ${pageHead({ title: 'تم و ظاهر', sub: `${toFa(THEMES.length)} تم آماده — از تم‌های روشن و تیره تا شیشه‌ای، بنتو، نئومورفیسم و تیرهٔ لوکس`, back: '#/settings',
     actions: `<button class="btn btn-sm btn-ghost" data-theme-toggle>${icon('refresh', 14)} جابه‌جایی روشن/تیره</button>` })}
   <div class="grid grid-4 section">
     ${kpi({ label: 'تم فعلی', value: esc(info.label), icon: 'settings', tone: 'gold' })}
     ${kpi({ label: 'طرح رنگ', value: info.scheme === 'dark' ? 'تیره' : 'روشن', icon: info.scheme === 'dark' ? 'moon' : 'sun', tone: 'info' })}
-    ${kpi({ label: 'تعداد تم‌ها', value: toFa(THEMES.length), unit: 'تم', icon: 'layers' })}
-    ${kpi({ label: 'تم‌های تیره', value: toFa(darkCount), unit: 'تم', icon: 'moon' })}
+    ${kpi({ label: 'تم‌های روشن', value: toFa(lightThemes.length), unit: 'تم', icon: 'sun' })}
+    ${kpi({ label: 'تم‌های تیره', value: toFa(darkThemes.length), unit: 'تم', icon: 'moon' })}
   </div>
-  <div class="card section"><div class="card-head"><h3>گالری تم‌های برنامه</h3><div class="spacer"></div><span class="small muted">همهٔ صفحه‌ها، جدول‌ها، نمودارها و منوی راست با تم هماهنگ می‌شوند</span></div>
-    <div class="theme-gallery">
-      ${THEMES.map((t) => `
-        <button class="theme-card ${theme === t.id ? 'active' : ''}" data-set-theme="${t.id}" aria-pressed="${theme === t.id}">
-          <div class="theme-preview" data-preview="${t.id}">
-            <span class="tp-rail"></span>
-            <span class="tp-bar"></span>
-            <span class="tp-card a"></span>
-            <span class="tp-card b"></span>
-          </div>
-          <div class="swatches">${t.swatches.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
-          <div class="row between" style="gap:6px">
-            <b>${esc(t.label)}</b>
-            ${theme === t.id ? '<span class="badge success">فعال</span>' : `<span class="badge">${t.scheme === 'dark' ? 'تیره' : 'روشن'}</span>`}
-          </div>
-          <span class="small muted">${esc(t.sub)}</span>
-        </button>`).join('')}
-    </div>
-    <div class="hint" style="margin-top:10px">تم انتخابی روی همین دستگاه ذخیره می‌شود، در اجرای بعدی حفظ می‌گردد و در سربرگ مرورگر (theme-color) هم اعمال می‌شود. قالب چاپ فاکتور مستقل از تم است و همیشه روشن و خوانا چاپ می‌شود.</div>
+  <div class="card section">
+    <div class="card-head"><h3>تم‌های روشن</h3><div class="spacer"></div><span class="small muted">${toFa(lightThemes.length)} تم</span></div>
+    <div class="theme-gallery">${lightThemes.map(card).join('')}</div>
+  </div>
+  <div class="card section">
+    <div class="card-head"><h3>تم‌های تیره</h3><div class="spacer"></div><span class="small muted">${toFa(darkThemes.length)} تم</span></div>
+    <div class="theme-gallery">${darkThemes.map(card).join('')}</div>
+    <div class="hint" style="margin-top:10px">تم انتخابی روی همین دستگاه ذخیره می‌شود و در اجرای بعدی حفظ می‌گردد؛ رنگ نوار مرورگر (theme-color) هم با تم هماهنگ می‌شود. قالب چاپ فاکتور مستقل از تم است و همیشه روشن و خوانا چاپ می‌شود.</div>
   </div>
   <div class="grid grid-2 section" style="align-items:start">
     <div class="card"><div class="card-head"><h3>پالت برند (تم پایه)</h3></div>
@@ -298,7 +303,7 @@ function themeView() {
         <div class="row between"><span>تقویم</span><b>جلالی</b></div>
       </div>
       <div class="divider"></div>
-      <div class="small muted">روی موبایل، منو از سمت راست به‌صورت کشو باز می‌شود و نوار پایین برای بخش‌های پرکاربرد همیشه در دسترس است.</div>
+      <div class="small muted">همهٔ تم‌ها روی پوستهٔ راست‌به‌چپ، منوی راست، جدول‌ها، نمودارها و نوار پایین موبایل اعمال می‌شوند.</div>
     </div>
   </div>`;
 }
