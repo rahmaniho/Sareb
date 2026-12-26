@@ -235,3 +235,33 @@ $ npm run audit:responsive
 حفظ مقادیر فرم در تغییر اندازه، و استقلال چهار تم در ۳۷۵px.
 
 جزئیات کامل: [`RESPONSIVE-AUDIT.md`](RESPONSIVE-AUDIT.md)
+
+---
+
+## ۱۰) وضعیت PWA و به‌روزرسانی نسخه (۱٫۳٫۱)
+
+باگ گزارش‌شده: «راهنما در برنامه دیده نمی‌شود». ریشه: `VERSION` در `sw.js` از انتشار ۱٫۳٫۰ تغییر
+نکرده بود و جست‌وجوی دارایی‌ها `caches.match(req)` را روی **همهٔ** کش‌ها اجرا می‌کرد؛ کش `shell`
+که در نصب ساخته می‌شود برنده می‌شد و نسخهٔ جدید `js/app.js` هرگز به کاربر نمی‌رسید.
+
+اصلاح‌ها:
+
+| مورد | تغییر |
+|---|---|
+| نسخهٔ کش | `chaw-v1.3.0` → `chaw-v1.3.1` (`package.json` هم ۱٫۳٫۱) |
+| راهبرد دارایی | اول کش `runtime` (هر درخواست تازه می‌شود)، بعد کش `shell` به‌عنوان پشتیبان |
+| تازه‌سازی خودکار | `controllerchange` → یک بار `location.reload()` (در `js/app.js` و به‌صورت inline در `index.html` چون HTML شبکه‌اول است و حتی با JS کش‌شده هم اجرا می‌شود) |
+| آزمون جدید | `tests/check-sw.mjs` — ۲۱ بررسی (هم‌خوانی نسخه، وجود همهٔ فایل‌های پیش‌کش، اولویت runtime، صفحهٔ آفلاین، نبود CDN در آموزش، لینک آموزش و `target=_blank`) |
+
+### آزمون واقعی سناریوی کاربر (Chromium واقعی)
+
+`git worktree` از کامیت قدیمی `27e9f0d` روی پورت ۸۰۹۹ سرو شد (نسخهٔ ۱٫۳٫۰، کش `chaw-v1.3.0`، بدون دکمهٔ راهنما)، سپس فایل‌های جدید روی همان سرور «منتشر» شدند و صفحه **فقط یک بار** رفرش شد:
+
+```
+before  → help:false · caches:["chaw-v1.3.0-shell"] · controlled:true
+after 1 reload → help:true · navItem:true · caches:["chaw-v1.3.1-shell","chaw-v1.3.1-runtime"]
+کلیک روی «راهنما» → تب جدید: عنوان «… نسخهٔ ۱٫۳٫۱»، ۶۵ تصویر، ۰ تصویر خراب
+```
+
+`npm run verify`: imports OK · rtl 35 · contrast 12 · domain 32 · 57 routes · 48/48 flows · mobile 8 · glass 35 · **sw 21** · responsive 45.
+`npm run audit:responsive`: ۸ اندازه × ۶۰ مسیر — بدون مشکل.

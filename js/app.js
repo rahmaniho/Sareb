@@ -430,9 +430,17 @@ async function start() {
 
   // Service worker
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const hadController = !!navigator.serviceWorker.controller;
     const register = () => navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register);
+    // پس از فعال‌شدن نسخهٔ جدید پوسته، یک بار صفحه را تازه می‌کنیم تا CSS/JS قدیمی نماند
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
   }
 }
 

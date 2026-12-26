@@ -201,4 +201,4 @@ $ npm run verify
 | `tests/check-responsive.mjs` | **جدید** — ۴۴ بازرسی قرارداد واکنش‌گرایی |
 | `tests/browser/{lib,audit}.mjs` + `README.md` | **جدید** — ابزار آزمون واقعی مرورگر (اختیاری) |
 | `tests/check-rtl.mjs` | اصلاح معنای RTL منو + محافظ رگرسیون |
-| `package.json`، `sw.js` | نسخهٔ ۱٫۳٫۰ و کش `chaw-v1.3.0` |
+| `package.json`، `sw.js` | نسخهٔ ۱٫۳٫۱ و کش `chaw-v1.3.1` |
