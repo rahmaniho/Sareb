@@ -1,6 +1,6 @@
 {
   "name": "chaw-coffee",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "سامانه مدیریت مالی و بازرگانی چاو کافی — CHAW COFFEE",
   "type": "module",
   "private": true,
@@ -9,13 +9,15 @@
     "test": "node tests/run.mjs",
     "test:dom": "node tests/smoke-dom.mjs",
     "test:imports": "node tests/check-imports.mjs",
-    "verify": "node tests/check-imports.mjs && node tests/check-rtl.mjs && node tests/check-contrast.mjs && node tests/run.mjs && node tests/smoke-dom.mjs && node tests/check-mobile.mjs && node tests/check-glass.mjs && node tests/check-responsive.mjs",
+    "verify": "node tests/check-imports.mjs && node tests/check-rtl.mjs && node tests/check-contrast.mjs && node tests/run.mjs && node tests/smoke-dom.mjs && node tests/check-mobile.mjs && node tests/check-glass.mjs && node tests/check-sw.mjs && node tests/check-responsive.mjs",
     "test:rtl": "node tests/check-rtl.mjs",
     "test:contrast": "node tests/check-contrast.mjs",
     "test:mobile": "node tests/check-mobile.mjs",
     "test:glass": "node tests/check-glass.mjs",
     "test:responsive": "node tests/check-responsive.mjs",
-    "audit:responsive": "node tests/browser/audit.mjs"
+    "test:sw": "node tests/check-sw.mjs",
+    "audit:responsive": "node tests/browser/audit.mjs",
+    "test:demo": "node tests/browser/demo.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0",

@@ -3,7 +3,7 @@
    راهبرد: پیش‌کش پوسته برنامه، پاسخ آفلاین از کش، شبکه‌اول برای داده‌های پویا
    ============================================================ */
 
-const VERSION = 'chaw-v1.3.0';
+const VERSION = 'chaw-v1.3.1';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -87,10 +87,13 @@ self.addEventListener('fetch', (event) => {
   }
 
   // دارایی‌های استاتیک: کش اول با به‌روزرسانی پس‌زمینه
+  // مهم: کش «runtime» (که در هر درخواست با شبکه تازه می‌شود) بر کش «shell» مقدم است؛
+  // وگرنه نسخهٔ قدیمی پوسته همیشه برنده می‌شود و برنامه هرگز به‌روز نمی‌شود.
   const isAsset = /\.(?:js|css|woff2?|png|jpe?g|svg|webmanifest)$/.test(url.pathname);
   if (isAsset) {
     event.respondWith((async () => {
-      const cached = await caches.match(req);
+      const runtime = await caches.open(RUNTIME_CACHE);
+      const cached = (await runtime.match(req)) || (await caches.match(req, { cacheName: SHELL_CACHE }));
       if (cached) {
         fetch(req).then((res) => caches.open(RUNTIME_CACHE).then((c) => c.put(req, res))).catch(() => null);
         return cached;

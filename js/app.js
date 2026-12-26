@@ -202,6 +202,39 @@ function renderUserFoot() {
   document.getElementById('sideTheme')?.addEventListener('click', toggleTheme);
 }
 
+/* ---------------- دادهٔ نمونه در نخستین اجرا ---------------- */
+/**
+ * نخستین باری که سامانه در این مرورگر باز می‌شود و هیچ سند عملیاتی‌ای وجود ندارد،
+ * دادهٔ نمونه به‌صورت خودکار ساخته می‌شود تا کارایی همهٔ بخش‌ها دیده شود.
+ * فقط یک بار اجرا می‌شود؛ اگر کاربر آن را حذف کند یا «شروع با داده واقعی» را بزند،
+ * دیگر تکرار نمی‌شود. با `localStorage['chaw-autodemo'] = 'off'` هم می‌توان خاموشش کرد.
+ */
+async function autoDemoOnce() {
+  try {
+    if (localStorage.getItem('chaw-autodemo') === 'off') return;
+    if (state.settings?.onboarding?.autoDemo === false) return;
+    if (repo.get('meta', 'demoTried')) return;
+    const { canSeedDemo, seedDemoData } = await import('./services/demo.js');
+    if (!canSeedDemo()) {
+      await repo.put('meta', { id: 'demoTried', at: new Date().toISOString(), reason: 'existing-data' });
+      return;
+    }
+    await repo.put('meta', { id: 'demoTried', at: new Date().toISOString(), reason: 'auto' });
+    const { progressOverlay, toast } = await import('./ui/components.js');
+    const prog = progressOverlay('آماده‌سازی نمونهٔ نمایشی…');
+    try {
+      await seedDemoData({ onProgress: (m) => prog.set(m) });
+      await loadAll();
+    } finally {
+      prog.close();
+    }
+    renderRoute();
+    toast('دادهٔ نمونه ساخته شد — از پایین داشبورد می‌توانید پاکش کنید', 'success');
+  } catch (e) {
+    console.warn('auto demo seed failed', e?.message || e);
+  }
+}
+
 function roleLabel(role) {
   return { admin: 'مدیر کل', accountant: 'حسابدار', seller: 'فروشنده', warehouse: 'انباردار', service: 'مسئول خدمات', sales_manager: 'مدیر فروش' }[role] || 'کاربر';
 }
@@ -427,12 +460,21 @@ async function start() {
   });
   initGlobalSearch();
   await boot();
+  await autoDemoOnce();
 
   // Service worker
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const hadController = !!navigator.serviceWorker.controller;
     const register = () => navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register);
+    // پس از فعال‌شدن نسخهٔ جدید پوسته، یک بار صفحه را تازه می‌کنیم تا CSS/JS قدیمی نماند
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
   }
 }
 
